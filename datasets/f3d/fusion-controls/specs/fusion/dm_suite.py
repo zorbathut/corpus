@@ -2,22 +2,40 @@
 import os as _os_s, sys as _sys_s
 _sys_s.path.insert(0, _os_s.path.dirname(_os_s.path.abspath(__file__)))
 import dm_scrub as SCRUB
-# CC0 control-suite runner. Job: queue\suite_job.json {cases, bases, out, ids?, time_limit_s?, redo?}
-# Each case: new empty design -> base steps -> case step 'F' -> readback -> local .f3d export -> close(False). Never saved to the cloud.
-import adsk.core, adsk.fusion, json, os, sys, time, traceback, importlib, hashlib
+# CC0 control-suite runner. Job: queue/suite_job.json beside this file {cases, bases, out, ids?, time_limit_s?, redo?}
+# Each case: new empty design -> base steps -> case step 'F' -> local .f3d export -> close(False) -> open the export as a new local document
+# -> readback -> close(False). Never saved to the cloud.
+import adsk.core, adsk.fusion, datetime, json, os, sys, time, traceback, importlib, hashlib
 
-Q = r'<FIXTURES_DIR>\queue'
 HERE = os.path.dirname(os.path.abspath(__file__))
+Q = os.path.join(HERE, 'queue')
+SCRIPTS = ('dm_scrub.py', 'dm_suite.py', 'suite_core.py', 'suite_readback.py', 'suite_recipes.py', 'suite_serialize.py')
 if HERE not in sys.path:
     sys.path.insert(0, HERE)
 
 
 def _load():
-    import suite_core, suite_recipes, suite_readback
+    import suite_core, suite_recipes, suite_serialize, suite_readback
     importlib.reload(suite_core)
     importlib.reload(suite_recipes)
+    importlib.reload(suite_serialize)
     importlib.reload(suite_readback)
     return suite_core, suite_recipes, suite_readback
+
+
+def script_hashes():
+    """SHA-256 of each script with LF line ends, and of the list of these hashes."""
+    files = {}
+    for name in SCRIPTS:
+        with open(os.path.join(HERE, name), 'rb') as fh:
+            files[name] = hashlib.sha256(fh.read().replace(b'\r\n', b'\n')).hexdigest()
+    lines = ''.join('%s  %s\n' % (files[n], n) for n in SCRIPTS)
+    return {'all': hashlib.sha256(lines.encode()).hexdigest(), 'files': files}
+
+
+def open_export(app, path):
+    im = app.importManager
+    return im.importToNewDocument(im.createFusionArchiveImportOptions(path))
 
 
 def check_expect(exp, rb, failed):
@@ -68,7 +86,7 @@ def run(context):
                 done[crashed] = rec
             os.remove(cur_path)
         t0 = time.time()
-        limit = job.get('time_limit_s', 240)
+        limit = job.get('time_limit_s', 60)
         for c in cases:
             cid = c['id']
             if cid in done and cid not in redo:
@@ -80,7 +98,7 @@ def run(context):
             rec = build_case(app, core, recs, rbk, c, bases, out_dir)
             open(prog_path, 'a', encoding='utf-8').write(json.dumps(rec) + '\n')
             os.remove(cur_path)
-            res['done'].append({k: rec.get(k) for k in ('id', 'status', 'error', 'expect_mismatch', 'secs')})
+            res['done'].append({k: rec.get(k) for k in ('id', 'status', 'error', 'expect_mismatch', 'export_mismatch', 'secs')})
     except Exception:
         res['error'] = traceback.format_exc()
     SCRUB.dump(res, open(os.path.join(Q, 'suite_result.json'), 'w'), indent=1)
@@ -90,21 +108,21 @@ def build_case(app, core, recs, rbk, c, bases, out_dir):
     cid = c['id']
     t0 = time.time()
     rec = {'id': cid, 'recipe': c['recipe'], 'base': c['base']}
-    doc = None
-    result = {'id': cid, 'license': 'CC0 1.0 (synthetic; built from the suite spec in a new empty design through the Fusion API)',
-              'app_version': app.version, 'units': 'mm, degrees', 'case': c,
-              'cloud': 'never saved; exported locally with FusionArchiveExportOptions; document closed without saving'}
+    orient = _find_orientation(c) or 'z_up'
+    result = {'schema_version': rbk.SCHEMA_VERSION, 'id': cid,
+              'license': 'CC0 1.0 (synthetic; built from the suite spec in a new empty design through the Fusion API)',
+              'app_version': app.version, 'built_utc': datetime.datetime.utcnow().strftime('%Y-%m-%dT%H:%M:%SZ'), 'script_sha256': script_hashes(),
+              'units': rbk.UNITS, 'orientation': orient, 'case': c,
+              'cloud': 'never saved; exported locally with FusionArchiveExportOptions; every document closed without saving'}
+    docs = []
     failed = None
-    orient_restore = None
+    gp = app.preferences.generalPreferences
+    orient_restore = gp.defaultModelingOrientation
     try:
         # orientation must be set before the design exists
-        orient = _find_orientation(c)
-        if orient:
-            gp = app.preferences.generalPreferences
-            orient_restore = gp.defaultModelingOrientation
-            gp.defaultModelingOrientation = (adsk.core.DefaultModelingOrientations.ZUpModelingOrientation if orient == 'z_up'
-                                             else adsk.core.DefaultModelingOrientations.YUpModelingOrientation)
-        doc = app.documents.add(adsk.core.DocumentTypes.FusionDesignDocumentType)
+        orients = adsk.core.DefaultModelingOrientations
+        gp.defaultModelingOrientation = orients.ZUpModelingOrientation if orient == 'z_up' else orients.YUpModelingOrientation
+        docs.append(app.documents.add(adsk.core.DocumentTypes.FusionDesignDocumentType))
         design = adsk.fusion.Design.cast(app.activeProduct)
         design.designType = adsk.fusion.DesignTypes.ParametricDesignType
         design.fusionUnitsManager.distanceDisplayUnits = adsk.fusion.DistanceUnits.MillimeterDistanceUnits
@@ -120,56 +138,57 @@ def build_case(app, core, recs, rbk, c, bases, out_dir):
             failed = ('failed', str(e) if isinstance(e, core.StepError) else '%s: %s' % (type(e).__name__, e))
         expect_err = bool((c.get('expect') or {}).get('error'))
         if failed and not expect_err:
-            rec['status'] = failed[0]
-            rec['error'] = failed[1]
-            result['status'] = failed[0]
-            result['error'] = failed[1]
-            try:
-                result['partial_readback'] = rbk.readback(ctx, ['timeline'])
-            except Exception:
-                pass
+            rec.update(status=failed[0], error=failed[1])
+            result.update(status=failed[0], error=failed[1])
         else:
             if failed:
                 result['expected_error'] = failed[1]
-            rb = rbk.readback(ctx, set(c.get('readback', [])))
-            result['readback'] = rb
+            result['steps'] = [{'step': sid, 'recipe': name, 'object': rbk.tname(obj), 'name': rbk.g(lambda: obj.name),
+                                'timeline_index': rbk.g(lambda: obj.timelineObject.index)} for sid, name, obj in ctx.made]
             result['notes'] = ctx.notes
             result['api_required_defaults'] = ctx.defaults_used
-            mism = check_expect(c.get('expect'), rb, bool(failed))
-            result['expect'] = c.get('expect')
-            result['expect_mismatch'] = mism
+            result['before_export'] = rbk.totals(design)
             path = os.path.join(out_dir, cid + '.f3d')
             if os.path.exists(path):
                 os.remove(path)
-            ok = design.exportManager.execute(design.exportManager.createFusionArchiveExportOptions(path))
-            result['export_ok'] = ok
+            result['export_ok'] = design.exportManager.execute(design.exportManager.createFusionArchiveExportOptions(path))
             result['file'] = cid + '.f3d'
-            rec['status'] = 'built' if ok else 'export_failed'
-            result['status'] = rec['status']
-            if mism:
-                rec['expect_mismatch'] = mism
-            rec['volume_mm3'] = rb['volume_mm3']
-            rec['body_count'] = rb['body_count']
-    except Exception:
-        rec['status'] = 'failed'
-        rec['error'] = 'runner: ' + traceback.format_exc()[-600:]
-        result['status'] = 'failed'
-        result['error'] = rec['error']
+            if not result['export_ok']:
+                raise core.StepError('the export failed')
+            docs.pop().close(False)
+            docs.append(open_export(app, path))
+            design = adsk.fusion.Design.cast(docs[-1].products.itemByProductType('DesignProductType'))
+            rb, unknown = rbk.readback(design, set(c.get('readback', [])))
+            result['readback'] = rb
+            result['expect'] = c.get('expect')
+            result['expect_mismatch'] = check_expect(c.get('expect'), rb, bool(failed))
+            result['export_mismatch'] = ['%s: %r before the export, %r in the opened export' % (k, v, rb[k])
+                                         for k, v in result['before_export'].items() if v != rb[k]]
+            if unknown:
+                result['unknown_types'] = unknown
+                raise core.StepError('the readback met types without a rule: ' + ', '.join(sorted(unknown)))
+            rec['status'] = result['status'] = 'built'
+            for k in ('expect_mismatch', 'export_mismatch'):
+                if result[k]:
+                    rec[k] = result[k]
+            rec.update(volume_mm3=rb['volume_mm3'], body_count=rb['body_count'])
+    except Exception as e:
+        text = str(e) if isinstance(e, core.StepError) else 'runner: ' + traceback.format_exc()[-900:]
+        rec.update(status='failed', error=text)
+        result.update(status='failed', error=text)
     finally:
-        try:
-            if doc:
-                doc.close(False)
-        except Exception:
-            pass
-        if orient_restore is not None:
+        for doc in docs:
             try:
-                app.preferences.generalPreferences.defaultModelingOrientation = orient_restore
+                doc.close(False)
             except Exception:
                 pass
-    rec['secs'] = round(time.time() - t0, 1)
-    result['secs'] = rec['secs']
+        try:
+            gp.defaultModelingOrientation = orient_restore
+        except Exception:
+            pass
+    rec['secs'] = result['secs'] = round(time.time() - t0, 1)
     with open(os.path.join(out_dir, cid + '.json'), 'w', encoding='utf-8') as fh:
-        SCRUB.dump(result, fh, indent=1, default=str)
+        SCRUB.dump(result, fh, indent=1)
     return rec
 
 

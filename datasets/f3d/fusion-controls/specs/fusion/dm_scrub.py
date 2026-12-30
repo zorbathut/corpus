@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: CC0-1.0
 # Strips local paths and account names from anything written to readback JSON.
 import json, os, re
-_DRIVE = re.compile(r'[A-Za-z]:(?:\\\\|\\|/)(?:[^\\/\n"\']+(?:\\\\|\\|/))*')
+_DRIVE = re.compile(r'(?<![A-Za-z])[A-Za-z]:(?:\\\\|\\|/)(?:[^\\/\n"\']+(?:\\\\|\\|/))*')
 _names = None
 def _get_names():
     global _names
@@ -13,20 +13,22 @@ def _get_names():
             for f in (lambda: app.currentUser.displayName, lambda: app.currentUser.userName, lambda: app.data.activeHub.name):
                 try:
                     v = f()
-                    if v and len(v) >= 4: n.add(v)
+                    if v and len(v) >= 2: n.add(v)
                 except Exception: pass
         except Exception: pass
         for f in (lambda: os.getlogin(), lambda: os.environ.get('USERNAME'), lambda: os.path.basename(os.path.expanduser('~'))):
             try:
                 v = f()
-                if v and len(v) >= 4: n.add(v)
+                if v and len(v) >= 2: n.add(v)
             except Exception: pass
         _names = sorted(n, key=len, reverse=True)
     return _names
 def s(x):
     x = _DRIVE.sub('<local>/', x)
     for nm in _get_names():
-        x = re.sub(re.escape(nm), '<redacted>', x, flags=re.I)
+        # A short name is replaced only where it stands alone.
+        edge = r'\b' if len(nm) < 4 else ''
+        x = re.sub(edge + re.escape(nm) + edge, '<redacted>', x, flags=re.I)
     return x
 def scrub(o):
     if isinstance(o, str): return s(o)

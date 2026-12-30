@@ -8,20 +8,18 @@ These scripts build designs from `cases.jsonl` and `bases.json` through Fusion's
 | `dm_suite.py` | Entry point: reads the job, builds each case in a new empty design, exports it, writes the readback |
 | `suite_core.py` | Units, enum names, references by position, sketches |
 | `suite_recipes.py` | One function per recipe of [vocabulary.md](../vocabulary.md#recipes) |
-| `suite_readback.py` | The readback |
+| `suite_readback.py` | The readback: opens every timeline group, steps the marker before each feature, reads all sketches |
+| `suite_serialize.py` | Turns API objects into JSON; a type that it does not know makes the case fail |
 | `dm_scrub.py` | Replaces local folders and account names in the readback |
 
 ## Version
 
-These are the versions of 2026-12-22. The 37 pilot designs were built on 2026-12-21 with earlier versions, which were not kept. The changes since then are in the distance helpers, the enum names, fixes to recipes, the readback of meshes, and the cleaning step.
-
-So these scripts show how the pilot designs were built, but a new run does not repeat them exactly. Two known differences:
-
-- A Through All extent now stores the direction that the case asks for. In `pilot_extrude_forms`, `pilot_patterns` and `pilot_construction` it did not.
-- The readback of a mesh body now has one entry per value (`nodes`, `triangles`, `face_groups` and so on). In the pilot readbacks it has only the name and an error.
+Each readback holds the SHA-256 of these scripts under `script_sha256`, so it names the versions that made it.
 
 ## Use
 
-1. Replace `<FIXTURES_DIR>` in `dm_suite.py` with a folder of your own that has a subfolder `queue`.
+1. Copy this folder to a place of your own and make a subfolder `queue` in it.
 2. Write `queue/suite_job.json` with full paths: `{"cases": ".../cases.jsonl", "bases": ".../bases.json", "out": "...", "ids": ["pilot_extrude"]}`. Without `ids`, all cases are built.
-3. Run `dm_suite.py` as a script in Fusion. It stops after 240 seconds (`time_limit_s` in the job changes that). If `queue/suite_result.json` has `"more": true`, run it again; finished cases are skipped.
+3. Run `dm_suite.py` as a script in Fusion. It stops after 60 seconds (`time_limit_s` in the job changes that). If `queue/suite_result.json` has `"more": true`, run it again; finished cases are skipped.
+
+Each case is built in a new empty design, exported and closed. The script then opens the export as a new local document, reads it back and closes it without saving.

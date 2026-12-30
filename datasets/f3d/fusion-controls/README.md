@@ -43,4 +43,4 @@ The scripts in `specs/fusion/` are the versions of 2026-12-22. The 37 pilot desi
 
 ## Licence
 
-CC0-1.0, for the designs, readbacks, descriptions and scripts.
+CC0-1.0, for the designs that we authored, their descriptions, the readbacks and the scripts. Fusion embeds data of its own material library in every `.f3d` export. The dedication does not cover that data.

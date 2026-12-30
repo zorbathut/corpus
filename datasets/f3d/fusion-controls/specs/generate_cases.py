@@ -232,6 +232,35 @@ one("base_surf", "thicken", "surf", {"thickness": 2, "operation": N, "symmetric"
 one("base_surfl", "stitch", "surfl", {"tolerance": 0.1, "operation": N}, {"bodies": [body("S1"), body("S2")]}, bodies=1)
 
 
+# One design for each recipe that the cases above do not use.
+SM = ["sheet_metal", "cyl_faces"]
+SMTOP = face((30, 20, 2), Z)
+def flange(id, at, height): return st(id, "edge_flange", {"height": height, "angle": 90}, {"edges": [edge(*at)]})
+BENDS = [face((60 + 2 * sqrt(2), 20, 4 - 2 * sqrt(2))), face((-2 * sqrt(2), 20, 4 - 2 * sqrt(2)))]
+TWO = [flange("EA", (60, 20, 2), 20), flange("EB", (0, 20, 2), 20)]
+CUTOUT = st("TR", "trim", {"cells": [[20, 0, 10]], "sketches": [sk("S", "XZ", [circ(20, -10, 5, name="c")])]}, {"tool": curve("S", "c")})
+one("none", "none", "block", {}, vol=V0, bodies=1)
+one("emboss", "emboss", "block", {"sketches": [sk("E", "offset:XY:20", rect(15, 10, 25, 20))], "depth": 1}, {"profile": [prof("E", 20, 15)], "faces": [face((20, 15, 10), Z)]}, vol=V0 + 100, bodies=1)
+one("hole", "hole", "block", {"sketches": [sk("H", TOP, [pt(20, 15, name="p")])], "kind": "counterbore", "diameter": 4, "cbore_diameter": 8, "cbore_depth": 2,
+  "position": {"type": "sketch_points", "points": [curve("H", "p")]}, "extent": dist(6), "tip_angle": 180}, rb=["cyl_faces"], vol=V0 - pi * (16 * 2 + 4 * 4), bodies=1)
+one("offset_faces", "offset_faces", "block", {"distance": 3}, {"faces": [face((20, 15, 10), Z)]}, vol=V0 + 3600, bodies=1)
+one("delete_face", "delete_face", "holed", {}, {"faces": [face((25, 15, 5))]}, vol=V0, bodies=1)
+one("split_face", "split_face", "block", {"sketches": [sk("S", TOP, [line((15, 0), (15, 30), name="l")])], "method": "intersection"}, {"faces": [face((20, 15, 10), Z)], "tools": [curve("S", "l")]}, vol=V0, bodies=1)
+one("offset_surface", "offset_surface", "surf", {"operation": N, "distance": 3, "chain": False}, {"faces": [face((20, 0, 10))]}, vol=0, bodies=2)
+one("trim", "trim", "surfx", {"cells": [[20, 5, 10]]}, {"tool": body("S1")}, vol=0, bodies=2)
+one("untrim", "untrim", "surf", {"setup": [CUTOUT], "loops": "AllLoopsUntrimType", "extension": 2}, {"faces": [face((5, 0, 10))]}, vol=0, bodies=1)
+one("extend", "extend", "surf", {"distance": 5, "extend_type": "NaturalSurfaceExtendType"}, {"edges": [edge(20, 0, 20)]}, vol=0, bodies=1)
+one("ruled", "ruled", "surf", {"distance": 5, "angle": 0, "ruled_type": "NormalRuledSurfaceType", "operation": N}, {"edges": [edge(20, 0, 20)]}, vol=0, bodies=2)
+one("reverse_normal", "reverse_normal", "surf", {}, {"bodies": [body("S1")]}, vol=0, bodies=1)
+one("delete_surface_face", "delete_surface_face", "surfbox", {}, {"faces": [face((40, 15, 5))]}, vol=0, bodies=1)
+one("edge_flange", "edge_flange", "smplate", {"height": 20, "angle": 90}, {"edges": [edge(60, 20, 2)]}, rb=SM, bodies=1)
+one("unfold", "unfold", "smplate", {"setup": TWO}, {"stationary": SMTOP, "bends": BENDS}, rb=SM, bodies=1)
+one("refold", "refold", "smplate", {"setup": TWO + [st("UF", "unfold", {}, {"stationary": SMTOP, "bends": BENDS})]}, {"unfold": step("UF")}, rb=SM, bodies=1)
+one("rip", "rip", "smplate", {"type": "points", "gap": 1}, {"a": edge(0, 20, 2), "b": edge(60, 20, 2)}, rb=SM, bodies=2)
+one("corner_closure", "corner_closure", "smplate", {"setup": [flange("EA", (60, 20, 2), 15), flange("EB", (30, 40, 2), 15)], "bends": 2}, {"dominant": edge(62, 40, 9.5), "submissive": edge(60, 42, 9.5)}, rb=SM, bodies=1)
+one("sheet_rule", "edge_flange", "smplate", {"setup": [st("RU", "sheet_rule", {"name": "R5", "bend_radius": 5})], "height": 20, "angle": 90}, {"edges": [edge(60, 20, 2)]}, rb=SM, bodies=1)
+
+
 def main():
     out = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.abspath(__file__))
     with open(os.path.join(out, "cases.jsonl"), "w", encoding="utf-8", newline="\n") as f:
