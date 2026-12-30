@@ -3,7 +3,7 @@
 
 Each section is one design. *Base* is the model that the case starts from ([vocabulary.md](vocabulary.md#base-models)). The table lists the steps after it, in build order. The pilot cases test the tools and the vocabulary, so most of them have several steps; `cases.jsonl` holds the same data for programs.
 
-The result of each case is what Fusion reported. The `expect` value in `cases.jsonl` is our estimate from before the build; it was wrong for `pilot_rib`, `pilot_base_surf` and `pilot_constrain_arrange`. In four more designs one setting did not arrive as asked: Through All in `pilot_extrude_forms`, `pilot_patterns` and `pilot_construction`, and the joint angle in `pilot_joints`.
+The result of each case is what Fusion reported. The `expect` value in `cases.jsonl` is our estimate from before the build; it was wrong for `pilot_rib`, `pilot_base_surf` and `pilot_constrain_arrange`. In `pilot_joints` one setting did not arrive as asked: the joint angle.
 
 ## pilot_extrude
 
@@ -29,8 +29,6 @@ Base: `block`. Files: [design](../files/pilot/pilot_extrude_forms.f3d), [readbac
 | E3 | `extrude` | `{"sketches": [{"name": "S3", "plane": "XY", "curves": [{"circle": {"c": [-20, 0], "r": 6}}]}], "operation": "NewBodyFeatureOperation", "extent": {"type": "distance", "distance": 8, "direction": "PositiveExtentDirection"}, "thin": {"location_one": "Side1", "thickness_one": 1}, "body_names": ["N2"]}` | `{"profile": [{"profile": {"sketch": "S3", "at": [-20, 0]}}]}` |
 | E4 | `extrude` | `{"sketches": [{"name": "S4", "plane": {"face": {"at": [20, 15, 10], "n": [0, 0, 1]}}, "curves": [{"circle": {"c": [30, 15], "r": 3}}]}], "operation": "CutFeatureOperation", "extent": {"type": "through_all", "direction": "NegativeExtentDirection"}}` | `{"profile": [{"profile": {"sketch": "S4", "at": [30, 15]}}]}` |
 | E5 | `extrude` | `{"sketches": [{"name": "S5", "plane": "XZ", "curves": [{"line": [[60, 0], [80, 0]], "name": "a"}]}], "operation": "NewBodyFeatureOperation", "extent": {"type": "symmetric", "distance": 10, "full_length": true}, "solid": false}` | `{"profile": [{"open_profile": ["S5.a"]}]}` |
-
-The case asks for Through All in the negative direction. The file and the readback have `isPositiveDirection` true, because the API ignored the direction in the call that was used (see [vocabulary.md](vocabulary.md#notes-on-the-fusion-api)). The hole is cut all the same.
 
 ## pilot_curves
 
@@ -193,8 +191,6 @@ Base: `plate`. Files: [design](../files/pilot/pilot_patterns.f3d), [readback](..
 | E3 | `extrude` | `{"sketches": [{"name": "S4", "plane": {"face": {"at": [40, 45, 5], "n": [0, 0, 1]}}, "curves": [{"circle": {"c": [40, 75], "r": 1}}]}], "operation": "CutFeatureOperation", "extent": {"type": "through_all", "direction": "NegativeExtentDirection"}}` | `{"profile": [{"profile": {"sketch": "S4", "at": [40, 75]}}]}` |
 | PP | `pattern_path` | `{"quantity": 3, "distance": 10, "distance_type": "SpacingPatternDistanceType"}` | `{"entities": [{"step": "E3"}], "path": [{"edge": {"at": [40, 80, 5]}}]}` |
 
-The case asks for Through All in the negative direction. The file and the readback have `isPositiveDirection` true, because the API ignored the direction in the call that was used (see [vocabulary.md](vocabulary.md#notes-on-the-fusion-api)). The hole is cut all the same.
-
 ## pilot_patch_stitch
 
 **Patch, Stitch and Unstitch.** Two Patches close the open box of surfaces, Stitch joins the three surface bodies, and Unstitch takes the top face off again. The result is two surface bodies.
@@ -232,8 +228,6 @@ Base: `holed`. Files: [design](../files/pilot/pilot_construction.f3d), [readback
 | C1 | `construction_point` | `{"method": "point"}` | `{"entity": {"vertex": {"at": [40, 30, 10]}}}` |
 | PA | `construction_plane` | `{"method": "angle", "angle": 30}` | `{"line": {"edge": {"at": [20, 0, 10]}}, "plane": {"face": {"at": [5, 5, 10], "n": [0, 0, 1]}}}` |
 | U1 | `ucs` | `{"offset": [1, 2, 3]}` | `{"at": {"vertex": {"at": [0, 0, 10]}}}` |
-
-The case asks for Through All in the negative direction. The file and the readback have `isPositiveDirection` true, because the API ignored the direction in the call that was used (see [vocabulary.md](vocabulary.md#notes-on-the-fusion-api)). The hole is cut all the same.
 
 ## pilot_base_feature
 
@@ -284,12 +278,13 @@ Base: `empty`. Files: [design](../files/pilot/pilot_sheet_flanges.f3d), [readbac
 
 ## pilot_mesh_ops
 
-**Seven mesh tools in a row.** Face groups, Remesh, Reduce, Smooth, Repair, Reverse Normal and Plane Cut (trim at z = 8) on a mesh cube. One mesh body.
+**Seven mesh tools in a row.** Tessellates the cylinder, then runs Face groups, Remesh, Reduce, Smooth, Repair, Reverse Normal and Plane Cut (trim at z = 8) on the mesh. One solid body and one mesh body.
 
-Base: `meshcube`. Files: [design](../files/pilot/pilot_mesh_ops.f3d), [readback](../readbacks/pilot/pilot_mesh_ops.json).
+Base: `cyl`. Files: [design](../files/pilot/pilot_mesh_ops.f3d), [readback](../readbacks/pilot/pilot_mesh_ops.json).
 
 | Step | Recipe | Settings | References |
 | --- | --- | --- | --- |
+| TE | `tessellate` | `{"refinement": "MediumTessellateRefinementType", "body_names": ["M"]}` | `{"bodies": [{"body": "Base"}]}` |
 | P1 | `construction_plane` | `{"method": "offset", "offset": 8}` | `{"plane": {"origin": "XY"}}` |
 | MG | `mesh_groups` | `{"method": "FastGenerateFaceGroupsType"}` | `{"mesh": {"mesh_body": "M"}}` |
 | RM | `mesh_remesh` | `{"method": "UniformRemeshType", "density": 0.3}` | `{"mesh": {"mesh_body": "M"}}` |
@@ -477,3 +472,193 @@ Base: `surfl`. Files: [design](../files/pilot/pilot_base_surfl.f3d), [readback](
 | Step | Recipe | Settings | References |
 | --- | --- | --- | --- |
 | F | `stitch` | `{"tolerance": 0.1, "operation": "NewBodyFeatureOperation"}` | `{"bodies": [{"body": "S1"}, {"body": "S2"}]}` |
+
+## pilot_none
+
+**The base model alone.** The block without a further feature.
+
+Base: `block`. Files: [design](../files/pilot/pilot_none.f3d), [readback](../readbacks/pilot/pilot_none.json).
+
+| Step | Recipe | Settings | References |
+| --- | --- | --- | --- |
+| F | `none` |  |  |
+
+## pilot_emboss
+
+**Emboss of a square.** Raises a 10 mm square, drawn on a plane at z = 20, by 1 mm on the top face of the block. The volume grows by 100 mm3.
+
+Base: `block`. Files: [design](../files/pilot/pilot_emboss.f3d), [readback](../readbacks/pilot/pilot_emboss.json).
+
+| Step | Recipe | Settings | References |
+| --- | --- | --- | --- |
+| F | `emboss` | `{"sketches": [{"name": "E", "plane": "offset:XY:20", "curves": [{"line": [[15, 10], [25, 10]]}, {"line": [[25, 10], [25, 20]]}, {"line": [[25, 20], [15, 20]]}, {"line": [[15, 20], [15, 10]]}]}], "depth": 1}` | `{"profile": [{"profile": {"sketch": "E", "at": [20, 15]}}], "faces": [{"face": {"at": [20, 15, 10], "n": [0, 0, 1]}}]}` |
+
+## pilot_hole
+
+**Counterbore Hole.** A Hole of diameter 4 mm and depth 6 mm with a counterbore of 8 mm and 2 mm, at a sketch point on the top face. The tip angle of 180 degrees gives a flat bottom.
+
+Base: `block`. Files: [design](../files/pilot/pilot_hole.f3d), [readback](../readbacks/pilot/pilot_hole.json).
+
+| Step | Recipe | Settings | References |
+| --- | --- | --- | --- |
+| F | `hole` | `{"sketches": [{"name": "H", "plane": {"face": {"at": [20, 15, 10], "n": [0, 0, 1]}}, "curves": [{"point": [20, 15], "name": "p"}]}], "kind": "counterbore", "diameter": 4, "cbore_diameter": 8, "cbore_depth": 2, "position": {"type": "sketch_points", "points": [{"curve": "H.p"}]}, "extent": {"type": "distance", "distance": 6, "direction": "PositiveExtentDirection"}, "tip_angle": 180}` |  |
+
+## pilot_offset_faces
+
+**Offset Faces.** Moves the top face of the block 3 mm outward.
+
+Base: `block`. Files: [design](../files/pilot/pilot_offset_faces.f3d), [readback](../readbacks/pilot/pilot_offset_faces.json).
+
+| Step | Recipe | Settings | References |
+| --- | --- | --- | --- |
+| F | `offset_faces` | `{"distance": 3}` | `{"faces": [{"face": {"at": [20, 15, 10], "n": [0, 0, 1]}}]}` |
+
+## pilot_delete_face
+
+**Delete Face of a hole.** Deletes the wall of the hole, and the block closes. The volume is that of the block without the hole.
+
+Base: `holed`. Files: [design](../files/pilot/pilot_delete_face.f3d), [readback](../readbacks/pilot/pilot_delete_face.json).
+
+| Step | Recipe | Settings | References |
+| --- | --- | --- | --- |
+| F | `delete_face` |  | `{"faces": [{"face": {"at": [25, 15, 5]}}]}` |
+
+## pilot_split_face
+
+**Split Face with a sketch line.** Splits the top face of the block at x = 15. The body has seven faces and an unchanged volume.
+
+Base: `block`. Files: [design](../files/pilot/pilot_split_face.f3d), [readback](../readbacks/pilot/pilot_split_face.json).
+
+| Step | Recipe | Settings | References |
+| --- | --- | --- | --- |
+| F | `split_face` | `{"sketches": [{"name": "S", "plane": {"face": {"at": [20, 15, 10], "n": [0, 0, 1]}}, "curves": [{"line": [[15, 0], [15, 30]], "name": "l"}]}], "method": "intersection"}` | `{"faces": [{"face": {"at": [20, 15, 10], "n": [0, 0, 1]}}], "tools": [{"curve": "S.l"}]}` |
+
+## pilot_offset_surface
+
+**Offset of a surface.** Makes a second surface 3 mm from the first, at y = -3.
+
+Base: `surf`. Files: [design](../files/pilot/pilot_offset_surface.f3d), [readback](../readbacks/pilot/pilot_offset_surface.json).
+
+| Step | Recipe | Settings | References |
+| --- | --- | --- | --- |
+| F | `offset_surface` | `{"operation": "NewBodyFeatureOperation", "distance": 3, "chain": false}` | `{"faces": [{"face": {"at": [20, 0, 10]}}]}` |
+
+## pilot_trim
+
+**Trim of a surface.** Uses `S1` as the tool and removes the half of `S2` with y > 0.
+
+Base: `surfx`. Files: [design](../files/pilot/pilot_trim.f3d), [readback](../readbacks/pilot/pilot_trim.json).
+
+| Step | Recipe | Settings | References |
+| --- | --- | --- | --- |
+| F | `trim` | `{"cells": [[20, 5, 10]]}` | `{"tool": {"body": "S1"}}` |
+
+## pilot_untrim
+
+**Untrim of a trimmed surface.** Trims a circle of radius 5 mm out of the surface. Untrim then removes all loops and extends the surface by 2 mm on each side.
+
+Base: `surf`. Files: [design](../files/pilot/pilot_untrim.f3d), [readback](../readbacks/pilot/pilot_untrim.json).
+
+| Step | Recipe | Settings | References |
+| --- | --- | --- | --- |
+| F | `untrim` | `{"setup": [{"id": "TR", "recipe": "trim", "params": {"cells": [[20, 0, 10]], "sketches": [{"name": "S", "plane": "XZ", "curves": [{"circle": {"c": [20, -10], "r": 5}, "name": "c"}]}]}, "refs": {"tool": {"curve": "S.c"}}}], "loops": "AllLoopsUntrimType", "extension": 2}` | `{"faces": [{"face": {"at": [5, 0, 10]}}]}` |
+
+## pilot_extend
+
+**Extend of a surface.** Extends the surface by 5 mm at its top edge.
+
+Base: `surf`. Files: [design](../files/pilot/pilot_extend.f3d), [readback](../readbacks/pilot/pilot_extend.json).
+
+| Step | Recipe | Settings | References |
+| --- | --- | --- | --- |
+| F | `extend` | `{"distance": 5, "extend_type": "NaturalSurfaceExtendType"}` | `{"edges": [{"edge": {"at": [20, 0, 20]}}]}` |
+
+## pilot_ruled
+
+**Ruled surface.** A surface of 5 mm width, normal to `S1` at its top edge, as a new body.
+
+Base: `surf`. Files: [design](../files/pilot/pilot_ruled.f3d), [readback](../readbacks/pilot/pilot_ruled.json).
+
+| Step | Recipe | Settings | References |
+| --- | --- | --- | --- |
+| F | `ruled` | `{"distance": 5, "angle": 0, "ruled_type": "NormalRuledSurfaceType", "operation": "NewBodyFeatureOperation"}` | `{"edges": [{"edge": {"at": [20, 0, 20]}}]}` |
+
+## pilot_reverse_normal
+
+**Reverse Normal.** Turns the normal of the surface. The shape does not change.
+
+Base: `surf`. Files: [design](../files/pilot/pilot_reverse_normal.f3d), [readback](../readbacks/pilot/pilot_reverse_normal.json).
+
+| Step | Recipe | Settings | References |
+| --- | --- | --- | --- |
+| F | `reverse_normal` |  | `{"bodies": [{"body": "S1"}]}` |
+
+## pilot_delete_surface_face
+
+**Delete a face of a surface body.** Deletes the face at x = 40 of the four side faces. The body stays open there.
+
+Base: `surfbox`. Files: [design](../files/pilot/pilot_delete_surface_face.f3d), [readback](../readbacks/pilot/pilot_delete_surface_face.json).
+
+| Step | Recipe | Settings | References |
+| --- | --- | --- | --- |
+| F | `delete_surface_face` |  | `{"faces": [{"face": {"at": [40, 15, 5]}}]}` |
+
+## pilot_edge_flange
+
+**Edge Flange.** A flange of 20 mm at 90 degrees along the edge x = 60 of the sheet.
+
+Base: `smplate`. Files: [design](../files/pilot/pilot_edge_flange.f3d), [readback](../readbacks/pilot/pilot_edge_flange.json).
+
+| Step | Recipe | Settings | References |
+| --- | --- | --- | --- |
+| F | `edge_flange` | `{"height": 20, "angle": 90}` | `{"edges": [{"edge": {"at": [60, 20, 2]}}]}` |
+
+## pilot_unfold
+
+**Unfold of two bends.** Makes a flange at each of two opposite edges and unfolds both. The sheet is then flat.
+
+Base: `smplate`. Files: [design](../files/pilot/pilot_unfold.f3d), [readback](../readbacks/pilot/pilot_unfold.json).
+
+| Step | Recipe | Settings | References |
+| --- | --- | --- | --- |
+| F | `unfold` | `{"setup": [{"id": "EA", "recipe": "edge_flange", "params": {"height": 20, "angle": 90}, "refs": {"edges": [{"edge": {"at": [60, 20, 2]}}]}}, {"id": "EB", "recipe": "edge_flange", "params": {"height": 20, "angle": 90}, "refs": {"edges": [{"edge": {"at": [0, 20, 2]}}]}}]}` | `{"stationary": {"face": {"at": [30, 20, 2], "n": [0, 0, 1]}}, "bends": [{"face": {"at": [62.82842712474619, 20, 1.1715728752538097]}}, {"face": {"at": [-2.8284271247461903, 20, 1.1715728752538097]}}]}` |
+
+## pilot_refold
+
+**Refold.** As `pilot_unfold`, followed by a Refold of both bends.
+
+Base: `smplate`. Files: [design](../files/pilot/pilot_refold.f3d), [readback](../readbacks/pilot/pilot_refold.json).
+
+| Step | Recipe | Settings | References |
+| --- | --- | --- | --- |
+| F | `refold` | `{"setup": [{"id": "EA", "recipe": "edge_flange", "params": {"height": 20, "angle": 90}, "refs": {"edges": [{"edge": {"at": [60, 20, 2]}}]}}, {"id": "EB", "recipe": "edge_flange", "params": {"height": 20, "angle": 90}, "refs": {"edges": [{"edge": {"at": [0, 20, 2]}}]}}, {"id": "UF", "recipe": "unfold", "params": {}, "refs": {"stationary": {"face": {"at": [30, 20, 2], "n": [0, 0, 1]}}, "bends": [{"face": {"at": [62.82842712474619, 20, 1.1715728752538097]}}, {"face": {"at": [-2.8284271247461903, 20, 1.1715728752538097]}}]}}]}` | `{"unfold": {"step": "UF"}}` |
+
+## pilot_rip
+
+**Rip between two points.** The case names the middle of two opposite edges. Fusion makes the Rip of 1 mm along the diagonal of the sheet, and the sheet falls into two bodies.
+
+Base: `smplate`. Files: [design](../files/pilot/pilot_rip.f3d), [readback](../readbacks/pilot/pilot_rip.json).
+
+| Step | Recipe | Settings | References |
+| --- | --- | --- | --- |
+| F | `rip` | `{"type": "points", "gap": 1}` | `{"a": {"edge": {"at": [0, 20, 2]}}, "b": {"edge": {"at": [60, 20, 2]}}}` |
+
+## pilot_corner_closure
+
+**Corner Closure.** Two flanges of 15 mm meet at the corner (60, 40). The Corner Closure joins them with the settings of the sheet-metal rule.
+
+Base: `smplate`. Files: [design](../files/pilot/pilot_corner_closure.f3d), [readback](../readbacks/pilot/pilot_corner_closure.json).
+
+| Step | Recipe | Settings | References |
+| --- | --- | --- | --- |
+| F | `corner_closure` | `{"setup": [{"id": "EA", "recipe": "edge_flange", "params": {"height": 15, "angle": 90}, "refs": {"edges": [{"edge": {"at": [60, 20, 2]}}]}}, {"id": "EB", "recipe": "edge_flange", "params": {"height": 15, "angle": 90}, "refs": {"edges": [{"edge": {"at": [30, 40, 2]}}]}}], "bends": 2}` | `{"dominant": {"edge": {"at": [62, 40, 9.5]}}, "submissive": {"edge": {"at": [60, 42, 9.5]}}}` |
+
+## pilot_sheet_rule
+
+**Sheet-metal rule with another bend radius.** Copies the active rule as `R5`, sets its bend radius to 5 mm and makes it active. An Edge Flange of 20 mm then bends with this radius.
+
+Base: `smplate`. Files: [design](../files/pilot/pilot_sheet_rule.f3d), [readback](../readbacks/pilot/pilot_sheet_rule.json).
+
+| Step | Recipe | Settings | References |
+| --- | --- | --- | --- |
+| F | `edge_flange` | `{"setup": [{"id": "RU", "recipe": "sheet_rule", "params": {"name": "R5", "bend_radius": 5}, "refs": {}}], "height": 20, "angle": 90}` | `{"edges": [{"edge": {"at": [60, 20, 2]}}]}` |

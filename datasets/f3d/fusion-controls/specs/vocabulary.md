@@ -8,7 +8,7 @@
 | Key | Content |
 | --- | --- |
 | `id` | Name of the design and of its files |
-| `mode` | `api`: built through Fusion's public Python API |
+| `mode` | `api`: built through Fusion's public Python API. `ui`: built by hand, see [Designs built by hand](#designs-built-by-hand) |
 | `recipe` | The tool that the case uses, or `sequence` for a list of steps |
 | `base` | The base model |
 | `tool`, `factor`, `tests` | Labels for people |
@@ -207,6 +207,40 @@ The recipes that the base models and the cases use. Every recipe also takes `set
 | `decal` | Decals | **at**, opacity, chain | faces | Image as canvas. |
 | `analysis` | design.analyses | **type**, distance | bodies, direction | `type`: zebra, draft, curvature_map, section (`direction` = the section plane). |
 | `import_svg` | Sketch.importSVG | **x**, **y**, **scale** | sketch | SVG: one closed path, the triangle (0,0) (20,0) (0,10). |
+| `none` | - |  |  | The base model alone. |
+| `emboss` | EmbossFeatures | **depth**, tangent_chain, horizontal, vertical, rotation | profile, faces | A positive `depth` embosses, a negative one debosses. `horizontal`, `vertical` and `rotation` move the profile on the face. |
+| `boss` | BossFeatures | side1, side2, offset, default_direction | points, participants | Keys of `side1` and `side2` are the property names of the side input. Needs the Design Extension; no design of this set uses it. |
+| `hole` | HoleFeatures | **kind**, **diameter**, **position**, **extent**, cbore_diameter, cbore_depth, csink_diameter, csink_angle, tip_angle, default_direction, tap | participants | `kind`: simple, counterbore, countersink. `position`: {type:"sketch_points", points}, {type:"point", plane, at}, {type:"center", plane, edge}, {type:"plane_offsets", plane, at, edge1, offset1, edge2, offset2}, {type:"on_edge", plane, edge, where}. `extent`: distance, through_all or to_entity with `match_shape`. `tap`: {type, thread_type, designation, class, right_handed, modeled, length, offset}. |
+| `offset_faces` | OffsetFacesFeatures | **distance** | faces |  |
+| `delete_face` | DeleteFaceFeatures |  | faces | Deletes faces of a solid and heals it. |
+| `merge_faces` | MergeFacesFeatures | chain | faces | Fusion refused every case that we tried. No design of this set uses it. |
+| `split_face` | SplitFaceFeatures | **method**, extended | faces, tools, direction | `method`: intersection, along_vector (`direction`), closest_point. |
+| `offset_surface` | OffsetFeatures | **distance**, **operation**, chain | faces |  |
+| `trim` | TrimFeatures | **cells** | tool | `cells`: points; each one selects the nearest cell, and Trim removes the selected cells. |
+| `untrim` | UntrimFeatures | **loops**, extension | faces | `loops`: UntrimLoopTypes name. |
+| `extend` | ExtendFeatures | **distance**, **extend_type**, chain | edges | `extend_type`: SurfaceExtendTypes name. |
+| `ruled` | RuledSurfaceFeatures | **distance**, **angle**, **ruled_type**, **operation**, alternate_face, corner | edges, direction | `ruled_type`: RuledSurfaceTypes name; a direction type needs `direction`. |
+| `reverse_normal` | ReverseNormalFeatures |  | bodies | Surface bodies. |
+| `delete_surface_face` | SurfaceDeleteFaceFeatures |  | faces | Deletes the faces without healing. |
+| `edge_flange` | FlangeFeatures.createEdgeFlangeInput | **height**, angle, flipped, datum, bend_position, miter, radius, to, to_offset | edges | `radius` overrides the rule. `datum`: part of a FlangeHeightDatumTypes name. |
+| `unfold` | UnfoldFeatures | all_bends | stationary, bends | `bends`: cylindrical bend faces. |
+| `refold` | RefoldFeatures |  | unfold | `unfold`: the Unfold step. |
+| `rip` | RipFeatures | **type**, gap, offset_one, offset_two | face, edge, a, b | `type`: face (`face`), edge (`edge`), points (from `a` to `b`, each a vertex or an edge). |
+| `corner_closure` | CornerClosureFeatures | **bends**, shape, size, placement, radius | dominant, submissive | `bends`: 2 or 3. The overrides take the place of the values of the rule. |
+| `sheet_rule` | DesignSheetMetalRules.addByCopy | **name**, thickness, k_factor, bend_radius |  | Copies the active rule, sets the values that are given and makes the copy active. |
+| `configuration` | Design.createConfiguredDesign | **columns**, **rows**, active |  | `columns`: [{kind: suppress, param or visibility, of}]. `rows`: [{name, cells}]. Not every account can use it; no design of this set does. |
+
+## Designs built by hand
+
+The API cannot make every feature. A design with `mode` `ui` is built by hand in Fusion. Its line in `cases.jsonl` has the same keys, with these differences:
+
+- `recipe` is `sequence`, and each step in `params.steps` has the recipe `ui`.
+- `params.command` is the English name of the command in Fusion, with its menu path, such as `Solid > Create > Hole`.
+- `params.inputs` lists each field of the dialog in its order, as `[label, value]`. A value is the text that was typed or the option that was chosen. A field that kept its default is listed with that value.
+- `refs` names the selected geometry by position, under the label of its field, in the forms of [References](#references).
+- A step that the API can make keeps its own recipe, so that a hand-built design can start from a base model of this file.
+
+The script reads such a design back in the same way as the others: from the exported file.
 
 ## Notes on the Fusion API
 
