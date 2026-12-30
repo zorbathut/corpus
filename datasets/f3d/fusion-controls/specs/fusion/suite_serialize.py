@@ -12,7 +12,7 @@ ERR = 'API_ERR'
 SKIP = {'cast', 'classType', 'this', 'thisown', 'objectType', 'deleteMe', 'attributes', 'nativeObject', 'assemblyContext',
         'timelineObject', 'linkedFeatures', 'faces', 'bodies', 'entityToken', 'meshManager', 'isValid', 'evaluator', 'geometricProperties',
         'physicalProperties', 'boundingBox', 'orientedMinimumBoundingBox', 'preciseBoundingBox', 'dataComponent', 'parent', 'parentDesign', 'parentComponent',
-        'parentSketch', 'parentFeature', 'parentBody', 'parentPatternElements', 'body', 'appearance', 'material', 'tempId', 'revisionId',
+        'parentSketch', 'parentSketchText', 'parentFeature', 'parentLoftSection', 'parentEnvelope', 'parentBody', 'parentPatternElements', 'body', 'appearance', 'material', 'tempId', 'revisionId',
         'documentReference', 'isDefault'}
 
 NAMED = {'Component', 'Occurrence', 'ConstructionPlane', 'ConstructionAxis', 'ConstructionPoint', 'Sketch', 'Joint', 'AsBuiltJoint', 'JointOrigin',
@@ -60,7 +60,9 @@ def tname(v):
 
 
 def component_of(v):
-    """The name of the component that holds `v`; None where the type states none."""
+    """The name of the component that holds `v`; None where the type states none. The `component` of an occurrence is the one that it places."""
+    if tname(v) == 'Occurrence':
+        return None
     for a in ('parentComponent', 'component'):
         if hasattr(v, a):
             return g(lambda: getattr(v, a).name)

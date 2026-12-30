@@ -210,7 +210,7 @@ def sketch_rec(rd, s, planes):
                 d[k] = v
         return d
 
-    index = g(lambda: s.timelineObject.index)
+    index = g(lambda: s.timelineObject.index if s.timelineObject else None)
     plane = planes.get(index)
     return {'name': s.name, 'component': g(lambda: s.parentComponent.name), 'timeline_index': index,
             'transform_mm': g(lambda: matrix_mm(s.transform, 4)), 'origin_mm': g(lambda: mm3(s.origin)),
@@ -232,7 +232,7 @@ def occurrences(rd):
     out = [{'path': o.fullPathName, 'component': o.component.name, 'transform_mm': g(lambda: matrix_mm(o.transform2, 4)),
             'isGrounded': g(lambda: o.isGrounded), 'isGroundToParent': g(lambda: o.isGroundToParent), 'visible': g(lambda: o.isLightBulbOn)}
            for o in seq(rd.root.allOccurrences)]
-    return {'occurrences': out, 'pending_snapshot': g(lambda: rd.design.snapshots.hasPendingSnapshot)}
+    return out
 
 
 def joints(rd):
@@ -331,6 +331,8 @@ def readback(design, keys):
     out['params'] = parameters(rd) if parametric else []
     out['sketches'] = all_sketches(rd, planes, design.timeline if parametric else None)
     out['occurrences'] = occurrences(rd)
+    if parametric:
+        out['pending_snapshot'] = g(lambda: design.snapshots.hasPendingSnapshot)
     out['joints'] = joints(rd)
     out['tspline'] = tsplines(rd)
     out['document_units'] = g(lambda: design.fusionUnitsManager.distanceDisplayUnits)
