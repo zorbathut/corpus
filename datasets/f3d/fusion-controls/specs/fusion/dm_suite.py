@@ -16,6 +16,7 @@ if HERE not in sys.path:
 
 def _load():
     import suite_core, suite_recipes, suite_serialize, suite_readback
+    importlib.reload(SCRUB)
     importlib.reload(suite_core)
     importlib.reload(suite_recipes)
     importlib.reload(suite_serialize)
@@ -98,7 +99,7 @@ def run(context):
             rec = build_case(app, core, recs, rbk, c, bases, out_dir)
             open(prog_path, 'a', encoding='utf-8').write(json.dumps(rec) + '\n')
             os.remove(cur_path)
-            res['done'].append({k: rec.get(k) for k in ('id', 'status', 'error', 'expect_mismatch', 'export_mismatch', 'secs')})
+            res['done'].append({k: rec.get(k) for k in ('id', 'status', 'error', 'expect_mismatch', 'export_mismatch', 'api_errors', 'secs')})
     except Exception:
         res['error'] = traceback.format_exc()
     SCRUB.dump(res, open(os.path.join(Q, 'suite_result.json'), 'w'), indent=1)
@@ -157,9 +158,11 @@ def build_case(app, core, recs, rbk, c, bases, out_dir):
                 raise core.StepError('the export failed')
             docs.pop().close(False)
             docs.append(open_export(app, path))
-            design = adsk.fusion.Design.cast(docs[-1].products.itemByProductType('DesignProductType'))
+            design = adsk.fusion.Design.cast(app.activeProduct)
             rb, unknown = rbk.readback(design, set(c.get('readback', [])))
             result['readback'] = rb
+            result['api_errors'] = rbk.api_errors(rb)
+            rec['api_errors'] = len(result['api_errors'])
             result['expect'] = c.get('expect')
             result['expect_mismatch'] = check_expect(c.get('expect'), rb, bool(failed))
             result['export_mismatch'] = ['%s: %r before the export, %r in the opened export' % (k, v, rb[k])

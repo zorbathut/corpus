@@ -22,7 +22,6 @@ EXPAND_ENDS = ('Definition', 'Input', 'Override', 'Limits', 'Motion', 'EdgeSet',
                'JointGeometry', 'RuleValue', 'ThreadInfo', 'Relationship', 'Envelope', 'Control', 'SystemGeometry', 'Path', 'Alignment', 'Side')
 
 PARAMS = {'ModelParameter', 'UserParameter', 'Parameter'}
-CONIC_RADII = ('radius', 'majorRadius', 'minorRadius')
 
 
 def g(fn):
@@ -68,6 +67,25 @@ def matrix_mm(m, n):
     return rows
 
 
+def weights(c, surface):
+    """The weights from getData, or None where the geometry is not rational. The place of each value in the result
+    is checked against the properties that give the same value."""
+    d = c.getData()
+    if surface:
+        ok, deg_u, deg_v, n_u, n_v, points, knots_u, knots_v, w = d[:9]
+        same = [deg_u, deg_v, n_u, n_v, len(knots_u), len(knots_v)] == [c.degreeU, c.degreeV, c.controlPointCountU, c.controlPointCountV,
+                                                                        len(c.knotsU), len(c.knotsV)]
+    else:
+        ok, points, degree, knots, rational, w = d[:6]
+        same = [degree, len(knots), rational] == [c.degree, len(c.knots), c.isRational]
+        if same and not rational:
+            return None
+    w = [r6(float(x)) for x in w or []]
+    if not ok or not same or len(w) not in ((0, len(points)) if surface else (len(points),)):
+        raise ValueError('getData does not agree with the properties')
+    return w or None
+
+
 def nurbs(c, surface=False):
     d = {'control_points_mm': [mm3(p) for p in c.controlPoints]}
     if surface:
@@ -75,9 +93,7 @@ def nurbs(c, surface=False):
                  count=[c.controlPointCountU, c.controlPointCountV])
     else:
         d.update(degree=c.degree, knots=[r6(k) for k in c.knots], periodic=g(lambda: c.isPeriodic), closed=g(lambda: c.isClosed))
-    w = g(lambda: [r6(x) for x in c.weights]) if g(lambda: c.isRational) is True else None
-    if w is not None:
-        d['weights'] = w
+    d['weights'] = g(lambda: weights(c, surface))
     return d
 
 
