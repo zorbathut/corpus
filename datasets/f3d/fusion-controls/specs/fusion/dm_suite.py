@@ -83,7 +83,7 @@ def run(context):
             crashed = open(cur_path).read().strip()
             if crashed and crashed not in done:
                 rec = {'id': crashed, 'status': 'failed', 'error': 'Fusion stopped (crash or hang) while building this case', 'crash': True}
-                open(prog_path, 'a', encoding='utf-8').write(json.dumps(rec) + '\n')
+                open(prog_path, 'a', encoding='utf-8').write(SCRUB.dumps(rec) + '\n')
                 done[crashed] = rec
             os.remove(cur_path)
         t0 = time.time()
@@ -97,7 +97,7 @@ def run(context):
                 break
             open(cur_path, 'w').write(cid)
             rec = build_case(app, core, recs, rbk, c, bases, out_dir)
-            open(prog_path, 'a', encoding='utf-8').write(json.dumps(rec) + '\n')
+            open(prog_path, 'a', encoding='utf-8').write(SCRUB.dumps(rec) + '\n')
             os.remove(cur_path)
             res['done'].append({k: rec.get(k) for k in ('id', 'status', 'error', 'expect_mismatch', 'export_mismatch', 'api_errors', 'secs')})
     except Exception:

@@ -2,7 +2,7 @@
 # CC0 control-suite builder: readback of a design that was exported and opened again.
 import adsk.core, adsk.fusion
 from suite_core import seq, mm3, face_normal
-from suite_serialize import ERR, Serializer, g, is_err, num, xyz, tname, matrix_mm
+from suite_serialize import ERR, Serializer, component_of, g, is_err, num, xyz, tname, matrix_mm
 
 SCHEMA_VERSION = 2
 UNITS = {'suffix _mm, _mm2, _mm3': 'mm, mm2, mm3', 'suffix _rad': 'radians',
@@ -89,6 +89,17 @@ def timeline_items(tl):
     return items
 
 
+def filled(end, before):
+    """`end` with the value of `before` in each place that the API refuses at the end of the timeline."""
+    if is_err(end) and before is not None:
+        return before
+    if isinstance(end, dict) and isinstance(before, dict):
+        return {k: filled(v, before.get(k)) for k, v in end.items()}
+    if isinstance(end, list) and isinstance(before, list) and len(end) == len(before):
+        return [filled(v, w) for v, w in zip(end, before)]
+    return end
+
+
 def walk(rd, tl):
     """The properties of each item: `props` with the marker before the feature, where its inputs read, and `at_end` with the marker at the
     end of the timeline, for each property that gives another value there. A result can read as empty before the feature, so both values stay.
@@ -110,7 +121,7 @@ def walk(rd, tl):
             before = g(lambda: rd.s.props(tl.item(i).entity)) if rolled is True else rolled
             rec = {'index': i, 'object': kinds[i], 'rolled': rolled if is_err(rolled) else bool(rolled)}
             if isinstance(before, dict) and isinstance(end[i], dict):
-                late = {k: v for k, v in end[i].items() if not is_err(v) and before.get(k, ERR) != v}
+                late = {k: v for k, v in filled(end[i], before).items() if not is_err(v) and before.get(k, ERR) != v}
                 rec['props'] = {k: v for k, v in before.items() if not (is_err(v) and k in late)}
                 rec['at_end'] = late
             else:
@@ -120,7 +131,7 @@ def walk(rd, tl):
         tl.moveToEnd()
         for rec in out:
             t = tl.item(rec['index'])
-            rec.update(name=g(lambda: t.name), component=g(lambda: t.entity.parentComponent.name))
+            rec.update(name=g(lambda: t.name), component=g(lambda: component_of(t.entity)))
     finally:
         tl.markerPosition = home
     return out, planes
@@ -139,9 +150,11 @@ def curve_rec(rd, i, c, pid):
     t = tname(c)
     if t not in KNOWN_CURVES:
         rd.s.unknown.setdefault(t, 'sketch curve without a rule')
-    rec = {'id': 'curve:%d' % i, 'type': t, 'construction': g(lambda: c.isConstruction), 'centerline': g(lambda: c.isCenterLine),
+    rec = {'id': 'curve:%d' % i, 'type': t, 'construction': g(lambda: c.isConstruction),
            'reference': g(lambda: c.isReference), 'fixed': g(lambda: c.isFixed), 'linked': g(lambda: c.isLinked),
            'fully_constrained': g(lambda: c.isFullyConstrained)}
+    if hasattr(c, 'isCenterLine'):
+        rec['centerline'] = g(lambda: c.isCenterLine)
     for a, k in CURVE_POINTS.items():
         if hasattr(c, a):
             p = g(lambda: getattr(c, a))
@@ -162,6 +175,18 @@ def curve_rec(rd, i, c, pid):
         rec['degree'] = g(lambda: c.degree)
     rec['geometry'] = rd.s.geo(lambda: c.geometry)
     return rec
+
+
+def all_sketches(rd, planes, tl):
+    """Every sketch. A sketch after the marker exists only while the marker stands at the end."""
+    home = tl.markerPosition if tl else None
+    try:
+        if tl:
+            tl.moveToEnd()
+        return [sketch_rec(rd, s, planes) for c in rd.components() for s in seq(c.sketches)]
+    finally:
+        if tl:
+            tl.markerPosition = home
 
 
 def text_rec(rd, i, t):
@@ -214,10 +239,11 @@ def joints(rd):
     out = []
     for coll_name in ('allJoints', 'allAsBuiltJoints'):
         for j in seq(getattr(rd.root, coll_name)):
-            rec = {'collection': coll_name, 'name': j.name, 'motion': rd.s.geo(lambda: j.jointMotion), 'health': g(lambda: j.healthState),
+            rec = {'collection': coll_name, 'name': j.name, 'motion': rd.s.geo(lambda: j.jointMotion),
                    'occurrences': [rd.s.geo(lambda: j.occurrenceOne), rd.s.geo(lambda: j.occurrenceTwo)]}
             if coll_name == 'allJoints':
-                rec.update(offset=rd.s.geo(lambda: j.offset), angle=rd.s.geo(lambda: j.angle), flipped=g(lambda: j.isFlipped))
+                rec.update(offset=rd.s.geo(lambda: j.offset), angle=rd.s.geo(lambda: j.angle), flipped=g(lambda: j.isFlipped),
+                           health=g(lambda: j.healthState))
             for a in ('geometryOrOriginOne', 'geometryOrOriginTwo', 'geometry'):
                 gg = g(lambda: getattr(j, a))
                 if gg is not None and not is_err(gg):
@@ -268,7 +294,7 @@ def totals(design):
     rd = Read(design)
     bc = bodies_with_comp(rd)
     return {'volume_mm3': round(sum(b.volume for b, _, _ in bc if b.isSolid) * 1000, 4), 'area_mm2': round(sum(b.area for b, _, _ in bc) * 100, 4),
-            'body_count': len(bc), 'mesh_body_count': len(all_mesh(rd))}
+            'body_count': len(bc), 'mesh_body_count': len(all_mesh(rd)), 'mesh_triangles': [g(lambda: m.mesh.triangleCount) for m, _ in all_mesh(rd)]}
 
 
 def api_errors(x, path=''):
@@ -302,8 +328,8 @@ def readback(design, keys):
     if bc:
         out['bbox_mm'] = bbox(bc)
     out['mesh'] = [mesh_rec(m, p) for m, p in all_mesh(rd)]
-    out['params'] = parameters(rd)
-    out['sketches'] = [sketch_rec(rd, s, planes) for c in rd.components() for s in seq(c.sketches)]
+    out['params'] = parameters(rd) if parametric else []
+    out['sketches'] = all_sketches(rd, planes, design.timeline if parametric else None)
     out['occurrences'] = occurrences(rd)
     out['joints'] = joints(rd)
     out['tspline'] = tsplines(rd)

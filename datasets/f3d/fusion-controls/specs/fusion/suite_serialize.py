@@ -12,14 +12,15 @@ ERR = 'API_ERR'
 SKIP = {'cast', 'classType', 'this', 'thisown', 'objectType', 'deleteMe', 'attributes', 'nativeObject', 'assemblyContext',
         'timelineObject', 'linkedFeatures', 'faces', 'bodies', 'entityToken', 'meshManager', 'isValid', 'evaluator', 'geometricProperties',
         'physicalProperties', 'boundingBox', 'orientedMinimumBoundingBox', 'preciseBoundingBox', 'dataComponent', 'parent', 'parentDesign', 'parentComponent',
-        'parentSketch', 'parentFeature', 'parentBody', 'parentPatternElements', 'body', 'appearance', 'material', 'tempId', 'revisionId'}
+        'parentSketch', 'parentFeature', 'parentBody', 'parentPatternElements', 'body', 'appearance', 'material', 'tempId', 'revisionId',
+        'documentReference', 'isDefault'}
 
 NAMED = {'Component', 'Occurrence', 'ConstructionPlane', 'ConstructionAxis', 'ConstructionPoint', 'Sketch', 'Joint', 'AsBuiltJoint', 'JointOrigin',
          'AssemblyConstraint', 'TangentRelationship', 'RigidGroup', 'MotionLink', 'ContactSet', 'MeshBody', 'TSplineBody', 'Appearance', 'Material',
          'Canvas', 'Decal', 'SheetMetalRule', 'UserCoordinateSystem', 'Snapshot', 'NamedView', 'FlatPattern', 'Analysis'}
 
 EXPAND_ENDS = ('Definition', 'Input', 'Override', 'Limits', 'Motion', 'EdgeSet', 'FaceSet', 'Settings', 'Section', 'PathEntity', 'PatternElement',
-               'JointGeometry', 'RuleValue', 'ThreadInfo', 'Relationship', 'Envelope', 'Control', 'SystemGeometry', 'Path', 'Alignment', 'Side')
+               'JointGeometry', 'RuleValue', 'EndCondition', 'OccurrenceResult', 'ThreadInfo', 'Relationship', 'Envelope', 'Control', 'SystemGeometry', 'Path', 'Alignment', 'Side')
 
 PARAMS = {'ModelParameter', 'UserParameter', 'Parameter'}
 
@@ -56,6 +57,14 @@ def xy_mm(p):
 def tname(v):
     ot = getattr(v, 'objectType', None)
     return ot.split('::')[-1] if isinstance(ot, str) else type(v).__name__
+
+
+def component_of(v):
+    """The name of the component that holds `v`; None where the type states none."""
+    for a in ('parentComponent', 'component'):
+        if hasattr(v, a):
+            return g(lambda: getattr(v, a).name)
+    return None
 
 
 def matrix_mm(m, n):
@@ -196,8 +205,11 @@ class Serializer:
                                     for lp in seq(p.profileLoops)])}
 
     def parameter(self, p):
-        return {'type': tname(p), 'name': g(lambda: p.name), 'expression': g(lambda: p.expression), 'value': num(lambda: p.value),
-                'unit': g(lambda: p.unit)}
+        d = {'type': tname(p), 'name': g(lambda: p.name), 'expression': g(lambda: p.expression), 'value': num(lambda: p.value),
+             'unit': g(lambda: p.unit)}
+        if is_err(d['value']) and hasattr(p, 'textValue'):
+            d['value'] = g(lambda: p.textValue)
+        return d
 
     def many(self, v, depth):
         items = seq(v)
@@ -250,7 +262,7 @@ class Serializer:
         if t == 'Occurrence':
             return {'type': t, 'name': g(lambda: v.name), 'path': g(lambda: v.fullPathName)}
         if t in NAMED or t.endswith('Feature') or t.endswith('Analysis'):
-            return {'type': t, 'name': g(lambda: v.name), 'component': g(lambda: v.parentComponent.name) if hasattr(v, 'parentComponent') else None}
+            return {'type': t, 'name': g(lambda: v.name), 'component': component_of(v)}
         if t.endswith(EXPAND_ENDS):
             if depth >= MAX_DEPTH:
                 self.unknown.setdefault(t, 'nested deeper than %d' % MAX_DEPTH)
