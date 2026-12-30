@@ -287,8 +287,8 @@ Base: `cyl`. Files: [design](../files/pilot/pilot_mesh_ops.f3d), [readback](../r
 | TE | `tessellate` | `{"refinement": "MediumTessellateRefinementType", "body_names": ["M"]}` | `{"bodies": [{"body": "Base"}]}` |
 | P1 | `construction_plane` | `{"method": "offset", "offset": 8}` | `{"plane": {"origin": "XY"}}` |
 | MG | `mesh_groups` | `{"method": "FastGenerateFaceGroupsType"}` | `{"mesh": {"mesh_body": "M"}}` |
-| RM | `mesh_remesh` | `{"method": "UniformRemeshType", "density": 0.3}` | `{"mesh": {"mesh_body": "M"}}` |
-| RD | `mesh_reduce` | `{"method": "AdaptiveReduceType", "target": "ProportionMeshReduceTargetType", "proportion": 0.5}` | `{"mesh": {"mesh_body": "M"}}` |
+| RM | `mesh_remesh` | `{"method": "UniformRemeshType", "density": 0.8}` | `{"mesh": {"mesh_body": "M"}}` |
+| RD | `mesh_reduce` | `{"method": "AdaptiveReduceType", "target": "ProportionMeshReduceTargetType", "proportion": 50}` | `{"mesh": {"mesh_body": "M"}}` |
 | SM | `mesh_smooth` | `{"smoothness": 0.1}` | `{"mesh": {"mesh_body": "M"}}` |
 | RP | `mesh_repair` | `{"type": "StitchAndRemoveMeshRepairType"}` | `{"mesh": {"mesh_body": "M"}}` |
 | RN | `mesh_reverse_normal` |  | `{"mesh": {"mesh_body": "M"}}` |

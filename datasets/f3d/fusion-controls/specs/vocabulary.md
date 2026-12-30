@@ -160,7 +160,7 @@ The recipes that the base models and the cases use. Every recipe also takes `set
 | `mesh_convert` | MeshConvertFeatures | **method**, resolution, accuracy, faces, operation, preprocess_holes | mesh |  |
 | `mesh_groups` | MeshGenerateFaceGroupsFeatures | **method**, angle, min_size, tolerance | mesh |  |
 | `mesh_plane_cut` | MeshPlaneCutFeatures | type, flip, fill | mesh, plane | `type`: trim, split_body, split_faces. `fill`: none, minimal, uniform. An absent key keeps the default. |
-| `mesh_reduce` | MeshReduceFeatures | **method**, **target**, deviation, proportion, count | mesh |  |
+| `mesh_reduce` | MeshReduceFeatures | **method**, **target**, deviation, proportion, count | mesh | `proportion` is a percentage, 0 to 100. |
 | `mesh_remesh` | MeshRemeshFeatures | **method**, density, shape, sharp_edges, boundaries | mesh |  |
 | `mesh_remove` | MeshRemoveFeatures |  | mesh |  |
 | `mesh_repair` | MeshRepairFeatures | **type**, rebuild, density, offset | mesh |  |
@@ -249,5 +249,6 @@ Seen in Fusion 2706.1.17 while we built these cases:
 - `setOneSideExtent` ignores its direction argument for a `ThroughAllExtentDefinition`. The direction is the property `isPositiveDirection` of the extent definition.
 - A symmetric Thicken stores twice the value that it gets and applies the stored value on each side.
 - A cosmetic external thread changes the diameter of the whole cylinder.
+- The proportion of a mesh Reduce is a percentage from 0 to 100, so 0.5 keeps half a percent of the triangles.
 - `RectangularPatternFeatures` without a second direction adds one with 3 instances at distance 0, that is coincident copies. The cases always give the second direction.
 - A component's first occurrence is created with `isGroundToParent` true, and it does not move until that is false.
