@@ -3,25 +3,42 @@ import os as _os_s, sys as _sys_s
 _sys_s.path.insert(0, _os_s.path.dirname(_os_s.path.abspath(__file__)))
 import dm_scrub as SCRUB
 # CC0 control-suite runner. Job: queue/suite_job.json beside this file {cases, bases, out, ids?, time_limit_s?, redo?}
-# Each case: new empty design -> base steps -> case step 'F' -> local .f3d export -> close(False) -> open the export as a new local document
-# -> readback -> close(False). Never saved to the cloud.
-import adsk.core, adsk.fusion, datetime, json, os, sys, time, traceback, importlib, hashlib
+# Each case: new empty design -> base steps -> case step 'F' -> local .f3d export -> close(False) -> blank the unused bytes of the export
+# -> open it as a new local document # -> readback -> close(False). Never saved to the cloud.
+import adsk.core, adsk.fusion, datetime, json, os, sys, time, traceback, importlib, hashlib, shutil
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 Q = os.path.join(HERE, 'queue')
-SCRIPTS = ('dm_scrub.py', 'dm_suite.py', 'suite_core.py', 'suite_readback.py', 'suite_recipes.py', 'suite_serialize.py')
+SCRIPTS = ('dm_blank.py', 'dm_scrub.py', 'dm_suite.py', 'suite_core.py', 'suite_readback.py', 'suite_recipes.py', 'suite_serialize.py')
 if HERE not in sys.path:
     sys.path.insert(0, HERE)
 
 
 def _load():
-    import suite_core, suite_recipes, suite_serialize, suite_readback
+    import dm_blank, suite_core, suite_recipes, suite_serialize, suite_readback
     importlib.reload(SCRUB)
+    importlib.reload(dm_blank)
     importlib.reload(suite_core)
     importlib.reload(suite_recipes)
     importlib.reload(suite_serialize)
     importlib.reload(suite_readback)
     return suite_core, suite_recipes, suite_readback
+
+
+def sha256(path):
+    with open(path, 'rb') as fh:
+        return hashlib.sha256(fh.read()).hexdigest()
+
+
+def blank_export(path):
+    """Blank the export in place. The folder `raw` beside it keeps the file as Fusion wrote it."""
+    import dm_blank
+    raw = os.path.join(os.path.dirname(path), 'raw')
+    os.makedirs(raw, exist_ok=True)
+    shutil.copyfile(path, os.path.join(raw, os.path.basename(path)))
+    before = sha256(path)
+    done = dm_blank.blank_file(path)
+    return {'sha256_as_exported': before, 'sha256': sha256(path), 'material_packages': done['packages'], 'blanked_bytes': done['bytes']}
 
 
 def script_hashes():
@@ -32,6 +49,12 @@ def script_hashes():
             files[name] = hashlib.sha256(fh.read().replace(b'\r\n', b'\n')).hexdigest()
     lines = ''.join('%s  %s\n' % (files[n], n) for n in SCRIPTS)
     return {'all': hashlib.sha256(lines.encode()).hexdigest(), 'files': files}
+
+
+def job_images():
+    path = json.load(open(os.path.join(Q, 'suite_job.json'))).get('images', r'C:\Temp\f3d_controls')
+    os.makedirs(path, exist_ok=True)
+    return path
 
 
 def open_export(app, path):
@@ -127,7 +150,9 @@ def build_case(app, core, recs, rbk, c, bases, out_dir):
         design = adsk.fusion.Design.cast(app.activeProduct)
         design.designType = adsk.fusion.DesignTypes.ParametricDesignType
         design.fusionUnitsManager.distanceDisplayUnits = adsk.fusion.DistanceUnits.MillimeterDistanceUnits
-        ctx = core.Ctx(design, cid, Q)
+        # Fusion stores the full path of an inserted image, so the images lie in a neutral folder.
+        images = job_images()
+        ctx = core.Ctx(design, cid, images)
         try:
             for st in bases[c['base']]['steps']:
                 recs.do_step(ctx, st)
@@ -157,6 +182,7 @@ def build_case(app, core, recs, rbk, c, bases, out_dir):
             if not result['export_ok']:
                 raise core.StepError('the export failed')
             docs.pop().close(False)
+            result['file_blanked'] = blank_export(path)
             docs.append(open_export(app, path))
             design = adsk.fusion.Design.cast(app.activeProduct)
             rb, unknown = rbk.readback(design, set(c.get('readback', [])))

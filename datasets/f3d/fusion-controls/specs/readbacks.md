@@ -20,6 +20,7 @@ One JSON file per design, in `readbacks/`, with the id of the design as its name
 | `api_errors` | The path of each value in `readback` that the API refused, with its message |
 | `api_required_defaults` | Values that the case left out, that the API requires, and that the build script chose |
 | `expect`, `expect_mismatch` | Our estimate from before the build, and where Fusion's result differs from it |
+| `file_blanked` | SHA-256 of the export as Fusion wrote it and of the published file, whose unused bytes in the material packages are zero; the number of material packages and of bytes that were not zero |
 | `notes`, `status`, `export_ok`, `secs` | Remarks, result and duration of the build |
 
 ## Values

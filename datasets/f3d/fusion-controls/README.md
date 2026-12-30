@@ -11,7 +11,7 @@ Some of these designs may not decode in cadmpeg yet. They are included on purpos
 
 | Path | Content |
 | --- | --- |
-| `files/pilot/<id>.f3d` | The design, exactly as Fusion exported it |
+| `files/pilot/<id>.f3d` | The design as Fusion exported it, with the unused bytes of its material packages set to zero |
 | `readbacks/pilot/<id>.json` | Fusion's readback of that design |
 | `specs/pilot.md` | One section per design: base model, steps, result |
 | `specs/vocabulary.md` | What the keys, references, base models and recipes mean |
@@ -27,8 +27,12 @@ A design, its readback, its section in `specs/pilot.md` and its line in `specs/c
 
 - Fusion 2706.1.17, on 2026-12-21.
 - A script built every design through Fusion's public Python API. Each one starts from a new empty design; no existing model was opened or imported.
-- The script exported the design with `FusionArchiveExportOptions` and closed it. It then opened the exported file as a new document, read it back and closed it. No document was saved to the cloud.
+- The script exported the design with `FusionArchiveExportOptions` and closed it. It set the unused bytes in the material packages to zero (see below). It then opened the file as a new document, read it back and closed it. No document was saved to the cloud.
 - The script replaces local folders and account names in the readbacks by `<local>` and `<redacted>`. Nothing else in them is changed.
+
+### Blanked bytes
+
+A `.f3d` file is a ZIP archive with a `.protein` material package in it, which is a ZIP archive too. Its streams `InstanceProperties.bin` and `DefinitionIteratorProperties.bin` consist of 136-byte pages, and the last page of each record states how many bytes it uses. The rest of that page carries no data. `specs/fusion/dm_blank.py` sets it to zero after the export. It changes no other content. The readback of each design was made from the blanked file.
 
 If the description and the readback disagree, the readback is right. `specs/pilot.md` names the cases where Fusion did something else than we asked for.
 
