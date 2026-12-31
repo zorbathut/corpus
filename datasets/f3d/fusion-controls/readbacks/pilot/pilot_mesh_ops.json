@@ -1,18 +1,55 @@
 {
+ "schema_version": 2,
  "id": "pilot_mesh_ops",
  "license": "CC0 1.0 (synthetic; built from the suite spec in a new empty design through the Fusion API)",
  "app_version": "2706.1.17",
- "units": "mm, degrees",
+ "built_utc": "2026-12-31T05:39:46Z",
+ "script_sha256": {
+  "all": "324dbf0d3a05443407adf219a7972b5a6ea86633df43cca0259550998c76d8d7",
+  "files": {
+   "dm_blank.py": "77c4d61bf9375d135fe69a868ed1aab015398f6fbaf61b4eba8e4526e0834190",
+   "dm_scrub.py": "ce744198dc4979a5633d919cef7b63cd7d29cea8e1abbd6b0b784d24ea795e6c",
+   "dm_suite.py": "7f13791f263bff5b61f2539bfbba0afa9b55055a3b099b7872f55bb496c830a4",
+   "suite_core.py": "6c612672e6a9c821efbd5e7ebc7b37031f31590748f0180347f557eb224e5a24",
+   "suite_readback.py": "7ae2e33383268bd2e95ff0330ccfbdbc9bcaf1f06a953f3e64294d58c662aa1f",
+   "suite_recipes.py": "a9b6d9532fd8870d263a4a3d70f425d8a263d054dc5b05153edea28d113ab1ba",
+   "suite_serialize.py": "d3a6a85c970e7ee8c45f15a5a7d6c7e882de0dfcdacbee679af38f3562012725"
+  }
+ },
+ "units": {
+  "suffix _mm, _mm2, _mm3": "mm, mm2, mm3",
+  "suffix _rad": "radians",
+  "parameter value and every number without a suffix": "Fusion's internal units: cm, cm2, cm3 and radians",
+  "expression": "text with its unit"
+ },
+ "orientation": "z_up",
  "case": {
   "id": "pilot_mesh_ops",
   "mode": "api",
   "recipe": "sequence",
-  "base": "meshcube",
+  "base": "cyl",
   "tool": "pilot",
   "factor": "pilot",
   "tests": "Pilot: schema and builder check",
   "params": {
    "steps": [
+    {
+     "id": "TE",
+     "recipe": "tessellate",
+     "params": {
+      "refinement": "MediumTessellateRefinementType",
+      "body_names": [
+       "M"
+      ]
+     },
+     "refs": {
+      "bodies": [
+       {
+        "body": "Base"
+       }
+      ]
+     }
+    },
     {
      "id": "P1",
      "recipe": "construction_plane",
@@ -43,7 +80,7 @@
      "recipe": "mesh_remesh",
      "params": {
       "method": "UniformRemeshType",
-      "density": 0.3
+      "density": 0.8
      },
      "refs": {
       "mesh": {
@@ -57,7 +94,7 @@
      "params": {
       "method": "AdaptiveReduceType",
       "target": "ProportionMeshReduceTargetType",
-      "proportion": 0.5
+      "proportion": 50
      },
      "refs": {
       "mesh": {
@@ -132,18 +169,110 @@
    "mesh"
   ]
  },
- "cloud": "never saved; exported locally with FusionArchiveExportOptions; document closed without saving",
- "readback": {
-  "bodies": [],
+ "cloud": "never saved; exported locally with FusionArchiveExportOptions; every document closed without saving",
+ "steps": [
+  {
+   "step": "BF1",
+   "recipe": "extrude",
+   "object": "ExtrudeFeature",
+   "name": "Extrude1",
+   "timeline_index": 1
+  },
+  {
+   "step": "TE",
+   "recipe": "tessellate",
+   "object": "TessellateFeature",
+   "name": "MeshTessellate1",
+   "timeline_index": 2
+  },
+  {
+   "step": "P1",
+   "recipe": "construction_plane",
+   "object": "ConstructionPlane",
+   "name": "Plane1",
+   "timeline_index": 3
+  },
+  {
+   "step": "MG",
+   "recipe": "mesh_groups",
+   "object": "MeshGenerateFaceGroupsFeature",
+   "name": "GenerateFaceGroups1",
+   "timeline_index": 4
+  },
+  {
+   "step": "RM",
+   "recipe": "mesh_remesh",
+   "object": "MeshRemeshFeature",
+   "name": "MeshRemesh1",
+   "timeline_index": 5
+  },
+  {
+   "step": "RD",
+   "recipe": "mesh_reduce",
+   "object": "MeshReduceFeature",
+   "name": "MeshReduce1",
+   "timeline_index": 6
+  },
+  {
+   "step": "SM",
+   "recipe": "mesh_smooth",
+   "object": "MeshSmoothFeature",
+   "name": "MeshSmooth1",
+   "timeline_index": 7
+  },
+  {
+   "step": "RP",
+   "recipe": "mesh_repair",
+   "object": "MeshRepairFeature",
+   "name": "MeshRepair1",
+   "timeline_index": 8
+  },
+  {
+   "step": "RN",
+   "recipe": "mesh_reverse_normal",
+   "object": "MeshReverseNormalFeature",
+   "name": "MeshReverseNormals1",
+   "timeline_index": 9
+  },
+  {
+   "step": "PC",
+   "recipe": "mesh_plane_cut",
+   "object": "MeshPlaneCutFeature",
+   "name": "MeshPlaneCut1",
+   "timeline_index": 10
+  }
+ ],
+ "notes": [],
+ "api_required_defaults": [],
+ "before_export": {
   "volume_mm3": 0,
+  "area_mm2": 0,
   "body_count": 0,
   "mesh_body_count": 1,
+  "mesh_triangles": [
+   162
+  ]
+ },
+ "export_ok": true,
+ "file": "pilot_mesh_ops.f3d",
+ "file_blanked": {
+  "sha256_as_exported": "7996410edddc812c8ebea63849aa3f474e091b7455933242e4933e164aaf4967",
+  "sha256": "285099bbe4b5ee1b4314bc33e91bab4685c9d2204ecc8bf91d89edef8b6e50c3",
+  "material_packages": 1,
+  "blanked_bytes": 671
+ },
+ "readback": {
+  "design_type": "parametric",
   "timeline": {
+   "marker": 11,
+   "groups": [],
+   "count": 11,
    "items": [
     {
      "index": 0,
-     "name": "Base Feature1",
-     "type": "BaseFeature",
+     "name": "BS1",
+     "type": "Sketch",
+     "is_group": false,
      "isSuppressed": false,
      "isRolledBack": false,
      "healthState": 0,
@@ -152,8 +281,9 @@
     },
     {
      "index": 1,
-     "name": "Plane1",
-     "type": "ConstructionPlane",
+     "name": "Extrude1",
+     "type": "ExtrudeFeature",
+     "is_group": false,
      "isSuppressed": false,
      "isRolledBack": false,
      "healthState": 0,
@@ -162,8 +292,9 @@
     },
     {
      "index": 2,
-     "name": "GenerateFaceGroups1",
-     "type": "MeshGenerateFaceGroupsFeature",
+     "name": "MeshTessellate1",
+     "type": "TessellateFeature",
+     "is_group": false,
      "isSuppressed": false,
      "isRolledBack": false,
      "healthState": 0,
@@ -172,8 +303,9 @@
     },
     {
      "index": 3,
-     "name": "MeshRemesh1",
-     "type": "MeshRemeshFeature",
+     "name": "Plane1",
+     "type": "ConstructionPlane",
+     "is_group": false,
      "isSuppressed": false,
      "isRolledBack": false,
      "healthState": 0,
@@ -182,8 +314,9 @@
     },
     {
      "index": 4,
-     "name": "MeshReduce1",
-     "type": "MeshReduceFeature",
+     "name": "GenerateFaceGroups1",
+     "type": "MeshGenerateFaceGroupsFeature",
+     "is_group": false,
      "isSuppressed": false,
      "isRolledBack": false,
      "healthState": 0,
@@ -192,8 +325,9 @@
     },
     {
      "index": 5,
-     "name": "MeshSmooth1",
-     "type": "MeshSmoothFeature",
+     "name": "MeshRemesh1",
+     "type": "MeshRemeshFeature",
+     "is_group": false,
      "isSuppressed": false,
      "isRolledBack": false,
      "healthState": 0,
@@ -202,8 +336,9 @@
     },
     {
      "index": 6,
-     "name": "MeshRepair1",
-     "type": "MeshRepairFeature",
+     "name": "MeshReduce1",
+     "type": "MeshReduceFeature",
+     "is_group": false,
      "isSuppressed": false,
      "isRolledBack": false,
      "healthState": 0,
@@ -212,8 +347,9 @@
     },
     {
      "index": 7,
-     "name": "MeshReverseNormals1",
-     "type": "MeshReverseNormalFeature",
+     "name": "MeshSmooth1",
+     "type": "MeshSmoothFeature",
+     "is_group": false,
      "isSuppressed": false,
      "isRolledBack": false,
      "healthState": 0,
@@ -222,462 +358,933 @@
     },
     {
      "index": 8,
+     "name": "MeshRepair1",
+     "type": "MeshRepairFeature",
+     "is_group": false,
+     "isSuppressed": false,
+     "isRolledBack": false,
+     "healthState": 0,
+     "message": "",
+     "group": null
+    },
+    {
+     "index": 9,
+     "name": "MeshReverseNormals1",
+     "type": "MeshReverseNormalFeature",
+     "is_group": false,
+     "isSuppressed": false,
+     "isRolledBack": false,
+     "healthState": 0,
+     "message": "",
+     "group": null
+    },
+    {
+     "index": 10,
      "name": "MeshPlaneCut1",
      "type": "MeshPlaneCutFeature",
+     "is_group": false,
      "isSuppressed": false,
      "isRolledBack": false,
      "healthState": 0,
      "message": "",
      "group": null
     }
-   ],
-   "marker": 9,
-   "count": 9,
-   "groups": []
+   ]
   },
-  "area_mm2": 0,
-  "faces": {},
-  "edges": {},
-  "params": [
-   {
-    "name": "d1",
-    "expression": "8 mm",
-    "value": 0.8,
-    "unit": "mm",
-    "role": "AlongDistance",
-    "kind": "ModelParameter",
-    "feature": "Plane1",
-    "comment": ""
-   },
-   {
-    "name": "d2",
-    "expression": "0.00 mm",
-    "value": 0.0,
-    "unit": "mm",
-    "role": "ExtraOffset",
-    "kind": "ModelParameter",
-    "feature": "Plane1",
-    "comment": ""
-   },
-   {
-    "name": "d3",
-    "expression": "25.0 deg",
-    "value": 0.436332,
-    "unit": "deg",
-    "role": "Angle Threshold",
-    "kind": "ModelParameter",
-    "feature": "GenerateFaceGroups1",
-    "comment": ""
-   },
-   {
-    "name": "d4",
-    "expression": "0.01 mm",
-    "value": 0.001,
-    "unit": "mm",
-    "role": "Boundary Tolerance",
-    "kind": "ModelParameter",
-    "feature": "GenerateFaceGroups1",
-    "comment": ""
-   },
-   {
-    "name": "d5",
-    "expression": "0.02",
-    "value": 0.02,
-    "unit": "",
-    "role": "Minimum Face Group Size",
-    "kind": "ModelParameter",
-    "feature": "GenerateFaceGroups1",
-    "comment": ""
-   },
-   {
-    "name": "d6",
-    "expression": "0.29999999999999999",
-    "value": 0.3,
-    "unit": "",
-    "role": "Density",
-    "kind": "ModelParameter",
-    "feature": "MeshRemesh1",
-    "comment": ""
-   },
-   {
-    "name": "d7",
-    "expression": "0.5",
-    "value": 0.5,
-    "unit": "",
-    "role": "Proportion",
-    "kind": "ModelParameter",
-    "feature": "MeshReduce1",
-    "comment": ""
-   },
-   {
-    "name": "d8",
-    "expression": "0.00 mm",
-    "value": 0.0,
-    "unit": "mm",
-    "role": "Tolerance",
-    "kind": "ModelParameter",
-    "feature": "MeshReduce1",
-    "comment": ""
-   },
-   {
-    "name": "d9",
-    "expression": "0",
-    "value": 0.0,
-    "unit": "",
-    "role": "Face Count",
-    "kind": "ModelParameter",
-    "feature": "MeshReduce1",
-    "comment": ""
-   },
-   {
-    "name": "d10",
-    "expression": "0.10000000000000001",
-    "value": 0.1,
-    "unit": "",
-    "role": "Smoothness",
-    "kind": "ModelParameter",
-    "feature": "MeshSmooth1",
-    "comment": ""
-   },
-   {
-    "name": "d11",
-    "expression": "128",
-    "value": 128.0,
-    "unit": "",
-    "role": "Density",
-    "kind": "ModelParameter",
-    "feature": "MeshRepair1",
-    "comment": ""
-   },
-   {
-    "name": "d12",
-    "expression": "0.00 mm",
-    "value": 0.0,
-    "unit": "mm",
-    "role": "Offset",
-    "kind": "ModelParameter",
-    "feature": "MeshRepair1",
-    "comment": ""
-   }
-  ],
   "feature_props": [
    {
-    "step": "BM",
-    "recipe": "mesh_insert",
-    "object": "BaseFeature",
-    "name": "Base Feature1",
-    "health": 0,
-    "message": "",
+    "index": 1,
+    "object": "ExtrudeFeature",
+    "rolled": true,
     "props": {
-     "constructionAxes": {
-      "type": "API_ERR: 'ConstructionAxisVector' object has no attribute 'objectType'",
-      "name": null
+     "baseFeature": null,
+     "endFaces": {
+      "type": "BRepFaces",
+      "count": 0,
+      "items": []
      },
-     "constructionPlanes": {
-      "type": "API_ERR: 'ConstructionPlaneVector' object has no attribute 'objectType'",
-      "name": null
+     "errorOrWarningMessage": "",
+     "extentDefinition": {
+      "type": "DistanceExtentDefinition",
+      "props": {
+       "distance": {
+        "type": "ModelParameter",
+        "name": "d1",
+        "expression": "20 mm",
+        "value": 2.0,
+        "unit": "mm"
+       },
+       "isSymmetric": false
+      }
      },
-     "constructionPoints": {
-      "type": "API_ERR: 'ConstructionPointVector' object has no attribute 'objectType'",
-      "name": null
+     "extentOne": {
+      "type": "DistanceExtentDefinition",
+      "props": {
+       "distance": {
+        "type": "ModelParameter",
+        "name": "d1",
+        "expression": "20 mm",
+        "value": 2.0,
+        "unit": "mm"
+       },
+       "isSymmetric": false
+      }
+     },
+     "extentTwo": null,
+     "extentType": 0,
+     "hasTwoExtents": false,
+     "healthState": 0,
+     "isParametric": true,
+     "isSolid": true,
+     "isSuppressed": false,
+     "isThinExtrude": false,
+     "name": "Extrude1",
+     "operation": 3,
+     "participantBodies": {
+      "type": "BRepBodyVector",
+      "count": 0,
+      "items": []
+     },
+     "profile": {
+      "type": "Profile",
+      "sketch": "BS1",
+      "area_mm2": 314.159265,
+      "centroid_mm": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "loops": [
+       {
+        "outer": true,
+        "curves": [
+         "curve:0"
+        ]
+       }
+      ]
+     },
+     "sideFaces": {
+      "type": "BRepFaces",
+      "count": 0,
+      "items": []
+     },
+     "startExtent": {
+      "type": "ProfilePlaneStartDefinition",
+      "props": {
+       "profilePlane": {
+        "type": "Plane",
+        "origin_mm": [
+         0.0,
+         0.0,
+         0.0
+        ],
+        "normal": [
+         0.0,
+         0.0,
+         1.0
+        ],
+        "u": [
+         1.0,
+         0.0,
+         -0.0
+        ]
+       }
+      }
+     },
+     "startFaces": {
+      "type": "BRepFaces",
+      "count": 0,
+      "items": []
+     },
+     "symmetricExtent": null,
+     "taperAngle": {
+      "type": "ModelParameter",
+      "name": "d2",
+      "expression": "0.0 deg",
+      "value": 0.0,
+      "unit": "deg"
+     },
+     "taperAngleOne": {
+      "type": "ModelParameter",
+      "name": "d2",
+      "expression": "0.0 deg",
+      "value": 0.0,
+      "unit": "deg"
+     },
+     "taperAngleTwo": null,
+     "thinExtrudeWallLocationOne": 0,
+     "thinExtrudeWallLocationTwo": 0,
+     "thinExtrudeWallThicknessOne": null,
+     "thinExtrudeWallThicknessTwo": null
+    },
+    "at_end": {},
+    "name": "Extrude1",
+    "component": "Untitled"
+   },
+   {
+    "index": 2,
+    "object": "TessellateFeature",
+    "rolled": true,
+    "props": {
+     "aspectRatio": {
+      "type": "ModelParameter",
+      "name": "d6",
+      "expression": "21.5",
+      "value": 21.5,
+      "unit": ""
+     },
+     "baseFeature": null,
+     "createQuads": false,
+     "errorOrWarningMessage": "",
+     "healthState": 0,
+     "inputBodies": {
+      "type": "BRepBodyVector",
+      "count": 1,
+      "items": [
+       {
+        "type": "BRepBody",
+        "name": "Base",
+        "component": "Untitled",
+        "occurrence": null
+       }
+      ]
      },
      "isParametric": true,
      "isSuppressed": false,
-     "meshBodies": {
-      "type": "API_ERR: 'MeshBodyVector' object has no attribute 'objectType'",
-      "name": null
+     "maximumEdgeLength": {
+      "type": "ModelParameter",
+      "name": "d3",
+      "expression": "0.005 mm",
+      "value": 0.0005,
+      "unit": "mm"
      },
-     "name": "Base Feature1",
-     "sketches": {
-      "type": "API_ERR: 'SketchVector' object has no attribute 'objectType'",
-      "name": null
+     "name": "MeshTessellate1",
+     "normalDeviation": {
+      "type": "ModelParameter",
+      "name": "d4",
+      "expression": "15",
+      "value": 15.0,
+      "unit": ""
      },
-     "sourceBodies": {
-      "type": "API_ERR: 'BRepBodyVector' object has no attribute 'objectType'",
-      "name": null
-     }
-    }
+     "surfaceDeviation": {
+      "type": "ModelParameter",
+      "name": "d3",
+      "expression": "0.005 mm",
+      "value": 0.0005,
+      "unit": "mm"
+     },
+     "tessellateRefinementType": 3
+    },
+    "at_end": {},
+    "name": "MeshTessellate1",
+    "component": "Untitled"
    },
    {
-    "step": "P1",
-    "recipe": "construction_plane",
+    "index": 3,
     "object": "ConstructionPlane",
-    "name": "Plane1",
-    "health": 0,
-    "message": "",
+    "rolled": true,
     "props": {
+     "baseFeature": null,
      "component": {
       "type": "Component",
-      "name": "(Unsaved)"
+      "name": "Untitled",
+      "component": null
      },
      "definition": {
       "type": "ConstructionPlaneOffsetDefinition",
       "props": {
        "offset": {
         "type": "ModelParameter",
-        "name": "d1",
+        "name": "d7",
         "expression": "8 mm",
         "value": 0.8,
         "unit": "mm"
        },
        "parentConstructionPlane": {
         "type": "ConstructionPlane",
-        "name": "Plane1"
+        "name": "Plane1",
+        "component": "Untitled"
        },
        "planarEntity": {
         "type": "ConstructionPlane",
-        "name": "XY"
+        "name": "XY",
+        "component": "Untitled"
        }
       }
      },
      "deriveFeature": null,
      "displayBounds": {
       "type": "BoundingBox2D",
-      "name": null
+      "min_mm": [
+       0.75,
+       0.75
+      ],
+      "max_mm": [
+       21.75,
+       21.75
+      ]
      },
+     "errorOrWarningMessage": "",
      "geometry": {
       "type": "Plane",
-      "name": null
+      "origin_mm": [
+       0.0,
+       0.0,
+       8.0
+      ],
+      "normal": [
+       0.0,
+       0.0,
+       1.0
+      ],
+      "u": [
+       1.0,
+       0.0,
+       0.0
+      ]
      },
+     "healthState": 0,
      "isDeletable": false,
      "isDerived": false,
      "isExtended": false,
-     "isLightBulbOn": true,
+     "isLightBulbOn": false,
      "isParametric": true,
      "isUCSGeometry": false,
-     "isVisible": true,
+     "isVisible": false,
      "name": "Plane1",
-     "parent": {
-      "type": "Component",
-      "name": "(Unsaved)"
-     },
      "parentUCS": null,
      "transform": {
       "type": "Matrix3D",
-      "name": null
+      "rows_mm": [
+       [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+       ],
+       [
+        0.0,
+        0.0,
+        1.0,
+        8.0
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+       ]
+      ]
      }
-    }
+    },
+    "at_end": {
+     "isLightBulbOn": true,
+     "isVisible": true
+    },
+    "name": "Plane1",
+    "component": "Untitled"
    },
    {
-    "step": "MG",
-    "recipe": "mesh_groups",
+    "index": 4,
     "object": "MeshGenerateFaceGroupsFeature",
-    "name": "GenerateFaceGroups1",
-    "health": 0,
-    "message": "",
+    "rolled": true,
     "props": {
      "angleThreshold": {
       "type": "ModelParameter",
-      "name": "d3",
+      "name": "d9",
       "expression": "25.0 deg",
       "value": 0.436332,
       "unit": "deg"
      },
+     "baseFeature": null,
      "boundaryTolerance": {
       "type": "ModelParameter",
-      "name": "d4",
+      "name": "d10",
       "expression": "0.01 mm",
       "value": 0.001,
       "unit": "mm"
      },
+     "errorOrWarningMessage": "",
+     "healthState": 0,
      "isParametric": true,
      "isSuppressed": false,
      "mesh": {
       "type": "MeshBody",
-      "name": "M"
+      "name": "M",
+      "component": "Untitled"
      },
      "meshGenerateFaceGroupsMethodType": 0,
      "minimumFaceGroupSize": {
       "type": "ModelParameter",
-      "name": "d5",
+      "name": "d11",
       "expression": "0.02",
       "value": 0.02,
       "unit": ""
      },
      "name": "GenerateFaceGroups1"
-    }
+    },
+    "at_end": {},
+    "name": "GenerateFaceGroups1",
+    "component": "Untitled"
    },
    {
-    "step": "RM",
-    "recipe": "mesh_remesh",
+    "index": 5,
     "object": "MeshRemeshFeature",
-    "name": "MeshRemesh1",
-    "health": 0,
-    "message": "",
+    "rolled": true,
     "props": {
+     "baseFeature": null,
      "density": {
       "type": "ModelParameter",
-      "name": "d6",
-      "expression": "0.29999999999999999",
-      "value": 0.3,
+      "name": "d12",
+      "expression": "0.80000000000000004",
+      "value": 0.8,
       "unit": ""
      },
      "edgeLength": null,
+     "errorOrWarningMessage": "",
+     "healthState": 0,
      "isParametric": true,
      "isPreserveBoundariesEnabled": false,
      "isPreserveSharpEdgesEnabled": false,
      "isSuppressed": false,
      "mesh": {
       "type": "MeshBody",
-      "name": "M"
+      "name": "M",
+      "component": "Untitled"
      },
      "meshRemeshMethodType": 1,
      "meshRemeshTargetType": 0,
      "name": "MeshRemesh1",
      "shapePreservation": null
-    }
+    },
+    "at_end": {},
+    "name": "MeshRemesh1",
+    "component": "Untitled"
    },
    {
-    "step": "RD",
-    "recipe": "mesh_reduce",
+    "index": 6,
     "object": "MeshReduceFeature",
-    "name": "MeshReduce1",
-    "health": 0,
-    "message": "",
+    "rolled": true,
     "props": {
+     "baseFeature": null,
+     "errorOrWarningMessage": "",
      "facecount": {
       "type": "ModelParameter",
-      "name": "d9",
+      "name": "d15",
       "expression": "0",
       "value": 0.0,
       "unit": ""
      },
+     "healthState": 0,
      "isParametric": true,
      "isSuppressed": false,
      "maximumDeviation": {
       "type": "ModelParameter",
-      "name": "d8",
+      "name": "d14",
       "expression": "0.00 mm",
       "value": 0.0,
       "unit": "mm"
      },
      "mesh": {
       "type": "MeshBody",
-      "name": "M"
+      "name": "M",
+      "component": "Untitled"
      },
      "meshReduceMethodType": 0,
      "meshReduceTargetType": 1,
      "name": "MeshReduce1",
      "proportion": {
       "type": "ModelParameter",
-      "name": "d7",
-      "expression": "0.5",
-      "value": 0.5,
+      "name": "d13",
+      "expression": "50",
+      "value": 50.0,
       "unit": ""
      }
-    }
+    },
+    "at_end": {},
+    "name": "MeshReduce1",
+    "component": "Untitled"
    },
    {
-    "step": "SM",
-    "recipe": "mesh_smooth",
+    "index": 7,
     "object": "MeshSmoothFeature",
-    "name": "MeshSmooth1",
-    "health": 0,
-    "message": "",
+    "rolled": true,
     "props": {
+     "baseFeature": null,
+     "errorOrWarningMessage": "",
+     "healthState": 0,
      "isParametric": true,
      "isSuppressed": false,
      "mesh": {
       "type": "MeshBody",
-      "name": "M"
+      "name": "M",
+      "component": "Untitled"
      },
      "name": "MeshSmooth1",
      "smoothness": {
       "type": "ModelParameter",
-      "name": "d10",
+      "name": "d16",
       "expression": "0.10000000000000001",
       "value": 0.1,
       "unit": ""
      }
-    }
+    },
+    "at_end": {},
+    "name": "MeshSmooth1",
+    "component": "Untitled"
    },
    {
-    "step": "RP",
-    "recipe": "mesh_repair",
+    "index": 8,
     "object": "MeshRepairFeature",
-    "name": "MeshRepair1",
-    "health": 0,
-    "message": "",
+    "rolled": true,
     "props": {
+     "baseFeature": null,
      "density": {
       "type": "ModelParameter",
-      "name": "d11",
+      "name": "d17",
       "expression": "128",
       "value": 128.0,
       "unit": ""
      },
+     "errorOrWarningMessage": "",
+     "healthState": 0,
      "isParametric": true,
      "isSuppressed": false,
      "mesh": {
       "type": "MeshBody",
-      "name": "M"
+      "name": "M",
+      "component": "Untitled"
      },
      "meshRepairRebuildType": 0,
      "meshRepairType": 1,
      "name": "MeshRepair1",
      "offset": {
       "type": "ModelParameter",
-      "name": "d12",
+      "name": "d18",
       "expression": "0.00 mm",
       "value": 0.0,
       "unit": "mm"
      }
-    }
+    },
+    "at_end": {},
+    "name": "MeshRepair1",
+    "component": "Untitled"
    },
    {
-    "step": "RN",
-    "recipe": "mesh_reverse_normal",
+    "index": 9,
     "object": "MeshReverseNormalFeature",
-    "name": "MeshReverseNormals1",
-    "health": 0,
-    "message": "",
+    "rolled": true,
     "props": {
+     "baseFeature": null,
+     "errorOrWarningMessage": "",
+     "healthState": 0,
      "isParametric": true,
      "isSuppressed": false,
      "mesh": {
       "type": "MeshBody",
-      "name": "M"
+      "name": "M",
+      "component": "Untitled"
      },
      "name": "MeshReverseNormals1"
-    }
+    },
+    "at_end": {},
+    "name": "MeshReverseNormals1",
+    "component": "Untitled"
    },
    {
-    "step": "PC",
-    "recipe": "mesh_plane_cut",
+    "index": 10,
     "object": "MeshPlaneCutFeature",
-    "name": "MeshPlaneCut1",
-    "health": 0,
-    "message": "",
+    "rolled": true,
     "props": {
+     "baseFeature": null,
+     "errorOrWarningMessage": "",
+     "healthState": 0,
      "isFlip": false,
      "isParametric": true,
      "isSuppressed": false,
      "mesh": {
       "type": "MeshBody",
-      "name": "M"
+      "name": "M",
+      "component": "Untitled"
      },
      "meshPlaneCutFillType": 1,
      "meshPlaneCutType": 0,
      "name": "MeshPlaneCut1"
-    }
+    },
+    "at_end": {},
+    "name": "MeshPlaneCut1",
+    "component": "Untitled"
    }
+  ],
+  "bodies": [],
+  "volume_mm3": 0,
+  "area_mm2": 0,
+  "body_count": 0,
+  "mesh_body_count": 1,
+  "mesh_triangles": [
+   162
   ],
   "mesh": [
    {
     "name": "M",
-    "error": "2 : InternalValidationError : return_size > 0"
+    "component": "Untitled",
+    "occurrence": null,
+    "nodes": 83,
+    "triangles": 162,
+    "quads": 0,
+    "polygons": 0,
+    "display_nodes": 133,
+    "display_triangles": 162,
+    "face_groups": 3,
+    "area_mm2": 200.790819,
+    "volume_mm3": 0.0,
+    "closed": true,
+    "oriented": false,
+    "bbox_min_mm": [
+     -3.97391,
+     -3.688323,
+     8.0
+    ],
+    "bbox_max_mm": [
+     3.614749,
+     3.423515,
+     15.041128
+    ]
    }
   ],
+  "params": [
+   {
+    "type": "ModelParameter",
+    "name": "d1",
+    "expression": "20 mm",
+    "value": 2.0,
+    "unit": "mm",
+    "role": "AlongDistance",
+    "comment": "",
+    "feature": "Extrude1"
+   },
+   {
+    "type": "ModelParameter",
+    "name": "d2",
+    "expression": "0.0 deg",
+    "value": 0.0,
+    "unit": "deg",
+    "role": "TaperAngle",
+    "comment": "",
+    "feature": "Extrude1"
+   },
+   {
+    "type": "ModelParameter",
+    "name": "d3",
+    "expression": "0.005 mm",
+    "value": 0.0005,
+    "unit": "mm",
+    "role": "Surface Deviation",
+    "comment": "",
+    "feature": "MeshTessellate1"
+   },
+   {
+    "type": "ModelParameter",
+    "name": "d4",
+    "expression": "15",
+    "value": 15.0,
+    "unit": "",
+    "role": "Normal Deviation",
+    "comment": "",
+    "feature": "MeshTessellate1"
+   },
+   {
+    "type": "ModelParameter",
+    "name": "d5",
+    "expression": "34.641 mm",
+    "value": 3.4641,
+    "unit": "mm",
+    "role": "Maximum Edge Length",
+    "comment": "",
+    "feature": "MeshTessellate1"
+   },
+   {
+    "type": "ModelParameter",
+    "name": "d6",
+    "expression": "21.5",
+    "value": 21.5,
+    "unit": "",
+    "role": "Aspect Ratio",
+    "comment": "",
+    "feature": "MeshTessellate1"
+   },
+   {
+    "type": "ModelParameter",
+    "name": "d7",
+    "expression": "8 mm",
+    "value": 0.8,
+    "unit": "mm",
+    "role": "AlongDistance",
+    "comment": "",
+    "feature": "Plane1"
+   },
+   {
+    "type": "ModelParameter",
+    "name": "d8",
+    "expression": "0.00 mm",
+    "value": 0.0,
+    "unit": "mm",
+    "role": "ExtraOffset",
+    "comment": "",
+    "feature": "Plane1"
+   },
+   {
+    "type": "ModelParameter",
+    "name": "d9",
+    "expression": "25.0 deg",
+    "value": 0.436332,
+    "unit": "deg",
+    "role": "Angle Threshold",
+    "comment": "",
+    "feature": "GenerateFaceGroups1"
+   },
+   {
+    "type": "ModelParameter",
+    "name": "d10",
+    "expression": "0.01 mm",
+    "value": 0.001,
+    "unit": "mm",
+    "role": "Boundary Tolerance",
+    "comment": "",
+    "feature": "GenerateFaceGroups1"
+   },
+   {
+    "type": "ModelParameter",
+    "name": "d11",
+    "expression": "0.02",
+    "value": 0.02,
+    "unit": "",
+    "role": "Minimum Face Group Size",
+    "comment": "",
+    "feature": "GenerateFaceGroups1"
+   },
+   {
+    "type": "ModelParameter",
+    "name": "d12",
+    "expression": "0.80000000000000004",
+    "value": 0.8,
+    "unit": "",
+    "role": "Density",
+    "comment": "",
+    "feature": "MeshRemesh1"
+   },
+   {
+    "type": "ModelParameter",
+    "name": "d13",
+    "expression": "50",
+    "value": 50.0,
+    "unit": "",
+    "role": "Proportion",
+    "comment": "",
+    "feature": "MeshReduce1"
+   },
+   {
+    "type": "ModelParameter",
+    "name": "d14",
+    "expression": "0.00 mm",
+    "value": 0.0,
+    "unit": "mm",
+    "role": "Tolerance",
+    "comment": "",
+    "feature": "MeshReduce1"
+   },
+   {
+    "type": "ModelParameter",
+    "name": "d15",
+    "expression": "0",
+    "value": 0.0,
+    "unit": "",
+    "role": "Face Count",
+    "comment": "",
+    "feature": "MeshReduce1"
+   },
+   {
+    "type": "ModelParameter",
+    "name": "d16",
+    "expression": "0.10000000000000001",
+    "value": 0.1,
+    "unit": "",
+    "role": "Smoothness",
+    "comment": "",
+    "feature": "MeshSmooth1"
+   },
+   {
+    "type": "ModelParameter",
+    "name": "d17",
+    "expression": "128",
+    "value": 128.0,
+    "unit": "",
+    "role": "Density",
+    "comment": "",
+    "feature": "MeshRepair1"
+   },
+   {
+    "type": "ModelParameter",
+    "name": "d18",
+    "expression": "0.00 mm",
+    "value": 0.0,
+    "unit": "mm",
+    "role": "Offset",
+    "comment": "",
+    "feature": "MeshRepair1"
+   }
+  ],
+  "sketches": [
+   {
+    "name": "BS1",
+    "component": "Untitled",
+    "timeline_index": 0,
+    "transform_mm": [
+     [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "origin_mm": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "xDirection": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "yDirection": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "reference_plane": {
+     "type": "ConstructionPlane",
+     "name": "XY",
+     "component": "Untitled"
+    },
+    "visible": false,
+    "fully_constrained": false,
+    "points": [
+     {
+      "id": "point:0",
+      "at_mm": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "reference": false,
+      "fixed": true,
+      "linked": false
+     },
+     {
+      "id": "point:1",
+      "at_mm": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "reference": false,
+      "fixed": false,
+      "linked": false
+     }
+    ],
+    "curves": [
+     {
+      "id": "curve:0",
+      "type": "SketchCircle",
+      "construction": false,
+      "reference": false,
+      "fixed": false,
+      "linked": false,
+      "fully_constrained": false,
+      "center": "point:1",
+      "radius_mm": 10.0,
+      "length_mm": 62.831853,
+      "geometry": {
+       "type": "Circle3D",
+       "center_mm": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "radius_mm": 10.0
+      }
+     }
+    ],
+    "texts": [],
+    "constraints": [],
+    "dimensions": [],
+    "profiles": [
+     {
+      "type": "Profile",
+      "sketch": "BS1",
+      "area_mm2": 314.159265,
+      "centroid_mm": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "loops": [
+       {
+        "outer": true,
+        "curves": [
+         "curve:0"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "occurrences": [],
+  "pending_snapshot": false,
+  "joints": [],
+  "tspline": [],
+  "document_units": 0,
+  "faces": [],
+  "edges": [],
   "canvases": [],
   "decals": [],
   "analyses": []
  },
- "notes": [],
- "api_required_defaults": [],
+ "api_errors": [],
  "expect": null,
  "expect_mismatch": [],
- "export_ok": true,
- "file": "pilot_mesh_ops.f3d",
+ "export_mismatch": [],
  "status": "built",
- "secs": 0.6
+ "secs": 1.0
 }

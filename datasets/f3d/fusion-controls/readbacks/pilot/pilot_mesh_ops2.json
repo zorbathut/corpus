@@ -1,8 +1,28 @@
 {
+ "schema_version": 2,
  "id": "pilot_mesh_ops2",
  "license": "CC0 1.0 (synthetic; built from the suite spec in a new empty design through the Fusion API)",
  "app_version": "2706.1.17",
- "units": "mm, degrees",
+ "built_utc": "2026-12-31T05:40:12Z",
+ "script_sha256": {
+  "all": "324dbf0d3a05443407adf219a7972b5a6ea86633df43cca0259550998c76d8d7",
+  "files": {
+   "dm_blank.py": "77c4d61bf9375d135fe69a868ed1aab015398f6fbaf61b4eba8e4526e0834190",
+   "dm_scrub.py": "ce744198dc4979a5633d919cef7b63cd7d29cea8e1abbd6b0b784d24ea795e6c",
+   "dm_suite.py": "7f13791f263bff5b61f2539bfbba0afa9b55055a3b099b7872f55bb496c830a4",
+   "suite_core.py": "6c612672e6a9c821efbd5e7ebc7b37031f31590748f0180347f557eb224e5a24",
+   "suite_readback.py": "7ae2e33383268bd2e95ff0330ccfbdbc9bcaf1f06a953f3e64294d58c662aa1f",
+   "suite_recipes.py": "a9b6d9532fd8870d263a4a3d70f425d8a263d054dc5b05153edea28d113ab1ba",
+   "suite_serialize.py": "d3a6a85c970e7ee8c45f15a5a7d6c7e882de0dfcdacbee679af38f3562012725"
+  }
+ },
+ "units": {
+  "suffix _mm, _mm2, _mm3": "mm, mm2, mm3",
+  "suffix _rad": "radians",
+  "parameter value and every number without a suffix": "Fusion's internal units: cm, cm2, cm3 and radians",
+  "expression": "text with its unit"
+ },
+ "orientation": "z_up",
  "case": {
   "id": "pilot_mesh_ops2",
   "mode": "api",
@@ -71,18 +91,69 @@
    "mesh"
   ]
  },
- "cloud": "never saved; exported locally with FusionArchiveExportOptions; document closed without saving",
- "readback": {
-  "bodies": [],
+ "cloud": "never saved; exported locally with FusionArchiveExportOptions; every document closed without saving",
+ "steps": [
+  {
+   "step": "BM",
+   "recipe": "mesh_insert",
+   "object": "BaseFeature",
+   "name": "Base Feature1",
+   "timeline_index": 0
+  },
+  {
+   "step": "M2",
+   "recipe": "mesh_insert",
+   "object": "BaseFeature",
+   "name": "Base Feature2",
+   "timeline_index": 1
+  },
+  {
+   "step": "MC",
+   "recipe": "mesh_combine",
+   "object": "MeshCombineFeature",
+   "name": "MeshCombine1",
+   "timeline_index": 2
+  },
+  {
+   "step": "SE",
+   "recipe": "mesh_separate",
+   "object": "MeshSeparateFeature",
+   "name": "MeshSeparate1",
+   "timeline_index": 3
+  }
+ ],
+ "notes": [],
+ "api_required_defaults": [],
+ "before_export": {
   "volume_mm3": 0,
+  "area_mm2": 0,
   "body_count": 0,
   "mesh_body_count": 2,
+  "mesh_triangles": [
+   12,
+   10
+  ]
+ },
+ "export_ok": true,
+ "file": "pilot_mesh_ops2.f3d",
+ "file_blanked": {
+  "sha256_as_exported": "3a7a2c08664e56beba28f1053b54b1bf059b5f276191b226c7be957ae324d46e",
+  "sha256": "33015ddd26427310224b3229f84bfc5651d9481c017eed980862e280e50f88ea",
+  "material_packages": 1,
+  "blanked_bytes": 425
+ },
+ "readback": {
+  "design_type": "parametric",
   "timeline": {
+   "marker": 4,
+   "groups": [],
+   "count": 4,
    "items": [
     {
      "index": 0,
      "name": "Base Feature1",
      "type": "BaseFeature",
+     "is_group": false,
      "isSuppressed": false,
      "isRolledBack": false,
      "healthState": 0,
@@ -93,6 +164,7 @@
      "index": 1,
      "name": "Base Feature2",
      "type": "BaseFeature",
+     "is_group": false,
      "isSuppressed": false,
      "isRolledBack": false,
      "healthState": 0,
@@ -103,6 +175,7 @@
      "index": 2,
      "name": "MeshCombine1",
      "type": "MeshCombineFeature",
+     "is_group": false,
      "isSuppressed": false,
      "isRolledBack": false,
      "healthState": 0,
@@ -113,105 +186,117 @@
      "index": 3,
      "name": "MeshSeparate1",
      "type": "MeshSeparateFeature",
+     "is_group": false,
      "isSuppressed": false,
      "isRolledBack": false,
      "healthState": 0,
      "message": "",
      "group": null
     }
-   ],
-   "marker": 4,
-   "count": 4,
-   "groups": []
+   ]
   },
-  "area_mm2": 0,
-  "faces": {},
-  "edges": {},
-  "params": [],
   "feature_props": [
    {
-    "step": "BM",
-    "recipe": "mesh_insert",
+    "index": 0,
     "object": "BaseFeature",
-    "name": "Base Feature1",
-    "health": 0,
-    "message": "",
+    "rolled": true,
     "props": {
+     "baseFeature": null,
      "constructionAxes": {
-      "type": "API_ERR: 'ConstructionAxisVector' object has no attribute 'objectType'",
-      "name": null
+      "type": "ConstructionAxisVector",
+      "count": 0,
+      "items": []
      },
      "constructionPlanes": {
-      "type": "API_ERR: 'ConstructionPlaneVector' object has no attribute 'objectType'",
-      "name": null
+      "type": "ConstructionPlaneVector",
+      "count": 0,
+      "items": []
      },
      "constructionPoints": {
-      "type": "API_ERR: 'ConstructionPointVector' object has no attribute 'objectType'",
-      "name": null
+      "type": "ConstructionPointVector",
+      "count": 0,
+      "items": []
      },
+     "errorOrWarningMessage": "",
+     "healthState": 0,
      "isParametric": true,
      "isSuppressed": false,
      "meshBodies": {
-      "type": "API_ERR: 'MeshBodyVector' object has no attribute 'objectType'",
-      "name": null
+      "type": "MeshBodyVector",
+      "count": 0,
+      "items": []
      },
      "name": "Base Feature1",
      "sketches": {
-      "type": "API_ERR: 'SketchVector' object has no attribute 'objectType'",
-      "name": null
+      "type": "SketchVector",
+      "count": 0,
+      "items": []
      },
      "sourceBodies": {
-      "type": "API_ERR: 'BRepBodyVector' object has no attribute 'objectType'",
-      "name": null
+      "type": "BRepBodyVector",
+      "count": 0,
+      "items": []
      }
-    }
+    },
+    "at_end": {},
+    "name": "Base Feature1",
+    "component": "Untitled"
    },
    {
-    "step": "M2",
-    "recipe": "mesh_insert",
+    "index": 1,
     "object": "BaseFeature",
-    "name": "Base Feature2",
-    "health": 0,
-    "message": "",
+    "rolled": true,
     "props": {
+     "baseFeature": null,
      "constructionAxes": {
-      "type": "API_ERR: 'ConstructionAxisVector' object has no attribute 'objectType'",
-      "name": null
+      "type": "ConstructionAxisVector",
+      "count": 0,
+      "items": []
      },
      "constructionPlanes": {
-      "type": "API_ERR: 'ConstructionPlaneVector' object has no attribute 'objectType'",
-      "name": null
+      "type": "ConstructionPlaneVector",
+      "count": 0,
+      "items": []
      },
      "constructionPoints": {
-      "type": "API_ERR: 'ConstructionPointVector' object has no attribute 'objectType'",
-      "name": null
+      "type": "ConstructionPointVector",
+      "count": 0,
+      "items": []
      },
+     "errorOrWarningMessage": "",
+     "healthState": 0,
      "isParametric": true,
      "isSuppressed": false,
      "meshBodies": {
-      "type": "API_ERR: 'MeshBodyVector' object has no attribute 'objectType'",
-      "name": null
+      "type": "MeshBodyVector",
+      "count": 0,
+      "items": []
      },
      "name": "Base Feature2",
      "sketches": {
-      "type": "API_ERR: 'SketchVector' object has no attribute 'objectType'",
-      "name": null
+      "type": "SketchVector",
+      "count": 0,
+      "items": []
      },
      "sourceBodies": {
-      "type": "API_ERR: 'BRepBodyVector' object has no attribute 'objectType'",
-      "name": null
+      "type": "BRepBodyVector",
+      "count": 0,
+      "items": []
      }
-    }
+    },
+    "at_end": {},
+    "name": "Base Feature2",
+    "component": "Untitled"
    },
    {
-    "step": "MC",
-    "recipe": "mesh_combine",
+    "index": 2,
     "object": "MeshCombineFeature",
-    "name": "MeshCombine1",
-    "health": 0,
-    "message": "",
+    "rolled": true,
     "props": {
      "algorithmType": 0,
+     "baseFeature": null,
+     "errorOrWarningMessage": "",
+     "healthState": 0,
      "isKeepToolBodies": false,
      "isNewComponent": false,
      "isParametric": true,
@@ -220,55 +305,130 @@
      "name": "MeshCombine1",
      "targetBody": {
       "type": "MeshBody",
-      "name": "M"
+      "name": "M",
+      "component": "Untitled"
      },
      "toolBodies": {
-      "type": "API_ERR: 'MeshBodyVector' object has no attribute 'objectType'",
-      "name": null
+      "type": "MeshBodyVector",
+      "count": 1,
+      "items": [
+       {
+        "type": "MeshBody",
+        "name": "M2",
+        "component": "Untitled"
+       }
+      ]
      }
-    }
+    },
+    "at_end": {},
+    "name": "MeshCombine1",
+    "component": "Untitled"
    },
    {
-    "step": "SE",
-    "recipe": "mesh_separate",
+    "index": 3,
     "object": "MeshSeparateFeature",
-    "name": "MeshSeparate1",
-    "health": 0,
-    "message": "",
+    "rolled": true,
     "props": {
+     "baseFeature": null,
+     "errorOrWarningMessage": "",
+     "healthState": 0,
      "isKeepBody": false,
      "isMultipleBodies": false,
      "isParametric": true,
      "isSuppressed": false,
      "mesh": {
       "type": "MeshBody",
-      "name": "M"
+      "name": "M",
+      "component": "Untitled"
      },
      "meshSeparateType": 0,
      "name": "MeshSeparate1"
-    }
+    },
+    "at_end": {},
+    "name": "MeshSeparate1",
+    "component": "Untitled"
    }
+  ],
+  "bodies": [],
+  "volume_mm3": 0,
+  "area_mm2": 0,
+  "body_count": 0,
+  "mesh_body_count": 2,
+  "mesh_triangles": [
+   12,
+   10
   ],
   "mesh": [
    {
     "name": "MeshBody3",
-    "error": "'PolygonMesh' object has no attribute 'nodeIndices'"
+    "component": "Untitled",
+    "occurrence": null,
+    "nodes": 8,
+    "triangles": 12,
+    "quads": 0,
+    "polygons": 0,
+    "display_nodes": 24,
+    "display_triangles": 12,
+    "face_groups": 1,
+    "area_mm2": 2400.0,
+    "volume_mm3": 8000.0,
+    "closed": true,
+    "oriented": true,
+    "bbox_min_mm": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "bbox_max_mm": [
+     20.0,
+     20.0,
+     20.0
+    ]
    },
    {
     "name": "MeshBody4",
-    "error": "'PolygonMesh' object has no attribute 'nodeIndices'"
+    "component": "Untitled",
+    "occurrence": null,
+    "nodes": 8,
+    "triangles": 10,
+    "quads": 0,
+    "polygons": 0,
+    "display_nodes": 20,
+    "display_triangles": 10,
+    "face_groups": 1,
+    "area_mm2": 2000.0,
+    "volume_mm3": 0.0,
+    "closed": false,
+    "oriented": true,
+    "bbox_min_mm": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "bbox_max_mm": [
+     20.0,
+     20.0,
+     20.0
+    ]
    }
   ],
+  "params": [],
+  "sketches": [],
+  "occurrences": [],
+  "pending_snapshot": false,
+  "joints": [],
+  "tspline": [],
+  "document_units": 0,
+  "faces": [],
+  "edges": [],
   "canvases": [],
   "decals": [],
   "analyses": []
  },
- "notes": [],
- "api_required_defaults": [],
+ "api_errors": [],
  "expect": null,
  "expect_mismatch": [],
- "export_ok": true,
- "file": "pilot_mesh_ops2.f3d",
+ "export_mismatch": [],
  "status": "built",
- "secs": 0.5
+ "secs": 0.8
 }

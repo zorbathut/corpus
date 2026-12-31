@@ -8,15 +8,13 @@ author = "ZorbaTHut"
 authoring_app = "Autodesk Fusion"
 authoring_app_version = "2706.1.17"
 license = "CC0-1.0"
-acquisition_date = "2026-12-21"
-# Version of 2026-12-22. The pilot files were built on 2026-12-21 with earlier
-# versions of the same scripts, which were not kept; see specs/fusion/README.md.
+acquisition_date = "2026-12-31"
 generator = "specs/fusion/dm_suite.py"
 source_url = "https://github.com/cadmpeg/cadmpeg/issues/4149"
 
 [[file]]
 filename = "files/pilot/pilot_extrude.f3d"
-sha256 = "bc881c2d8b4053dea1a73674027a7747ce8a39ce7af8c95e715865753972f5a5"
+sha256 = "32a0bc3f52be01c29c369c0b5ad8065a26ef297dfbbda74bb3a4bd9b0599cf7f"
 notes = "Built by script through Fusion's API from a new empty design, base model block. Extrude Join on both sides, with a taper."
 readback = "readbacks/pilot/pilot_extrude.json"
 spec_path = "specs/pilot.md#pilot_extrude"
@@ -24,15 +22,15 @@ spec_id = "pilot_extrude"
 
 [[file]]
 filename = "files/pilot/pilot_extrude_forms.f3d"
-sha256 = "1ba67a77df5fa0edad0eff8675183c1e7ed46a7c64551534e1bbcda702effd49"
-notes = "Built by script through Fusion's API from a new empty design, base model block. Five more Extrude forms. Through All is stored with isPositiveDirection true, although the case asks for the negative direction."
+sha256 = "b13e81b17d9ccb5e052de473b29e518c6730e2d1906cd45473fb0f9c0ea69f12"
+notes = "Built by script through Fusion's API from a new empty design, base model block. Five more Extrude forms."
 readback = "readbacks/pilot/pilot_extrude_forms.json"
 spec_path = "specs/pilot.md#pilot_extrude_forms"
 spec_id = "pilot_extrude_forms"
 
 [[file]]
 filename = "files/pilot/pilot_curves.f3d"
-sha256 = "d701bfa81a5fa93f38b464a4a40810d64e3c381dbbff53255f176850be4f0575"
+sha256 = "ec9853d4a13765892bfede1182eb6defd1748f7e2002186c5147af5687ade09d"
 notes = "Built by script through Fusion's API from a new empty design, base model empty. Every sketch curve type."
 readback = "readbacks/pilot/pilot_curves.json"
 spec_path = "specs/pilot.md#pilot_curves"
@@ -40,7 +38,7 @@ spec_id = "pilot_curves"
 
 [[file]]
 filename = "files/pilot/pilot_sketch_tools.f3d"
-sha256 = "1669aae35bea8b830b53e2010694c29e4c2def5254fd282005366e4d3a23ea13"
+sha256 = "f6e7f32676ee9407a7f445657c9da629d6e9c749322f675cd686a93c3c9a9e72"
 notes = "Built by script through Fusion's API from a new empty design, base model block. Sketch tools, constraints and a dimension."
 readback = "readbacks/pilot/pilot_sketch_tools.json"
 spec_path = "specs/pilot.md#pilot_sketch_tools"
@@ -48,7 +46,7 @@ spec_id = "pilot_sketch_tools"
 
 [[file]]
 filename = "files/pilot/pilot_svg.f3d"
-sha256 = "231e81021477ef98709327421d1148dc12b701b7b140c8d029351510f5ab2a05"
+sha256 = "94259ad5a27bab82bb405ea07d7c4919e7af5e41bc38ec5fbfd21bc262e541e0"
 notes = "Built by script through Fusion's API from a new empty design, base model empty. Imported SVG."
 readback = "readbacks/pilot/pilot_svg.json"
 spec_path = "specs/pilot.md#pilot_svg"
@@ -56,7 +54,7 @@ spec_id = "pilot_svg"
 
 [[file]]
 filename = "files/pilot/pilot_revolve_sweep_loft_pipe.f3d"
-sha256 = "b367c8ba0a155689001b99e2eb80dc6d1598f4426218d5242d28400e61f1b7d8"
+sha256 = "1031e241d6706f4b021de0e029b5195c5a2b6e8c35fe5c44f3df9bfb143cbd65"
 notes = "Built by script through Fusion's API from a new empty design, base model empty. Revolve, Sweep, Loft and Pipe."
 readback = "readbacks/pilot/pilot_revolve_sweep_loft_pipe.json"
 spec_path = "specs/pilot.md#pilot_revolve_sweep_loft_pipe"
@@ -64,7 +62,7 @@ spec_id = "pilot_revolve_sweep_loft_pipe"
 
 [[file]]
 filename = "files/pilot/pilot_rib.f3d"
-sha256 = "72231263be28d2c2436e6c1c9ba7b138ed1e97e216d62822cc39dfda3d2b19c1"
+sha256 = "520fbf20fa3a884398ad105324a99cea4d4ca0e7c45c475f5024f892c8c12e31"
 notes = "Built by script through Fusion's API from a new empty design, base model bracket. Rib."
 readback = "readbacks/pilot/pilot_rib.json"
 spec_path = "specs/pilot.md#pilot_rib"
@@ -72,7 +70,7 @@ spec_id = "pilot_rib"
 
 [[file]]
 filename = "files/pilot/pilot_web.f3d"
-sha256 = "3e63f9ca5b7e5740ad7b046f2e90f2b6e139950f1d02abdae7af8ec1890e9613"
+sha256 = "62dad2adb7dff42457240396ed3cdb5607d08c3afef8d32996c9948c9e6f68af"
 notes = "Built by script through Fusion's API from a new empty design, base model tray. Web."
 readback = "readbacks/pilot/pilot_web.json"
 spec_path = "specs/pilot.md#pilot_web"
@@ -80,7 +78,7 @@ spec_id = "pilot_web"
 
 [[file]]
 filename = "files/pilot/pilot_thread.f3d"
-sha256 = "f97704450da4edfd14092d335de505f9986f0625494fc2f9083760310c8be0ec"
+sha256 = "187b31bb9403927a41007d0023a78f907c3140269c29e1e70dd217e54d04bb63"
 notes = "Built by script through Fusion's API from a new empty design, base model cyl. External Thread, not modelled."
 readback = "readbacks/pilot/pilot_thread.json"
 spec_path = "specs/pilot.md#pilot_thread"
@@ -88,7 +86,7 @@ spec_id = "pilot_thread"
 
 [[file]]
 filename = "files/pilot/pilot_edge_treatments.f3d"
-sha256 = "ca81392438c41b6b91389b2f8f8cf11e27b66c67999543de0ad93b9d328d9e4b"
+sha256 = "1af4e0b970f000a6afdb22c742ba64a667f6c7408ea69797d2994fb5c1447ff1"
 notes = "Built by script through Fusion's API from a new empty design, base model block. Fillet, Chamfer, Draft and rule Fillet."
 readback = "readbacks/pilot/pilot_edge_treatments.json"
 spec_path = "specs/pilot.md#pilot_edge_treatments"
@@ -96,7 +94,7 @@ spec_id = "pilot_edge_treatments"
 
 [[file]]
 filename = "files/pilot/pilot_full_round.f3d"
-sha256 = "cf245d2cf9d0463ffa4404fb8c6f20776e7b5ef5f4d5633d0b9e1fc592346c7f"
+sha256 = "d1c277973e09f24845079bb0ad04d026aca96bc584272733ad8f65aace5c734d"
 notes = "Built by script through Fusion's API from a new empty design, base model block. Full round Fillet."
 readback = "readbacks/pilot/pilot_full_round.json"
 spec_path = "specs/pilot.md#pilot_full_round"
@@ -104,7 +102,7 @@ spec_id = "pilot_full_round"
 
 [[file]]
 filename = "files/pilot/pilot_shell_split.f3d"
-sha256 = "4d7902b793e80ab45ebca10abe3cd382fc70dec080b3e324266b9ef864a26e40"
+sha256 = "4a65b846aad46206a6833ff9417ecb3e2461e7086d2f2ba5b7044142183b0aaf"
 notes = "Built by script through Fusion's API from a new empty design, base model block. Shell and Split Body."
 readback = "readbacks/pilot/pilot_shell_split.json"
 spec_path = "specs/pilot.md#pilot_shell_split"
@@ -112,7 +110,7 @@ spec_id = "pilot_shell_split"
 
 [[file]]
 filename = "files/pilot/pilot_replace_scale_move.f3d"
-sha256 = "7a81591235c9dae9c19b85f15404d6e24dced90e7740770c8b55658ee6d8d27b"
+sha256 = "e3e3d1be6c4a0ba28543df2a3d5bf7d0f753349cf6de3a60928dc7a793649a4a"
 notes = "Built by script through Fusion's API from a new empty design, base model pair. Replace Face, Scale and Move."
 readback = "readbacks/pilot/pilot_replace_scale_move.json"
 spec_path = "specs/pilot.md#pilot_replace_scale_move"
@@ -120,7 +118,7 @@ spec_id = "pilot_replace_scale_move"
 
 [[file]]
 filename = "files/pilot/pilot_combine_mirror_remove.f3d"
-sha256 = "81637954d8a40c25da99d2828efd816993c2f8600266556e2e79b1ea4e968fdf"
+sha256 = "a44bd359b84d4a6455ce6322acc8a8d139bc38bf86fb5c663fe3e5b10a7eda49"
 notes = "Built by script through Fusion's API from a new empty design, base model boxes2. Combine, Mirror and Remove."
 readback = "readbacks/pilot/pilot_combine_mirror_remove.json"
 spec_path = "specs/pilot.md#pilot_combine_mirror_remove"
@@ -128,7 +126,7 @@ spec_id = "pilot_combine_mirror_remove"
 
 [[file]]
 filename = "files/pilot/pilot_silhouette.f3d"
-sha256 = "02786bc3e6a18980e0a48e94c1761ede572c1309e9fc1f1483943240dc7dc104"
+sha256 = "a2739e66d7b97ca5100a7dd1ac25e2efd682bbdf32382a013e87b82fd64776e1"
 notes = "Built by script through Fusion's API from a new empty design, base model cyl. Silhouette Split, faces only."
 readback = "readbacks/pilot/pilot_silhouette.json"
 spec_path = "specs/pilot.md#pilot_silhouette"
@@ -136,15 +134,15 @@ spec_id = "pilot_silhouette"
 
 [[file]]
 filename = "files/pilot/pilot_patterns.f3d"
-sha256 = "b73dacf578b4e956dbca434a2382a3c996256186dbe2ff990ff74605512bb92c"
-notes = "Built by script through Fusion's API from a new empty design, base model plate. Rectangular, circular and path Pattern. Through All is stored with isPositiveDirection true, although the case asks for the negative direction."
+sha256 = "5f79b13203864937aac29ec3db52ccb8c5c3b57986cb9de560b55d85fed2960e"
+notes = "Built by script through Fusion's API from a new empty design, base model plate. Rectangular, circular and path Pattern."
 readback = "readbacks/pilot/pilot_patterns.json"
 spec_path = "specs/pilot.md#pilot_patterns"
 spec_id = "pilot_patterns"
 
 [[file]]
 filename = "files/pilot/pilot_patch_stitch.f3d"
-sha256 = "9ee92d90630aa993f00512d04881abdc01d0d7d9ca2ccb0a6fb3c81561318a3d"
+sha256 = "3da676a4a3c31f9776e92c36b06e8072dcae282e42f2ebc6e60935df146d4641"
 notes = "Built by script through Fusion's API from a new empty design, base model surfbox. Patch, Stitch and Unstitch."
 readback = "readbacks/pilot/pilot_patch_stitch.json"
 spec_path = "specs/pilot.md#pilot_patch_stitch"
@@ -152,7 +150,7 @@ spec_id = "pilot_patch_stitch"
 
 [[file]]
 filename = "files/pilot/pilot_boundary_fill.f3d"
-sha256 = "7723dd0e583058844d8da81b5d4cd3e667ddd9039937b1e736c0166233b4f71d"
+sha256 = "5c5971ebf0cf79fddbb93cd77b5ecd5ea2d9816645f625776de7b834ae2a380e"
 notes = "Built by script through Fusion's API from a new empty design, base model surfbox. Boundary Fill."
 readback = "readbacks/pilot/pilot_boundary_fill.json"
 spec_path = "specs/pilot.md#pilot_boundary_fill"
@@ -160,15 +158,15 @@ spec_id = "pilot_boundary_fill"
 
 [[file]]
 filename = "files/pilot/pilot_construction.f3d"
-sha256 = "823030c767e558b202601cdf97612f6da8b6b56fe2377c741ba9d597887f35aa"
-notes = "Built by script through Fusion's API from a new empty design, base model holed. Construction geometry. Through All is stored with isPositiveDirection true, although the case asks for the negative direction."
+sha256 = "970cdd9510f07219e2108ddcab1578a19ab248fc106ae90aa0bc3dadfb4105bf"
+notes = "Built by script through Fusion's API from a new empty design, base model holed. Construction geometry."
 readback = "readbacks/pilot/pilot_construction.json"
 spec_path = "specs/pilot.md#pilot_construction"
 spec_id = "pilot_construction"
 
 [[file]]
 filename = "files/pilot/pilot_base_feature.f3d"
-sha256 = "09d229649cd767f6e421afee25f325bacc8f83f57f64435e86e63c99f34fef64"
+sha256 = "9705a56e222b9d89859a7de782b932d75012ad414a2e60df8aecf0e169110a39"
 notes = "Built by script through Fusion's API from a new empty design, base model empty. Base Feature with a changed body."
 readback = "readbacks/pilot/pilot_base_feature.json"
 spec_path = "specs/pilot.md#pilot_base_feature"
@@ -176,7 +174,7 @@ spec_id = "pilot_base_feature"
 
 [[file]]
 filename = "files/pilot/pilot_sheet_hem.f3d"
-sha256 = "4535cc2d4735d52262ff8ca5307d329b0c411643182d2cd0eb2c8c8ed9660f94"
+sha256 = "c7c95d4277dc3af36dda637a60f4ab6a1232a7e16879c188fa40d0f80055debd"
 notes = "Built by script through Fusion's API from a new empty design, base model smplate. Hem and flat pattern."
 readback = "readbacks/pilot/pilot_sheet_hem.json"
 spec_path = "specs/pilot.md#pilot_sheet_hem"
@@ -184,7 +182,7 @@ spec_id = "pilot_sheet_hem"
 
 [[file]]
 filename = "files/pilot/pilot_sheet_fold.f3d"
-sha256 = "a4863dd80130b41a9b100d2a161b7d3cbb027475f1427fe91ce96d0cfba16c0b"
+sha256 = "7b51d7936c52c3d0c85c480d0d8de7a00af4e01c279071cf816069997809253e"
 notes = "Built by script through Fusion's API from a new empty design, base model smplate. Bend from a sketch line."
 readback = "readbacks/pilot/pilot_sheet_fold.json"
 spec_path = "specs/pilot.md#pilot_sheet_fold"
@@ -192,7 +190,7 @@ spec_id = "pilot_sheet_fold"
 
 [[file]]
 filename = "files/pilot/pilot_sheet_flanges.f3d"
-sha256 = "9a43b90a3bce525b0183c4ec9406ecf31ea1970220e258748e35cd6847be7696"
+sha256 = "6ce2c51195658e650cde32d4e3ba718182ec8ef9cbb2f2b52a541e2c8a89ed47"
 notes = "Built by script through Fusion's API from a new empty design, base model empty. Base Flange and Contour Flange."
 readback = "readbacks/pilot/pilot_sheet_flanges.json"
 spec_path = "specs/pilot.md#pilot_sheet_flanges"
@@ -200,15 +198,15 @@ spec_id = "pilot_sheet_flanges"
 
 [[file]]
 filename = "files/pilot/pilot_mesh_ops.f3d"
-sha256 = "b1c066877ef73f009f02f68a681a664cd16feb31a02a4c564dfc88f9dc0c0da1"
-notes = "Built by script through Fusion's API from a new empty design, base model meshcube. Seven mesh tools in a row."
+sha256 = "285099bbe4b5ee1b4314bc33e91bab4685c9d2204ecc8bf91d89edef8b6e50c3"
+notes = "Built by script through Fusion's API from a new empty design, base model cyl. Seven mesh tools in a row."
 readback = "readbacks/pilot/pilot_mesh_ops.json"
 spec_path = "specs/pilot.md#pilot_mesh_ops"
 spec_id = "pilot_mesh_ops"
 
 [[file]]
 filename = "files/pilot/pilot_mesh_ops2.f3d"
-sha256 = "f2915787a49abd5df44bb6e871201b4f7c7111e2549ca1b157198240c55b020c"
+sha256 = "33015ddd26427310224b3229f84bfc5651d9481c017eed980862e280e50f88ea"
 notes = "Built by script through Fusion's API from a new empty design, base model meshcube. Mesh Combine and Separate."
 readback = "readbacks/pilot/pilot_mesh_ops2.json"
 spec_path = "specs/pilot.md#pilot_mesh_ops2"
@@ -216,7 +214,7 @@ spec_id = "pilot_mesh_ops2"
 
 [[file]]
 filename = "files/pilot/pilot_mesh_ops3.f3d"
-sha256 = "d257996806a96336a385145d277f9bd533a2fc3abc6eb953acd76249f5366d8d"
+sha256 = "44ee52094c7adf602b790448edcff85f7c99c73e6342b4c545cf62a1cf505bfb"
 notes = "Built by script through Fusion's API from a new empty design, base model block. Tessellate, mesh Shell, Convert and Remove."
 readback = "readbacks/pilot/pilot_mesh_ops3.json"
 spec_path = "specs/pilot.md#pilot_mesh_ops3"
@@ -224,7 +222,7 @@ spec_id = "pilot_mesh_ops3"
 
 [[file]]
 filename = "files/pilot/pilot_form.f3d"
-sha256 = "bef71aab15c59fffd86129e33cffe788921da1748df821b11aaae16b4e30c032"
+sha256 = "7b7d4c11a744381880eb4bf6904241bc51d19e4a339fcb11d96082587238d03e"
 notes = "Built by script through Fusion's API from a new empty design, base model empty. Form box."
 readback = "readbacks/pilot/pilot_form.json"
 spec_path = "specs/pilot.md#pilot_form"
@@ -232,7 +230,7 @@ spec_id = "pilot_form"
 
 [[file]]
 filename = "files/pilot/pilot_copies.f3d"
-sha256 = "4f0a52fcf5f7481eb5cc14d2366e0c896804c9233517641ffe9e5c794c1f3bfc"
+sha256 = "798fc5243da0ce38ef5eef1024f1917e23159f3a6573872fee6a36646ceb4b50"
 notes = "Built by script through Fusion's API from a new empty design, base model pair. Copies of bodies between components."
 readback = "readbacks/pilot/pilot_copies.json"
 spec_path = "specs/pilot.md#pilot_copies"
@@ -240,7 +238,7 @@ spec_id = "pilot_copies"
 
 [[file]]
 filename = "files/pilot/pilot_assembly.f3d"
-sha256 = "b52a969aea6926dca90e8226a76519bcbbc8d64b3e95a0b77fab8dab6526321b"
+sha256 = "db973df987c0ec03d475dc0d30f7b89e5bb11d87a341469a03332941fb43b1b1"
 notes = "Built by script through Fusion's API from a new empty design, base model assy. Component instances and positions."
 readback = "readbacks/pilot/pilot_assembly.json"
 spec_path = "specs/pilot.md#pilot_assembly"
@@ -248,7 +246,7 @@ spec_id = "pilot_assembly"
 
 [[file]]
 filename = "files/pilot/pilot_joints.f3d"
-sha256 = "3bc9ce2b3441cdd7501e5fb0c0b2296a810e6ebb4f73e7e1bc80ebe2bd3d552c"
+sha256 = "d466512136a4de12350c8cb5fe07c9e55f3f007b5faaba3dcaa92aa52cce1d70"
 notes = "Built by script through Fusion's API from a new empty design, base model assy. Joint, as-built Joint and Motion Link."
 readback = "readbacks/pilot/pilot_joints.json"
 spec_path = "specs/pilot.md#pilot_joints"
@@ -256,7 +254,7 @@ spec_id = "pilot_joints"
 
 [[file]]
 filename = "files/pilot/pilot_constrain_arrange.f3d"
-sha256 = "a3e153127a4127014fafa2f0136cd35e790705f276a29045c4d9e15782489bed"
+sha256 = "9ff9764cc707e3356df9780848fa3c247fb7f69477550a5748548db36dc44403"
 notes = "Built by script through Fusion's API from a new empty design, base model assy. Assembly constraint and Arrange."
 readback = "readbacks/pilot/pilot_constrain_arrange.json"
 spec_path = "specs/pilot.md#pilot_constrain_arrange"
@@ -264,7 +262,7 @@ spec_id = "pilot_constrain_arrange"
 
 [[file]]
 filename = "files/pilot/pilot_timeline.f3d"
-sha256 = "f128458316ec3aa93c4b6065aef25dff3f98b5a8099bdc7d5d94f776ba16748c"
+sha256 = "aae28b3c2272c591a08a43098a03f2e6c51ff13a9806f14cee9155f5d86c53bb"
 notes = "Built by script through Fusion's API from a new empty design, base model block. Timeline edits."
 readback = "readbacks/pilot/pilot_timeline.json"
 spec_path = "specs/pilot.md#pilot_timeline"
@@ -272,7 +270,7 @@ spec_id = "pilot_timeline"
 
 [[file]]
 filename = "files/pilot/pilot_document.f3d"
-sha256 = "771eca5ac18bd8c14e45c4530a89de157bf656b9cda378fde5bee8f387402e9c"
+sha256 = "ae5f3ea42f76bb43a7400e11782e58a55cb8787f2c66a466bc2d39f40dbf274b"
 notes = "Built by script through Fusion's API from a new empty design, base model block. Document properties."
 readback = "readbacks/pilot/pilot_document.json"
 spec_path = "specs/pilot.md#pilot_document"
@@ -280,7 +278,7 @@ spec_id = "pilot_document"
 
 [[file]]
 filename = "files/pilot/pilot_direct.f3d"
-sha256 = "546b2de55c0c3e4391014557a36ec5cd09343a89a90bcba60b467d5c90f8e722"
+sha256 = "ee7f735b9b9b1e2e46c86e62412f00c151c53bf01d947d49298256a271bfa258"
 notes = "Built by script through Fusion's API from a new empty design, base model block. Direct design."
 readback = "readbacks/pilot/pilot_direct.json"
 spec_path = "specs/pilot.md#pilot_direct"
@@ -288,7 +286,7 @@ spec_id = "pilot_direct"
 
 [[file]]
 filename = "files/pilot/pilot_base_lblock.f3d"
-sha256 = "defbc39d4e401db0763c20917c9f2d610905aed2359d88d56ee4845ecedcc362"
+sha256 = "a631bc9777e1edcd1438882a39cde252f2f5ea4ff7ea24cb8f96a239e7f60bc4"
 notes = "Built by script through Fusion's API from a new empty design, base model lblock. Fillet of an inner corner."
 readback = "readbacks/pilot/pilot_base_lblock.json"
 spec_path = "specs/pilot.md#pilot_base_lblock"
@@ -296,7 +294,7 @@ spec_id = "pilot_base_lblock"
 
 [[file]]
 filename = "files/pilot/pilot_base_surf.f3d"
-sha256 = "64a325723e02cd23a2ff0be3da08e7424aea4468ab6b0f74cdb46ee656d0a70a"
+sha256 = "2453272d91dda19105119a2f278d8673fcb885fa7ed29af05c4168f161142d77"
 notes = "Built by script through Fusion's API from a new empty design, base model surf. Symmetric Thicken."
 readback = "readbacks/pilot/pilot_base_surf.json"
 spec_path = "specs/pilot.md#pilot_base_surf"
@@ -304,8 +302,160 @@ spec_id = "pilot_base_surf"
 
 [[file]]
 filename = "files/pilot/pilot_base_surfl.f3d"
-sha256 = "a9cb160f54b68fa0d17dbc1e17e0a9162cd0fdab4ee64a26c9572130fa0e6534"
+sha256 = "40649c707765aa7e0ea33ec44a3628737829c3642589e62dd28acc929215eeff"
 notes = "Built by script through Fusion's API from a new empty design, base model surfl. Stitch of two surfaces."
 readback = "readbacks/pilot/pilot_base_surfl.json"
 spec_path = "specs/pilot.md#pilot_base_surfl"
 spec_id = "pilot_base_surfl"
+
+[[file]]
+filename = "files/pilot/pilot_none.f3d"
+sha256 = "63e8fc7faba734cf7502ace9b56bc0bb2e158e212ee9da259cc7e8ec4db02adb"
+notes = "Built by script through Fusion's API from a new empty design, base model block. The base model alone."
+readback = "readbacks/pilot/pilot_none.json"
+spec_path = "specs/pilot.md#pilot_none"
+spec_id = "pilot_none"
+
+[[file]]
+filename = "files/pilot/pilot_emboss.f3d"
+sha256 = "b2131e7648b0d0a860660cbfa8976032691dceb336eedf199d47d6a434e707c2"
+notes = "Built by script through Fusion's API from a new empty design, base model block. Emboss of a square."
+readback = "readbacks/pilot/pilot_emboss.json"
+spec_path = "specs/pilot.md#pilot_emboss"
+spec_id = "pilot_emboss"
+
+[[file]]
+filename = "files/pilot/pilot_hole.f3d"
+sha256 = "a19eb58b09b0da6ba2b60068c2601247ff5dc46ea5b9ae7f4726500983be2183"
+notes = "Built by script through Fusion's API from a new empty design, base model block. Counterbore Hole."
+readback = "readbacks/pilot/pilot_hole.json"
+spec_path = "specs/pilot.md#pilot_hole"
+spec_id = "pilot_hole"
+
+[[file]]
+filename = "files/pilot/pilot_offset_faces.f3d"
+sha256 = "c9bf7d6adfd76f894c618324886a6fba0a7a73562c4f00415255a461030b9a56"
+notes = "Built by script through Fusion's API from a new empty design, base model block. Offset Faces."
+readback = "readbacks/pilot/pilot_offset_faces.json"
+spec_path = "specs/pilot.md#pilot_offset_faces"
+spec_id = "pilot_offset_faces"
+
+[[file]]
+filename = "files/pilot/pilot_delete_face.f3d"
+sha256 = "44da249ad00a10523ed69fa25e81beed5ec73aa0fb830baca9360b70eaceba18"
+notes = "Built by script through Fusion's API from a new empty design, base model holed. Delete Face of a hole."
+readback = "readbacks/pilot/pilot_delete_face.json"
+spec_path = "specs/pilot.md#pilot_delete_face"
+spec_id = "pilot_delete_face"
+
+[[file]]
+filename = "files/pilot/pilot_split_face.f3d"
+sha256 = "b22a2bcec873d0685d2e1af1287e0c3ade2f08ab9bc848101c7bdd748caf6876"
+notes = "Built by script through Fusion's API from a new empty design, base model block. Split Face with a sketch line."
+readback = "readbacks/pilot/pilot_split_face.json"
+spec_path = "specs/pilot.md#pilot_split_face"
+spec_id = "pilot_split_face"
+
+[[file]]
+filename = "files/pilot/pilot_offset_surface.f3d"
+sha256 = "dedaedaf1fdc992b48df2de7b2ab113109408f614cfc4f1e62927b7a2ca10feb"
+notes = "Built by script through Fusion's API from a new empty design, base model surf. Offset of a surface."
+readback = "readbacks/pilot/pilot_offset_surface.json"
+spec_path = "specs/pilot.md#pilot_offset_surface"
+spec_id = "pilot_offset_surface"
+
+[[file]]
+filename = "files/pilot/pilot_trim.f3d"
+sha256 = "e0f6f6b1ba56d61e1497b5903b540f8d94a915459889042f61ef4a74e17fc641"
+notes = "Built by script through Fusion's API from a new empty design, base model surfx. Trim of a surface."
+readback = "readbacks/pilot/pilot_trim.json"
+spec_path = "specs/pilot.md#pilot_trim"
+spec_id = "pilot_trim"
+
+[[file]]
+filename = "files/pilot/pilot_untrim.f3d"
+sha256 = "d15904cb7b4c9d302cc18ef79838e2b5c71732e2fc2d275b24c00f523d869603"
+notes = "Built by script through Fusion's API from a new empty design, base model surf. Untrim of a trimmed surface."
+readback = "readbacks/pilot/pilot_untrim.json"
+spec_path = "specs/pilot.md#pilot_untrim"
+spec_id = "pilot_untrim"
+
+[[file]]
+filename = "files/pilot/pilot_extend.f3d"
+sha256 = "666bfdb95f1a62202abd0acaef4e67e8fc70ae0bde0e9541989b790cf2ecaa66"
+notes = "Built by script through Fusion's API from a new empty design, base model surf. Extend of a surface."
+readback = "readbacks/pilot/pilot_extend.json"
+spec_path = "specs/pilot.md#pilot_extend"
+spec_id = "pilot_extend"
+
+[[file]]
+filename = "files/pilot/pilot_ruled.f3d"
+sha256 = "41a49bc6037b632fa666c863093fc10c9bab5f9b376752b527364353e9ca851a"
+notes = "Built by script through Fusion's API from a new empty design, base model surf. Ruled surface."
+readback = "readbacks/pilot/pilot_ruled.json"
+spec_path = "specs/pilot.md#pilot_ruled"
+spec_id = "pilot_ruled"
+
+[[file]]
+filename = "files/pilot/pilot_reverse_normal.f3d"
+sha256 = "7be16e9f44c57821fb54fec025664b3d4f2ad971a26c0fec831899d1f75d554f"
+notes = "Built by script through Fusion's API from a new empty design, base model surf. Reverse Normal."
+readback = "readbacks/pilot/pilot_reverse_normal.json"
+spec_path = "specs/pilot.md#pilot_reverse_normal"
+spec_id = "pilot_reverse_normal"
+
+[[file]]
+filename = "files/pilot/pilot_delete_surface_face.f3d"
+sha256 = "74380d0ab568d8936024ed55850859f3af63b56aac5bf8d46d700effe9ab5e9d"
+notes = "Built by script through Fusion's API from a new empty design, base model surfbox. Delete a face of a surface body."
+readback = "readbacks/pilot/pilot_delete_surface_face.json"
+spec_path = "specs/pilot.md#pilot_delete_surface_face"
+spec_id = "pilot_delete_surface_face"
+
+[[file]]
+filename = "files/pilot/pilot_edge_flange.f3d"
+sha256 = "3b980fb2c9655110ad8572538b6d5d1c9fe41528b5498223fa1ed9134e8895ca"
+notes = "Built by script through Fusion's API from a new empty design, base model smplate. Edge Flange."
+readback = "readbacks/pilot/pilot_edge_flange.json"
+spec_path = "specs/pilot.md#pilot_edge_flange"
+spec_id = "pilot_edge_flange"
+
+[[file]]
+filename = "files/pilot/pilot_unfold.f3d"
+sha256 = "532f6800cb92b130fcc1797a690e5699e91f4689cc336665325ff2a450df8473"
+notes = "Built by script through Fusion's API from a new empty design, base model smplate. Unfold of two bends."
+readback = "readbacks/pilot/pilot_unfold.json"
+spec_path = "specs/pilot.md#pilot_unfold"
+spec_id = "pilot_unfold"
+
+[[file]]
+filename = "files/pilot/pilot_refold.f3d"
+sha256 = "d49151370db28d40016bfd2e3e872a1830836597ca4310c1ec6c38a630af43b9"
+notes = "Built by script through Fusion's API from a new empty design, base model smplate. Refold."
+readback = "readbacks/pilot/pilot_refold.json"
+spec_path = "specs/pilot.md#pilot_refold"
+spec_id = "pilot_refold"
+
+[[file]]
+filename = "files/pilot/pilot_rip.f3d"
+sha256 = "8f7cef77ce81d197c335d79cf57d6e8ccf8ca4660d91b733a9468a8653f3bd3a"
+notes = "Built by script through Fusion's API from a new empty design, base model smplate. Rip between two points."
+readback = "readbacks/pilot/pilot_rip.json"
+spec_path = "specs/pilot.md#pilot_rip"
+spec_id = "pilot_rip"
+
+[[file]]
+filename = "files/pilot/pilot_corner_closure.f3d"
+sha256 = "44895f06d245fea029ae93c7fd5b66636646c88a6c09d9d45ccfedb6b66ebf47"
+notes = "Built by script through Fusion's API from a new empty design, base model smplate. Corner Closure."
+readback = "readbacks/pilot/pilot_corner_closure.json"
+spec_path = "specs/pilot.md#pilot_corner_closure"
+spec_id = "pilot_corner_closure"
+
+[[file]]
+filename = "files/pilot/pilot_sheet_rule.f3d"
+sha256 = "6d3b4ab3f04d6743debeb479c949e9726d2b0ba0dcbc934561cc43afad1f5d3d"
+notes = "Built by script through Fusion's API from a new empty design, base model smplate. Sheet-metal rule with another bend radius."
+readback = "readbacks/pilot/pilot_sheet_rule.json"
+spec_path = "specs/pilot.md#pilot_sheet_rule"
+spec_id = "pilot_sheet_rule"

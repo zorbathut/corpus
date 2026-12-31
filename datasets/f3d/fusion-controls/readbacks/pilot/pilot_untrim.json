@@ -1,0 +1,956 @@
+{
+ "schema_version": 2,
+ "id": "pilot_untrim",
+ "license": "CC0 1.0 (synthetic; built from the suite spec in a new empty design through the Fusion API)",
+ "app_version": "2706.1.17",
+ "built_utc": "2026-12-31T05:40:28Z",
+ "script_sha256": {
+  "all": "324dbf0d3a05443407adf219a7972b5a6ea86633df43cca0259550998c76d8d7",
+  "files": {
+   "dm_blank.py": "77c4d61bf9375d135fe69a868ed1aab015398f6fbaf61b4eba8e4526e0834190",
+   "dm_scrub.py": "ce744198dc4979a5633d919cef7b63cd7d29cea8e1abbd6b0b784d24ea795e6c",
+   "dm_suite.py": "7f13791f263bff5b61f2539bfbba0afa9b55055a3b099b7872f55bb496c830a4",
+   "suite_core.py": "6c612672e6a9c821efbd5e7ebc7b37031f31590748f0180347f557eb224e5a24",
+   "suite_readback.py": "7ae2e33383268bd2e95ff0330ccfbdbc9bcaf1f06a953f3e64294d58c662aa1f",
+   "suite_recipes.py": "a9b6d9532fd8870d263a4a3d70f425d8a263d054dc5b05153edea28d113ab1ba",
+   "suite_serialize.py": "d3a6a85c970e7ee8c45f15a5a7d6c7e882de0dfcdacbee679af38f3562012725"
+  }
+ },
+ "units": {
+  "suffix _mm, _mm2, _mm3": "mm, mm2, mm3",
+  "suffix _rad": "radians",
+  "parameter value and every number without a suffix": "Fusion's internal units: cm, cm2, cm3 and radians",
+  "expression": "text with its unit"
+ },
+ "orientation": "z_up",
+ "case": {
+  "id": "pilot_untrim",
+  "mode": "api",
+  "recipe": "untrim",
+  "base": "surf",
+  "tool": "pilot",
+  "factor": "pilot",
+  "tests": "Pilot: schema and builder check",
+  "params": {
+   "setup": [
+    {
+     "id": "TR",
+     "recipe": "trim",
+     "params": {
+      "cells": [
+       [
+        20,
+        0,
+        10
+       ]
+      ],
+      "sketches": [
+       {
+        "name": "S",
+        "plane": "XZ",
+        "curves": [
+         {
+          "circle": {
+           "c": [
+            20,
+            -10
+           ],
+           "r": 5
+          },
+          "name": "c"
+         }
+        ]
+       }
+      ]
+     },
+     "refs": {
+      "tool": {
+       "curve": "S.c"
+      }
+     }
+    }
+   ],
+   "loops": "AllLoopsUntrimType",
+   "extension": 2
+  },
+  "refs": {
+   "faces": [
+    {
+     "face": {
+      "at": [
+       5,
+       0,
+       10
+      ]
+     }
+    }
+   ]
+  },
+  "readback": [
+   "bodies",
+   "volume",
+   "area",
+   "faces",
+   "edges",
+   "bbox",
+   "params",
+   "feature_props",
+   "timeline"
+  ],
+  "expect": {
+   "volume_mm3": 0,
+   "body_count": 1
+  }
+ },
+ "cloud": "never saved; exported locally with FusionArchiveExportOptions; every document closed without saving",
+ "steps": [
+  {
+   "step": "BF1",
+   "recipe": "extrude",
+   "object": "ExtrudeFeature",
+   "name": "Extrude1",
+   "timeline_index": 1
+  },
+  {
+   "step": "TR",
+   "recipe": "trim",
+   "object": "TrimFeature",
+   "name": "SurfaceTrim1",
+   "timeline_index": 3
+  },
+  {
+   "step": "F",
+   "recipe": "untrim",
+   "object": "UntrimFeature",
+   "name": "SurfaceUntrim1",
+   "timeline_index": 4
+  }
+ ],
+ "notes": [],
+ "api_required_defaults": [],
+ "before_export": {
+  "volume_mm3": 0,
+  "area_mm2": 1056.0,
+  "body_count": 1,
+  "mesh_body_count": 0,
+  "mesh_triangles": []
+ },
+ "export_ok": true,
+ "file": "pilot_untrim.f3d",
+ "file_blanked": {
+  "sha256_as_exported": "d13a85ec7d9c7f20287a5f303f2f4c674027943b73706720b788f963c1651ef0",
+  "sha256": "d15904cb7b4c9d302cc18ef79838e2b5c71732e2fc2d275b24c00f523d869603",
+  "material_packages": 1,
+  "blanked_bytes": 339
+ },
+ "readback": {
+  "design_type": "parametric",
+  "timeline": {
+   "marker": 5,
+   "groups": [],
+   "count": 5,
+   "items": [
+    {
+     "index": 0,
+     "name": "BS1",
+     "type": "Sketch",
+     "is_group": false,
+     "isSuppressed": false,
+     "isRolledBack": false,
+     "healthState": 0,
+     "message": "",
+     "group": null
+    },
+    {
+     "index": 1,
+     "name": "Extrude1",
+     "type": "ExtrudeFeature",
+     "is_group": false,
+     "isSuppressed": false,
+     "isRolledBack": false,
+     "healthState": 0,
+     "message": "",
+     "group": null
+    },
+    {
+     "index": 2,
+     "name": "S",
+     "type": "Sketch",
+     "is_group": false,
+     "isSuppressed": false,
+     "isRolledBack": false,
+     "healthState": 0,
+     "message": "",
+     "group": null
+    },
+    {
+     "index": 3,
+     "name": "SurfaceTrim1",
+     "type": "TrimFeature",
+     "is_group": false,
+     "isSuppressed": false,
+     "isRolledBack": false,
+     "healthState": 0,
+     "message": "",
+     "group": null
+    },
+    {
+     "index": 4,
+     "name": "SurfaceUntrim1",
+     "type": "UntrimFeature",
+     "is_group": false,
+     "isSuppressed": false,
+     "isRolledBack": false,
+     "healthState": 0,
+     "message": "",
+     "group": null
+    }
+   ]
+  },
+  "feature_props": [
+   {
+    "index": 1,
+    "object": "ExtrudeFeature",
+    "rolled": true,
+    "props": {
+     "baseFeature": null,
+     "endFaces": {
+      "type": "BRepFaces",
+      "count": 0,
+      "items": []
+     },
+     "errorOrWarningMessage": "",
+     "extentDefinition": {
+      "type": "DistanceExtentDefinition",
+      "props": {
+       "distance": {
+        "type": "ModelParameter",
+        "name": "d1",
+        "expression": "20 mm",
+        "value": 2.0,
+        "unit": "mm"
+       },
+       "isSymmetric": false
+      }
+     },
+     "extentOne": {
+      "type": "DistanceExtentDefinition",
+      "props": {
+       "distance": {
+        "type": "ModelParameter",
+        "name": "d1",
+        "expression": "20 mm",
+        "value": 2.0,
+        "unit": "mm"
+       },
+       "isSymmetric": false
+      }
+     },
+     "extentTwo": null,
+     "extentType": 0,
+     "hasTwoExtents": false,
+     "healthState": 0,
+     "isParametric": true,
+     "isSolid": false,
+     "isSuppressed": false,
+     "isThinExtrude": false,
+     "name": "Extrude1",
+     "operation": 3,
+     "participantBodies": {
+      "type": "BRepBodyVector",
+      "count": 0,
+      "items": []
+     },
+     "profile": {
+      "type": "Path",
+      "props": {
+       "count": 1,
+       "isClosed": false
+      }
+     },
+     "sideFaces": {
+      "type": "BRepFaces",
+      "count": 0,
+      "items": []
+     },
+     "startExtent": {
+      "type": "ProfilePlaneStartDefinition",
+      "props": {
+       "profilePlane": "API_ERR: 2 : InternalValidationError : res"
+      }
+     },
+     "startFaces": {
+      "type": "BRepFaces",
+      "count": 0,
+      "items": []
+     },
+     "symmetricExtent": null,
+     "taperAngle": {
+      "type": "ModelParameter",
+      "name": "d2",
+      "expression": "0.0 deg",
+      "value": 0.0,
+      "unit": "deg"
+     },
+     "taperAngleOne": {
+      "type": "ModelParameter",
+      "name": "d2",
+      "expression": "0.0 deg",
+      "value": 0.0,
+      "unit": "deg"
+     },
+     "taperAngleTwo": null,
+     "thinExtrudeWallLocationOne": 0,
+     "thinExtrudeWallLocationTwo": 0,
+     "thinExtrudeWallThicknessOne": null,
+     "thinExtrudeWallThicknessTwo": null
+    },
+    "at_end": {},
+    "name": "Extrude1",
+    "component": "Untitled"
+   },
+   {
+    "index": 3,
+    "object": "TrimFeature",
+    "rolled": true,
+    "props": {
+     "bRepCells": {
+      "type": "BRepCells",
+      "count": 2,
+      "items": [
+       {
+        "type": "BRepCell",
+        "selected": true,
+        "volume_mm3": 0.0
+       },
+       {
+        "type": "BRepCell",
+        "selected": false,
+        "volume_mm3": 0.0
+       }
+      ]
+     },
+     "baseFeature": null,
+     "errorOrWarningMessage": "",
+     "healthState": 0,
+     "isParametric": true,
+     "isSuppressed": false,
+     "name": "SurfaceTrim1",
+     "trimTool": {
+      "type": "SketchCircle",
+      "sketch": "S",
+      "id": "curve:0"
+     }
+    },
+    "at_end": {},
+    "name": "SurfaceTrim1",
+    "component": "Untitled"
+   },
+   {
+    "index": 4,
+    "object": "UntrimFeature",
+    "rolled": true,
+    "props": {
+     "baseFeature": null,
+     "errorOrWarningMessage": "",
+     "extensionDistance": {
+      "type": "ModelParameter",
+      "name": "d3",
+      "expression": "2 mm",
+      "value": 0.2,
+      "unit": "mm"
+     },
+     "facesToUntrim": {
+      "type": "BRepFaceVector",
+      "count": 1,
+      "items": [
+       {
+        "type": "BRepFace",
+        "body": "S1",
+        "component": "Untitled",
+        "area_mm2": 721.460184,
+        "centroid_mm": [
+         20.0,
+         0.0,
+         10.0
+        ],
+        "geometry": {
+         "type": "Plane",
+         "origin_mm": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "normal": [
+          0.0,
+          -1.0,
+          0.0
+         ],
+         "u": [
+          1.0,
+          0.0,
+          0.0
+         ]
+        }
+       }
+      ]
+     },
+     "healthState": 0,
+     "isParametric": true,
+     "isSuppressed": false,
+     "loopsToUntrim": {
+      "type": "BRepLoopVector",
+      "count": 0,
+      "items": []
+     },
+     "name": "SurfaceUntrim1",
+     "untrimLoopType": 0
+    },
+    "at_end": {
+     "facesToUntrim": {
+      "type": "BRepFaceVector",
+      "count": 1,
+      "items": [
+       {
+        "type": "BRepFace",
+        "body": "S1",
+        "component": "Untitled",
+        "area_mm2": 1056.0,
+        "centroid_mm": [
+         20.0,
+         0.0,
+         10.0
+        ],
+        "geometry": {
+         "type": "Plane",
+         "origin_mm": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "normal": [
+          0.0,
+          -1.0,
+          0.0
+         ],
+         "u": [
+          1.0,
+          0.0,
+          0.0
+         ]
+        }
+       }
+      ]
+     }
+    },
+    "name": "SurfaceUntrim1",
+    "component": "Untitled"
+   }
+  ],
+  "bodies": [
+   {
+    "name": "S1",
+    "component": "Untitled",
+    "occurrence": null,
+    "kind": "surface",
+    "volume_mm3": 0.0,
+    "area_mm2": 1056.0,
+    "faces": 1,
+    "edges": 4,
+    "vertices": 4,
+    "shells": 1,
+    "bbox_min_mm": [
+     -2.0,
+     0.0,
+     -2.0
+    ],
+    "bbox_max_mm": [
+     42.0,
+     0.0,
+     22.0
+    ],
+    "visible": true,
+    "light_bulb": true,
+    "is_sheet_metal": false
+   }
+  ],
+  "volume_mm3": 0,
+  "area_mm2": 1056.0,
+  "body_count": 1,
+  "mesh_body_count": 0,
+  "mesh_triangles": [],
+  "bbox_mm": {
+   "min": [
+    -2.0,
+    0.0,
+    -2.0
+   ],
+   "max": [
+    42.0,
+    0.0,
+    22.0
+   ]
+  },
+  "mesh": [],
+  "params": [
+   {
+    "type": "ModelParameter",
+    "name": "d1",
+    "expression": "20 mm",
+    "value": 2.0,
+    "unit": "mm",
+    "role": "AlongDistance",
+    "comment": "",
+    "feature": "Extrude1"
+   },
+   {
+    "type": "ModelParameter",
+    "name": "d2",
+    "expression": "0.0 deg",
+    "value": 0.0,
+    "unit": "deg",
+    "role": "TaperAngle",
+    "comment": "",
+    "feature": "Extrude1"
+   },
+   {
+    "type": "ModelParameter",
+    "name": "d3",
+    "expression": "2 mm",
+    "value": 0.2,
+    "unit": "mm",
+    "role": "Extension Distance",
+    "comment": "",
+    "feature": "SurfaceUntrim1"
+   }
+  ],
+  "sketches": [
+   {
+    "name": "BS1",
+    "component": "Untitled",
+    "timeline_index": 0,
+    "transform_mm": [
+     [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "origin_mm": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "xDirection": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "yDirection": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "reference_plane": {
+     "type": "ConstructionPlane",
+     "name": "XY",
+     "component": "Untitled"
+    },
+    "visible": true,
+    "fully_constrained": false,
+    "points": [
+     {
+      "id": "point:0",
+      "at_mm": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "reference": false,
+      "fixed": true,
+      "linked": false
+     },
+     {
+      "id": "point:1",
+      "at_mm": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "reference": false,
+      "fixed": false,
+      "linked": false
+     },
+     {
+      "id": "point:2",
+      "at_mm": [
+       40.0,
+       0.0,
+       0.0
+      ],
+      "reference": false,
+      "fixed": false,
+      "linked": false
+     }
+    ],
+    "curves": [
+     {
+      "id": "curve:0",
+      "type": "SketchLine",
+      "construction": false,
+      "reference": false,
+      "fixed": false,
+      "linked": false,
+      "fully_constrained": false,
+      "centerline": false,
+      "start": "point:1",
+      "end": "point:2",
+      "length_mm": 40.0,
+      "geometry": {
+       "type": "Line3D",
+       "start_mm": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "end_mm": [
+        40.0,
+        0.0,
+        0.0
+       ]
+      }
+     }
+    ],
+    "texts": [],
+    "constraints": [],
+    "dimensions": [],
+    "profiles": []
+   },
+   {
+    "name": "S",
+    "component": "Untitled",
+    "timeline_index": 2,
+    "transform_mm": [
+     [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+     ],
+     [
+      0.0,
+      -1.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "origin_mm": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "xDirection": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "yDirection": [
+     0.0,
+     0.0,
+     -1.0
+    ],
+    "reference_plane": {
+     "type": "ConstructionPlane",
+     "name": "XZ",
+     "component": "Untitled"
+    },
+    "visible": true,
+    "fully_constrained": false,
+    "points": [
+     {
+      "id": "point:0",
+      "at_mm": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "reference": false,
+      "fixed": true,
+      "linked": false
+     },
+     {
+      "id": "point:1",
+      "at_mm": [
+       20.0,
+       -10.0,
+       0.0
+      ],
+      "reference": false,
+      "fixed": false,
+      "linked": false
+     }
+    ],
+    "curves": [
+     {
+      "id": "curve:0",
+      "type": "SketchCircle",
+      "construction": false,
+      "reference": false,
+      "fixed": false,
+      "linked": false,
+      "fully_constrained": false,
+      "center": "point:1",
+      "radius_mm": 5.0,
+      "length_mm": 31.415927,
+      "geometry": {
+       "type": "Circle3D",
+       "center_mm": [
+        20.0,
+        -10.0,
+        0.0
+       ],
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "radius_mm": 5.0
+      }
+     }
+    ],
+    "texts": [],
+    "constraints": [],
+    "dimensions": [],
+    "profiles": [
+     {
+      "type": "Profile",
+      "sketch": "S",
+      "area_mm2": 78.539816,
+      "centroid_mm": [
+       20.0,
+       -10.0,
+       0.0
+      ],
+      "loops": [
+       {
+        "outer": true,
+        "curves": [
+         "curve:0"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "occurrences": [],
+  "pending_snapshot": false,
+  "joints": [],
+  "tspline": [],
+  "document_units": 0,
+  "faces": [
+   {
+    "type": "BRepFace",
+    "body": "S1",
+    "component": "Untitled",
+    "area_mm2": 1056.0,
+    "centroid_mm": [
+     20.0,
+     0.0,
+     10.0
+    ],
+    "geometry": {
+     "type": "Plane",
+     "origin_mm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "normal": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "u": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "normal": [
+     0.0,
+     -1.0,
+     0.0
+    ],
+    "occurrence": null
+   }
+  ],
+  "edges": [
+   {
+    "type": "BRepEdge",
+    "body": "S1",
+    "component": "Untitled",
+    "length_mm": 44.0,
+    "start_mm": [
+     -2.0,
+     0.0,
+     -2.0
+    ],
+    "end_mm": [
+     42.0,
+     0.0,
+     -2.0
+    ],
+    "geometry": {
+     "type": "Line3D",
+     "start_mm": [
+      -2.0,
+      0.0,
+      -2.0
+     ],
+     "end_mm": [
+      42.0,
+      0.0,
+      -2.0
+     ]
+    },
+    "occurrence": null
+   },
+   {
+    "type": "BRepEdge",
+    "body": "S1",
+    "component": "Untitled",
+    "length_mm": 24.0,
+    "start_mm": [
+     42.0,
+     0.0,
+     -2.0
+    ],
+    "end_mm": [
+     42.0,
+     0.0,
+     22.0
+    ],
+    "geometry": {
+     "type": "Line3D",
+     "start_mm": [
+      42.0,
+      0.0,
+      -2.0
+     ],
+     "end_mm": [
+      42.0,
+      0.0,
+      22.0
+     ]
+    },
+    "occurrence": null
+   },
+   {
+    "type": "BRepEdge",
+    "body": "S1",
+    "component": "Untitled",
+    "length_mm": 44.0,
+    "start_mm": [
+     -2.0,
+     0.0,
+     22.0
+    ],
+    "end_mm": [
+     42.0,
+     0.0,
+     22.0
+    ],
+    "geometry": {
+     "type": "Line3D",
+     "start_mm": [
+      -2.0,
+      0.0,
+      22.0
+     ],
+     "end_mm": [
+      42.0,
+      0.0,
+      22.0
+     ]
+    },
+    "occurrence": null
+   },
+   {
+    "type": "BRepEdge",
+    "body": "S1",
+    "component": "Untitled",
+    "length_mm": 24.0,
+    "start_mm": [
+     -2.0,
+     0.0,
+     -2.0
+    ],
+    "end_mm": [
+     -2.0,
+     0.0,
+     22.0
+    ],
+    "geometry": {
+     "type": "Line3D",
+     "start_mm": [
+      -2.0,
+      0.0,
+      -2.0
+     ],
+     "end_mm": [
+      -2.0,
+      0.0,
+      22.0
+     ]
+    },
+    "occurrence": null
+   }
+  ],
+  "canvases": [],
+  "decals": [],
+  "analyses": []
+ },
+ "api_errors": [
+  "/feature_props/0/props/startExtent/props/profilePlane: API_ERR: 2 : InternalValidationError : res"
+ ],
+ "expect": {
+  "volume_mm3": 0,
+  "body_count": 1
+ },
+ "expect_mismatch": [],
+ "export_mismatch": [],
+ "status": "built",
+ "secs": 0.8
+}

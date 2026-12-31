@@ -1,8 +1,28 @@
 {
+ "schema_version": 2,
  "id": "pilot_edge_treatments",
  "license": "CC0 1.0 (synthetic; built from the suite spec in a new empty design through the Fusion API)",
  "app_version": "2706.1.17",
- "units": "mm, degrees",
+ "built_utc": "2026-12-31T05:40:00Z",
+ "script_sha256": {
+  "all": "324dbf0d3a05443407adf219a7972b5a6ea86633df43cca0259550998c76d8d7",
+  "files": {
+   "dm_blank.py": "77c4d61bf9375d135fe69a868ed1aab015398f6fbaf61b4eba8e4526e0834190",
+   "dm_scrub.py": "ce744198dc4979a5633d919cef7b63cd7d29cea8e1abbd6b0b784d24ea795e6c",
+   "dm_suite.py": "7f13791f263bff5b61f2539bfbba0afa9b55055a3b099b7872f55bb496c830a4",
+   "suite_core.py": "6c612672e6a9c821efbd5e7ebc7b37031f31590748f0180347f557eb224e5a24",
+   "suite_readback.py": "7ae2e33383268bd2e95ff0330ccfbdbc9bcaf1f06a953f3e64294d58c662aa1f",
+   "suite_recipes.py": "a9b6d9532fd8870d263a4a3d70f425d8a263d054dc5b05153edea28d113ab1ba",
+   "suite_serialize.py": "d3a6a85c970e7ee8c45f15a5a7d6c7e882de0dfcdacbee679af38f3562012725"
+  }
+ },
+ "units": {
+  "suffix _mm, _mm2, _mm3": "mm, mm2, mm3",
+  "suffix _rad": "radians",
+  "parameter value and every number without a suffix": "Fusion's internal units: cm, cm2, cm3 and radians",
+  "expression": "text with its unit"
+ },
+ "orientation": "z_up",
  "case": {
   "id": "pilot_edge_treatments",
   "mode": "api",
@@ -170,44 +190,73 @@
    "body_count": 1
   }
  },
- "cloud": "never saved; exported locally with FusionArchiveExportOptions; document closed without saving",
- "readback": {
-  "bodies": [
-   {
-    "name": "Base",
-    "component": "(Unsaved)",
-    "kind": "solid",
-    "volume_mm3": 12205.1367,
-    "area_mm2": 3795.7357,
-    "faces": 16,
-    "edges": 37,
-    "vertices": 23,
-    "shells": 1,
-    "bbox_min_mm": [
-     -0.497188,
-     -0.497188,
-     0.0
-    ],
-    "bbox_max_mm": [
-     40.497188,
-     30.0,
-     10.0
-    ],
-    "visible": true,
-    "light_bulb": true,
-    "is_sheet_metal": false,
-    "occurrence": null
-   }
-  ],
+ "cloud": "never saved; exported locally with FusionArchiveExportOptions; every document closed without saving",
+ "steps": [
+  {
+   "step": "BF1",
+   "recipe": "extrude",
+   "object": "ExtrudeFeature",
+   "name": "Extrude1",
+   "timeline_index": 1
+  },
+  {
+   "step": "F1",
+   "recipe": "fillet",
+   "object": "FilletFeature",
+   "name": "Fillet1",
+   "timeline_index": 2
+  },
+  {
+   "step": "C1",
+   "recipe": "chamfer",
+   "object": "ChamferFeature",
+   "name": "Chamfer1",
+   "timeline_index": 3
+  },
+  {
+   "step": "D",
+   "recipe": "draft",
+   "object": "DraftFeature",
+   "name": "Draft1",
+   "timeline_index": 4
+  },
+  {
+   "step": "FR",
+   "recipe": "fillet_rule",
+   "object": "FilletFeature",
+   "name": "Fillet2",
+   "timeline_index": 5
+  }
+ ],
+ "notes": [],
+ "api_required_defaults": [],
+ "before_export": {
   "volume_mm3": 12205.1367,
+  "area_mm2": 3795.7357,
   "body_count": 1,
   "mesh_body_count": 0,
+  "mesh_triangles": []
+ },
+ "export_ok": true,
+ "file": "pilot_edge_treatments.f3d",
+ "file_blanked": {
+  "sha256_as_exported": "d2e446573fb767c18c1292b1088ef55d9219293e8711be34444921571265a572",
+  "sha256": "1af4e0b970f000a6afdb22c742ba64a667f6c7408ea69797d2994fb5c1447ff1",
+  "material_packages": 1,
+  "blanked_bytes": 442
+ },
+ "readback": {
+  "design_type": "parametric",
   "timeline": {
+   "marker": 6,
+   "groups": [],
+   "count": 6,
    "items": [
     {
      "index": 0,
      "name": "BS1",
      "type": "Sketch",
+     "is_group": false,
      "isSuppressed": false,
      "isRolledBack": false,
      "healthState": 0,
@@ -218,6 +267,7 @@
      "index": 1,
      "name": "Extrude1",
      "type": "ExtrudeFeature",
+     "is_group": false,
      "isSuppressed": false,
      "isRolledBack": false,
      "healthState": 0,
@@ -228,6 +278,7 @@
      "index": 2,
      "name": "Fillet1",
      "type": "FilletFeature",
+     "is_group": false,
      "isSuppressed": false,
      "isRolledBack": false,
      "healthState": 0,
@@ -238,6 +289,7 @@
      "index": 3,
      "name": "Chamfer1",
      "type": "ChamferFeature",
+     "is_group": false,
      "isSuppressed": false,
      "isRolledBack": false,
      "healthState": 0,
@@ -248,6 +300,7 @@
      "index": 4,
      "name": "Draft1",
      "type": "DraftFeature",
+     "is_group": false,
      "isSuppressed": false,
      "isRolledBack": false,
      "healthState": 0,
@@ -258,941 +311,28 @@
      "index": 5,
      "name": "Fillet2",
      "type": "FilletFeature",
+     "is_group": false,
      "isSuppressed": false,
      "isRolledBack": false,
      "healthState": 0,
      "message": "",
      "group": null
     }
-   ],
-   "marker": 6,
-   "count": 6,
-   "groups": []
-  },
-  "area_mm2": 3795.7357,
-  "faces": {
-   "Base": [
-    {
-     "type": "Cylinder",
-     "area_mm2": 29.2643,
-     "centroid_mm": [
-      18.314457,
-      29.819138,
-      9.81755
-     ],
-     "normal": [
-      0.0,
-      0.708868,
-      0.705341
-     ]
-    },
-    {
-     "type": "Cylinder",
-     "area_mm2": 3.1815,
-     "centroid_mm": [
-      38.633434,
-      28.698567,
-      9.813812
-     ],
-     "normal": [
-      0.397974,
-      0.596962,
-      0.696601
-     ]
-    },
-    {
-     "type": "Cylinder",
-     "area_mm2": 20.5398,
-     "centroid_mm": [
-      40.321858,
-      14.920333,
-      9.807135
-     ],
-     "normal": [
-      0.726452,
-      -0.0,
-      0.687217
-     ]
-    },
-    {
-     "type": "NurbsSurface",
-     "area_mm2": 3.1436,
-     "centroid_mm": [
-      39.38301,
-      0.61699,
-      9.814651
-     ],
-     "normal": [
-      0.118478,
-      -0.118478,
-      0.985863
-     ]
-    },
-    {
-     "type": "Cylinder",
-     "area_mm2": 29.4061,
-     "centroid_mm": [
-      19.617403,
-      -0.321351,
-      9.80762
-     ],
-     "normal": [
-      -0.0,
-      -0.725374,
-      0.688355
-     ]
-    },
-    {
-     "type": "NurbsSurface",
-     "area_mm2": 2.3455,
-     "centroid_mm": [
-      0.330748,
-      0.330748,
-      9.791938
-     ],
-     "normal": [
-      -0.33383,
-      -0.33383,
-      0.881541
-     ]
-    },
-    {
-     "type": "Cylinder",
-     "area_mm2": 22.9867,
-     "centroid_mm": [
-      -0.322197,
-      15.662886,
-      9.80681
-     ],
-     "normal": [
-      -0.727172,
-      0.0,
-      0.686455
-     ]
-    },
-    {
-     "type": "Plane",
-     "area_mm2": 353.8649,
-     "centroid_mm": [
-      18.375255,
-      30.0,
-      4.760581
-     ],
-     "normal": [
-      0.0,
-      1.0,
-      -0.0
-     ]
-    },
-    {
-     "type": "Plane",
-     "area_mm2": 37.095,
-     "centroid_mm": [
-      38.627647,
-      28.914902,
-      4.871316
-     ],
-     "normal": [
-      0.5547,
-      0.83205,
-      0.0
-     ]
-    },
-    {
-     "type": "Plane",
-     "area_mm2": 251.2446,
-     "centroid_mm": [
-      40.245782,
-      14.590108,
-      4.689797
-     ],
-     "normal": [
-      0.99863,
-      0.0,
-      -0.052336
-     ]
-    },
-    {
-     "type": "Plane",
-     "area_mm2": 1174.8654,
-     "centroid_mm": [
-      19.936992,
-      14.730777,
-      10.0
-     ],
-     "normal": [
-      0.0,
-      0.0,
-      1.0
-     ]
-    },
-    {
-     "type": "NurbsSurface",
-     "area_mm2": 24.0196,
-     "centroid_mm": [
-      39.652309,
-      0.347691,
-      5.628764
-     ],
-     "normal": [
-      0.706999,
-      -0.706999,
-      0.017441
-     ]
-    },
-    {
-     "type": "Plane",
-     "area_mm2": 1195.9318,
-     "centroid_mm": [
-      19.962802,
-      14.977084,
-      0.0
-     ],
-     "normal": [
-      -0.0,
-      -0.0,
-      -1.0
-     ]
-    },
-    {
-     "type": "Cylinder",
-     "area_mm2": 29.7701,
-     "centroid_mm": [
-      0.477513,
-      0.477513,
-      4.733358
-     ],
-     "normal": [
-      -0.705173,
-      -0.705173,
-      -0.073913
-     ]
-    },
-    {
-     "type": "Plane",
-     "area_mm2": 268.0125,
-     "centroid_mm": [
-      -0.248978,
-      15.87414,
-      4.750791
-     ],
-     "normal": [
-      -0.99863,
-      0.0,
-      -0.052336
-     ]
-    },
-    {
-     "type": "Plane",
-     "area_mm2": 350.0641,
-     "centroid_mm": [
-      20.200746,
-      -0.247407,
-      4.720803
-     ],
-     "normal": [
-      0.0,
-      -0.99863,
-      -0.052336
-     ]
-    }
    ]
   },
-  "edges": {
-   "Base": [
-    {
-     "type": "Line3D",
-     "length_mm": 36.8458,
-     "start_mm": [
-      0.002812,
-      29.5,
-      10.0
-     ],
-     "end_mm": [
-      36.848612,
-      29.5,
-      10.0
-     ]
-    },
-    {
-     "type": "EllipticalArc3D",
-     "length_mm": 0.8031,
-     "start_mm": [
-      36.848612,
-      29.5,
-      10.0
-     ],
-     "end_mm": [
-      37.0,
-      30.0,
-      9.5
-     ]
-    },
-    {
-     "type": "Line3D",
-     "length_mm": 37.4972,
-     "start_mm": [
-      37.0,
-      30.0,
-      9.5
-     ],
-     "end_mm": [
-      -0.497188,
-      30.0,
-      9.5
-     ]
-    },
-    {
-     "type": "EllipticalArc3D",
-     "length_mm": 0.955,
-     "start_mm": [
-      0.002812,
-      29.5,
-      10.0
-     ],
-     "end_mm": [
-      -0.497188,
-      30.0,
-      9.5
-     ]
-    },
-    {
-     "type": "Line3D",
-     "length_mm": 3.7841,
-     "start_mm": [
-      36.848612,
-      29.5,
-      10.0
-     ],
-     "end_mm": [
-      39.997188,
-      27.40095,
-      10.0
-     ]
-    },
-    {
-     "type": "EllipticalArc3D",
-     "length_mm": 0.8389,
-     "start_mm": [
-      39.997188,
-      27.40095,
-      10.0
-     ],
-     "end_mm": [
-      40.497188,
-      27.668542,
-      9.5
-     ]
-    },
-    {
-     "type": "Line3D",
-     "length_mm": 4.2031,
-     "start_mm": [
-      40.497188,
-      27.668542,
-      9.5
-     ],
-     "end_mm": [
-      37.0,
-      30.0,
-      9.5
-     ]
-    },
-    {
-     "type": "Line3D",
-     "length_mm": 25.135,
-     "start_mm": [
-      39.997188,
-      27.40095,
-      10.0
-     ],
-     "end_mm": [
-      39.997188,
-      2.26595,
-      10.0
-     ]
-    },
-    {
-     "type": "Arc3D",
-     "length_mm": 0.8116,
-     "start_mm": [
-      39.997188,
-      2.26595,
-      10.0
-     ],
-     "end_mm": [
-      40.496502,
-      2.26595,
-      9.473832
-     ]
-    },
-    {
-     "type": "Line3D",
-     "length_mm": 25.403,
-     "start_mm": [
-      40.496502,
-      2.26595,
-      9.473832
-     ],
-     "end_mm": [
-      40.496502,
-      27.668998,
-      9.473832
-     ]
-    },
-    {
-     "type": "EllipticalArc3D",
-     "length_mm": 0.0262,
-     "start_mm": [
-      40.496502,
-      27.668998,
-      9.473832
-     ],
-     "end_mm": [
-      40.497188,
-      27.668542,
-      9.5
-     ]
-    },
-    {
-     "type": "Arc3D",
-     "length_mm": 0.8116,
-     "start_mm": [
-      37.73405,
-      0.002812,
-      10.0
-     ],
-     "end_mm": [
-      37.73405,
-      -0.496502,
-      9.473832
-     ]
-    },
-    {
-     "type": "NurbsCurve3D",
-     "length_mm": 4.3538,
-     "start_mm": [
-      37.73405,
-      -0.496502,
-      9.473832
-     ],
-     "end_mm": [
-      40.496502,
-      2.26595,
-      9.473832
-     ]
-    },
-    {
-     "type": "NurbsCurve3D",
-     "length_mm": 3.5673,
-     "start_mm": [
-      39.997188,
-      2.26595,
-      10.0
-     ],
-     "end_mm": [
-      37.73405,
-      0.002812,
-      10.0
-     ]
-    },
-    {
-     "type": "Arc3D",
-     "length_mm": 0.8116,
-     "start_mm": [
-      1.500757,
-      0.002812,
-      10.0
-     ],
-     "end_mm": [
-      1.500757,
-      -0.496502,
-      9.473832
-     ]
-    },
-    {
-     "type": "Line3D",
-     "length_mm": 36.2333,
-     "start_mm": [
-      1.500757,
-      -0.496502,
-      9.473832
-     ],
-     "end_mm": [
-      37.73405,
-      -0.496502,
-      9.473832
-     ]
-    },
-    {
-     "type": "Line3D",
-     "length_mm": 36.2333,
-     "start_mm": [
-      37.73405,
-      0.002812,
-      10.0
-     ],
-     "end_mm": [
-      1.500757,
-      0.002812,
-      10.0
-     ]
-    },
-    {
-     "type": "Arc3D",
-     "length_mm": 0.8116,
-     "start_mm": [
-      0.002812,
-      1.500757,
-      10.0
-     ],
-     "end_mm": [
-      -0.496502,
-      1.500757,
-      9.473832
-     ]
-    },
-    {
-     "type": "EllipticalArc3D",
-     "length_mm": 3.137,
-     "start_mm": [
-      -0.496502,
-      1.500757,
-      9.473832
-     ],
-     "end_mm": [
-      1.500757,
-      -0.496502,
-      9.473832
-     ]
-    },
-    {
-     "type": "EllipticalArc3D",
-     "length_mm": 2.3533,
-     "start_mm": [
-      1.500757,
-      0.002812,
-      10.0
-     ],
-     "end_mm": [
-      0.002812,
-      1.500757,
-      10.0
-     ]
-    },
-    {
-     "type": "Line3D",
-     "length_mm": 28.4992,
-     "start_mm": [
-      -0.496502,
-      30.0,
-      9.473832
-     ],
-     "end_mm": [
-      -0.496502,
-      1.500757,
-      9.473832
-     ]
-    },
-    {
-     "type": "Line3D",
-     "length_mm": 27.9992,
-     "start_mm": [
-      0.002812,
-      1.500757,
-      10.0
-     ],
-     "end_mm": [
-      0.002812,
-      29.5,
-      10.0
-     ]
-    },
-    {
-     "type": "Arc3D",
-     "length_mm": 0.0262,
-     "start_mm": [
-      -0.497188,
-      30.0,
-      9.5
-     ],
-     "end_mm": [
-      -0.496502,
-      30.0,
-      9.473832
-     ]
-    },
-    {
-     "type": "Line3D",
-     "length_mm": 9.5,
-     "start_mm": [
-      37.0,
-      30.0,
-      0.0
-     ],
-     "end_mm": [
-      37.0,
-      30.0,
-      9.5
-     ]
-    },
-    {
-     "type": "Line3D",
-     "length_mm": 37.0,
-     "start_mm": [
-      37.0,
-      30.0,
-      0.0
-     ],
-     "end_mm": [
-      0.0,
-      30.0,
-      0.0
-     ]
-    },
-    {
-     "type": "Line3D",
-     "length_mm": 9.4868,
-     "start_mm": [
-      0.0,
-      30.0,
-      0.0
-     ],
-     "end_mm": [
-      -0.496502,
-      30.0,
-      9.473832
-     ]
-    },
-    {
-     "type": "Line3D",
-     "length_mm": 9.4926,
-     "start_mm": [
-      40.496502,
-      27.668998,
-      9.473832
-     ],
-     "end_mm": [
-      40.0,
-      28.0,
-      0.0
-     ]
-    },
-    {
-     "type": "Line3D",
-     "length_mm": 3.6056,
-     "start_mm": [
-      40.0,
-      28.0,
-      0.0
-     ],
-     "end_mm": [
-      37.0,
-      30.0,
-      0.0
-     ]
-    },
-    {
-     "type": "NurbsCurve3D",
-     "length_mm": 9.6206,
-     "start_mm": [
-      40.0,
-      0.996021,
-      -0.0
-     ],
-     "end_mm": [
-      40.496502,
-      2.26595,
-      9.473832
-     ]
-    },
-    {
-     "type": "Line3D",
-     "length_mm": 27.004,
-     "start_mm": [
-      40.0,
-      0.996021,
-      -0.0
-     ],
-     "end_mm": [
-      40.0,
-      28.0,
-      0.0
-     ]
-    },
-    {
-     "type": "NurbsCurve3D",
-     "length_mm": 9.6206,
-     "start_mm": [
-      37.73405,
-      -0.496502,
-      9.473832
-     ],
-     "end_mm": [
-      39.003979,
-      0.0,
-      -0.0
-     ]
-    },
-    {
-     "type": "NurbsCurve3D",
-     "length_mm": 1.5645,
-     "start_mm": [
-      39.003979,
-      0.0,
-      -0.0
-     ],
-     "end_mm": [
-      40.0,
-      0.996021,
-      -0.0
-     ]
-    },
-    {
-     "type": "Line3D",
-     "length_mm": 37.0067,
-     "start_mm": [
-      1.997259,
-      0.0,
-      0.0
-     ],
-     "end_mm": [
-      39.003979,
-      0.0,
-      -0.0
-     ]
-    },
-    {
-     "type": "EllipticalArc3D",
-     "length_mm": 3.1377,
-     "start_mm": [
-      0.0,
-      1.997259,
-      0.0
-     ],
-     "end_mm": [
-      1.997259,
-      0.0,
-      0.0
-     ]
-    },
-    {
-     "type": "Line3D",
-     "length_mm": 28.0027,
-     "start_mm": [
-      0.0,
-      30.0,
-      0.0
-     ],
-     "end_mm": [
-      0.0,
-      1.997259,
-      0.0
-     ]
-    },
-    {
-     "type": "Line3D",
-     "length_mm": 9.4998,
-     "start_mm": [
-      -0.496502,
-      1.500757,
-      9.473832
-     ],
-     "end_mm": [
-      0.0,
-      1.997259,
-      0.0
-     ]
-    },
-    {
-     "type": "Line3D",
-     "length_mm": 9.4998,
-     "start_mm": [
-      1.997259,
-      0.0,
-      0.0
-     ],
-     "end_mm": [
-      1.500757,
-      -0.496502,
-      9.473832
-     ]
-    }
-   ]
-  },
-  "bbox_mm": {
-   "min": [
-    -0.497188,
-    -0.497188,
-    0.0
-   ],
-   "max": [
-    40.497188,
-    30.0,
-    10.0
-   ]
-  },
-  "params": [
-   {
-    "name": "d1",
-    "expression": "10 mm",
-    "value": 1.0,
-    "unit": "mm",
-    "role": "AlongDistance",
-    "kind": "ModelParameter",
-    "feature": "Extrude1",
-    "comment": ""
-   },
-   {
-    "name": "d2",
-    "expression": "0.0 deg",
-    "value": 0.0,
-    "unit": "deg",
-    "role": "TaperAngle",
-    "kind": "ModelParameter",
-    "feature": "Extrude1",
-    "comment": ""
-   },
-   {
-    "name": "d3",
-    "expression": "1",
-    "value": 1.0,
-    "unit": "",
-    "role": "TangencyWeight",
-    "kind": "ModelParameter",
-    "feature": "Fillet1",
-    "comment": ""
-   },
-   {
-    "name": "d4",
-    "expression": "2 mm",
-    "value": 0.2,
-    "unit": "mm",
-    "role": "Radius",
-    "kind": "ModelParameter",
-    "feature": "Fillet1",
-    "comment": ""
-   },
-   {
-    "name": "d5",
-    "expression": "1",
-    "value": 1.0,
-    "unit": "",
-    "role": "TangencyWeight",
-    "kind": "ModelParameter",
-    "feature": "Fillet1",
-    "comment": ""
-   },
-   {
-    "name": "d6",
-    "expression": "1 mm",
-    "value": 0.1,
-    "unit": "mm",
-    "role": "StartRadius",
-    "kind": "ModelParameter",
-    "feature": "Fillet1",
-    "comment": ""
-   },
-   {
-    "name": "d7",
-    "expression": "3 mm",
-    "value": 0.3,
-    "unit": "mm",
-    "role": "EndRadius",
-    "kind": "ModelParameter",
-    "feature": "Fillet1",
-    "comment": ""
-   },
-   {
-    "name": "d8",
-    "expression": "1.5 mm",
-    "value": 0.15,
-    "unit": "mm",
-    "role": "MidRadius",
-    "kind": "ModelParameter",
-    "feature": "Fillet1",
-    "comment": ""
-   },
-   {
-    "name": "d9",
-    "expression": "0.5",
-    "value": 0.5,
-    "unit": "",
-    "role": "MidParams",
-    "kind": "ModelParameter",
-    "feature": "Fillet1",
-    "comment": ""
-   },
-   {
-    "name": "d10",
-    "expression": "2 mm",
-    "value": 0.2,
-    "unit": "mm",
-    "role": "Distance 1",
-    "kind": "ModelParameter",
-    "feature": "Chamfer1",
-    "comment": ""
-   },
-   {
-    "name": "d11",
-    "expression": "3 mm",
-    "value": 0.3,
-    "unit": "mm",
-    "role": "Distance 2",
-    "kind": "ModelParameter",
-    "feature": "Chamfer1",
-    "comment": ""
-   },
-   {
-    "name": "d12",
-    "expression": "3 deg",
-    "value": 0.05236,
-    "unit": "deg",
-    "role": "Angle1",
-    "kind": "ModelParameter",
-    "feature": "Draft1",
-    "comment": ""
-   },
-   {
-    "name": "d13",
-    "expression": "0.0 deg",
-    "value": 0.0,
-    "unit": "deg",
-    "role": "Angle2",
-    "kind": "ModelParameter",
-    "feature": "Draft1",
-    "comment": ""
-   },
-   {
-    "name": "d14",
-    "expression": "0.5 mm",
-    "value": 0.05,
-    "unit": "mm",
-    "role": "Radius",
-    "kind": "ModelParameter",
-    "feature": "Fillet2",
-    "comment": ""
-   }
-  ],
   "feature_props": [
    {
-    "step": "BF1",
-    "recipe": "extrude",
+    "index": 1,
     "object": "ExtrudeFeature",
-    "name": "Extrude1",
-    "health": 0,
-    "message": "",
+    "rolled": true,
     "props": {
+     "baseFeature": null,
      "endFaces": {
       "type": "BRepFaces",
-      "count": 1,
-      "items": [
-       {
-        "type": "BRepFace",
-        "name": null
-       }
-      ]
+      "count": 0,
+      "items": []
      },
+     "errorOrWarningMessage": "",
      "extentDefinition": {
       "type": "DistanceExtentDefinition",
       "props": {
@@ -1203,11 +343,7 @@
         "value": 1.0,
         "unit": "mm"
        },
-       "isSymmetric": false,
-       "parentFeature": {
-        "type": "ExtrudeFeature",
-        "name": "Extrude1"
-       }
+       "isSymmetric": false
       }
      },
      "extentOne": {
@@ -1220,59 +356,77 @@
         "value": 1.0,
         "unit": "mm"
        },
-       "isSymmetric": false,
-       "parentFeature": {
-        "type": "ExtrudeFeature",
-        "name": "Extrude1"
-       }
+       "isSymmetric": false
       }
      },
      "extentTwo": null,
      "extentType": 0,
      "hasTwoExtents": false,
+     "healthState": 0,
      "isParametric": true,
      "isSolid": true,
      "isSuppressed": false,
      "isThinExtrude": false,
      "name": "Extrude1",
      "operation": 3,
-     "participantBodies": "API_ERR: 3 : Didn't roll editing feature back.",
+     "participantBodies": {
+      "type": "BRepBodyVector",
+      "count": 0,
+      "items": []
+     },
      "profile": {
       "type": "Profile",
-      "name": null
+      "sketch": "BS1",
+      "area_mm2": 1200.0,
+      "centroid_mm": [
+       20.0,
+       15.0,
+       0.0
+      ],
+      "loops": [
+       {
+        "outer": true,
+        "curves": [
+         "curve:3",
+         "curve:0",
+         "curve:1",
+         "curve:2"
+        ]
+       }
+      ]
      },
      "sideFaces": {
       "type": "BRepFaces",
-      "count": 1,
-      "items": [
-       {
-        "type": "BRepFace",
-        "name": null
-       }
-      ]
+      "count": 0,
+      "items": []
      },
      "startExtent": {
       "type": "ProfilePlaneStartDefinition",
       "props": {
-       "parentFeature": {
-        "type": "ExtrudeFeature",
-        "name": "Extrude1"
-       },
        "profilePlane": {
         "type": "Plane",
-        "name": null
+        "origin_mm": [
+         20.0,
+         15.0,
+         0.0
+        ],
+        "normal": [
+         0.0,
+         0.0,
+         1.0
+        ],
+        "u": [
+         1.0,
+         0.0,
+         -0.0
+        ]
        }
       }
      },
      "startFaces": {
       "type": "BRepFaces",
-      "count": 1,
-      "items": [
-       {
-        "type": "BRepFace",
-        "name": null
-       }
-      ]
+      "count": 0,
+      "items": []
      },
      "symmetricExtent": null,
      "taperAngle": {
@@ -1294,32 +448,278 @@
      "thinExtrudeWallLocationTwo": 0,
      "thinExtrudeWallThicknessOne": null,
      "thinExtrudeWallThicknessTwo": null
-    }
+    },
+    "at_end": {
+     "endFaces": {
+      "type": "BRepFaces",
+      "count": 1,
+      "items": [
+       {
+        "type": "BRepFace",
+        "body": "Base",
+        "component": "Untitled",
+        "area_mm2": 1174.865448,
+        "centroid_mm": [
+         19.936992,
+         14.730777,
+         10.0
+        ],
+        "geometry": {
+         "type": "Plane",
+         "origin_mm": [
+          20.0,
+          15.0,
+          10.0
+         ],
+         "normal": [
+          0.0,
+          0.0,
+          1.0
+         ],
+         "u": [
+          1.0,
+          0.0,
+          -0.0
+         ]
+        }
+       }
+      ]
+     },
+     "sideFaces": {
+      "type": "BRepFaces",
+      "count": 1,
+      "items": [
+       {
+        "type": "BRepFace",
+        "body": "Base",
+        "component": "Untitled",
+        "area_mm2": 353.864895,
+        "centroid_mm": [
+         18.375255,
+         30.0,
+         4.760581
+        ],
+        "geometry": {
+         "type": "Plane",
+         "origin_mm": [
+          40.0,
+          30.0,
+          0.0
+         ],
+         "normal": [
+          0.0,
+          1.0,
+          -0.0
+         ],
+         "u": [
+          -1.0,
+          0.0,
+          0.0
+         ]
+        }
+       }
+      ]
+     },
+     "startFaces": {
+      "type": "BRepFaces",
+      "count": 1,
+      "items": [
+       {
+        "type": "BRepFace",
+        "body": "Base",
+        "component": "Untitled",
+        "area_mm2": 1195.931848,
+        "centroid_mm": [
+         19.962802,
+         14.977084,
+         0.0
+        ],
+        "geometry": {
+         "type": "Plane",
+         "origin_mm": [
+          20.0,
+          15.0,
+          0.0
+         ],
+         "normal": [
+          0.0,
+          0.0,
+          1.0
+         ],
+         "u": [
+          1.0,
+          0.0,
+          -0.0
+         ]
+        }
+       }
+      ]
+     }
+    },
+    "name": "Extrude1",
+    "component": "Untitled"
    },
    {
-    "step": "F1",
-    "recipe": "fillet",
+    "index": 2,
     "object": "FilletFeature",
-    "name": "Fillet1",
-    "health": 0,
-    "message": "",
+    "rolled": true,
     "props": {
+     "baseFeature": null,
      "edgeSets": {
       "type": "FilletEdgeSets",
       "count": 2,
       "items": [
        {
         "type": "ConstantRadiusFilletEdgeSet",
-        "name": null
+        "props": {
+         "continuity": 1,
+         "edges": {
+          "type": "ObjectCollection",
+          "count": 1,
+          "items": [
+           {
+            "type": "BRepEdge",
+            "body": "Base",
+            "component": "Untitled",
+            "length_mm": 10.0,
+            "start_mm": [
+             0.0,
+             0.0,
+             0.0
+            ],
+            "end_mm": [
+             0.0,
+             0.0,
+             10.0
+            ],
+            "geometry": {
+             "type": "Line3D",
+             "start_mm": [
+              0.0,
+              0.0,
+              0.0
+             ],
+             "end_mm": [
+              0.0,
+              0.0,
+              10.0
+             ]
+            }
+           }
+          ]
+         },
+         "isTangentChain": true,
+         "radius": {
+          "type": "ModelParameter",
+          "name": "d4",
+          "expression": "2 mm",
+          "value": 0.2,
+          "unit": "mm"
+         },
+         "tangencyWeight": {
+          "type": "ModelParameter",
+          "name": "d3",
+          "expression": "1",
+          "value": 1.0,
+          "unit": ""
+         }
+        }
        },
        {
         "type": "VariableRadiusFilletEdgeSet",
-        "name": null
+        "props": {
+         "continuity": 1,
+         "edges": {
+          "type": "ObjectCollection",
+          "count": 1,
+          "items": [
+           {
+            "type": "BRepEdge",
+            "body": "Base",
+            "component": "Untitled",
+            "length_mm": 10.0,
+            "start_mm": [
+             40.0,
+             0.0,
+             0.0
+            ],
+            "end_mm": [
+             40.0,
+             0.0,
+             10.0
+            ],
+            "geometry": {
+             "type": "Line3D",
+             "start_mm": [
+              40.0,
+              0.0,
+              0.0
+             ],
+             "end_mm": [
+              40.0,
+              0.0,
+              10.0
+             ]
+            }
+           }
+          ]
+         },
+         "endRadius": {
+          "type": "ModelParameter",
+          "name": "d7",
+          "expression": "3 mm",
+          "value": 0.3,
+          "unit": "mm"
+         },
+         "isTangentChain": true,
+         "midPositions": {
+          "type": "ParameterList",
+          "count": 1,
+          "items": [
+           {
+            "type": "ModelParameter",
+            "name": "d9",
+            "expression": "0.5",
+            "value": 0.5,
+            "unit": ""
+           }
+          ]
+         },
+         "midRadii": {
+          "type": "ParameterList",
+          "count": 1,
+          "items": [
+           {
+            "type": "ModelParameter",
+            "name": "d8",
+            "expression": "1.5 mm",
+            "value": 0.15,
+            "unit": "mm"
+           }
+          ]
+         },
+         "startRadius": {
+          "type": "ModelParameter",
+          "name": "d6",
+          "expression": "1 mm",
+          "value": 0.1,
+          "unit": "mm"
+         },
+         "tangencyWeight": {
+          "type": "ModelParameter",
+          "name": "d5",
+          "expression": "1",
+          "value": 1.0,
+          "unit": ""
+         }
+        }
        }
       ]
      },
+     "errorOrWarningMessage": "",
      "filletFeatureType": 0,
      "fullRoundFilletFaceSets": null,
+     "healthState": 0,
      "isG2": false,
      "isParametric": true,
      "isRollingBallCorner": true,
@@ -1327,16 +727,17 @@
      "isTangentChain": true,
      "name": "Fillet1",
      "ruleFilletSettings": null
-    }
+    },
+    "at_end": {},
+    "name": "Fillet1",
+    "component": "Untitled"
    },
    {
-    "step": "C1",
-    "recipe": "chamfer",
+    "index": 3,
     "object": "ChamferFeature",
-    "name": "Chamfer1",
-    "health": 0,
-    "message": "",
+    "rolled": true,
     "props": {
+     "baseFeature": null,
      "chamferType": 1,
      "chamferTypeDefinition": {
       "type": "TwoDistancesChamferTypeDefinition",
@@ -1354,10 +755,6 @@
         "expression": "3 mm",
         "value": 0.3,
         "unit": "mm"
-       },
-       "parentFeature": {
-        "type": "ChamferFeature",
-        "name": "Chamfer1"
        }
       }
      },
@@ -1368,25 +765,114 @@
       "items": [
        {
         "type": "TwoDistancesChamferEdgeSet",
-        "name": null
+        "props": {
+         "distanceOne": {
+          "type": "ModelParameter",
+          "name": "d10",
+          "expression": "2 mm",
+          "value": 0.2,
+          "unit": "mm"
+         },
+         "distanceTwo": {
+          "type": "ModelParameter",
+          "name": "d11",
+          "expression": "3 mm",
+          "value": 0.3,
+          "unit": "mm"
+         },
+         "edges": {
+          "type": "ObjectCollection",
+          "count": 1,
+          "items": [
+           {
+            "type": "BRepEdge",
+            "body": "Base",
+            "component": "Untitled",
+            "length_mm": 10.0,
+            "start_mm": [
+             40.0,
+             30.0,
+             0.0
+            ],
+            "end_mm": [
+             40.0,
+             30.0,
+             10.0
+            ],
+            "geometry": {
+             "type": "Line3D",
+             "start_mm": [
+              40.0,
+              30.0,
+              0.0
+             ],
+             "end_mm": [
+              40.0,
+              30.0,
+              10.0
+             ]
+            }
+           }
+          ]
+         },
+         "isFlipped": false,
+         "isTangentChain": true
+        }
        }
       ]
      },
-     "edges": "API_ERR: 3 : Didn't roll editing feature back.",
+     "edges": {
+      "type": "ObjectCollection",
+      "count": 1,
+      "items": [
+       {
+        "type": "BRepEdge",
+        "body": "Base",
+        "component": "Untitled",
+        "length_mm": 10.0,
+        "start_mm": [
+         40.0,
+         30.0,
+         0.0
+        ],
+        "end_mm": [
+         40.0,
+         30.0,
+         10.0
+        ],
+        "geometry": {
+         "type": "Line3D",
+         "start_mm": [
+          40.0,
+          30.0,
+          0.0
+         ],
+         "end_mm": [
+          40.0,
+          30.0,
+          10.0
+         ]
+        }
+       }
+      ]
+     },
+     "errorOrWarningMessage": "",
+     "healthState": 0,
      "isParametric": true,
      "isSuppressed": false,
      "isTangentChain": true,
      "name": "Chamfer1"
-    }
+    },
+    "at_end": {},
+    "name": "Chamfer1",
+    "component": "Untitled"
    },
    {
-    "step": "D",
-    "recipe": "draft",
+    "index": 4,
     "object": "DraftFeature",
-    "name": "Draft1",
-    "health": 0,
-    "message": "",
+    "rolled": true,
     "props": {
+     "baseFeature": null,
      "draftDefinition": {
       "type": "AngleExtentDefinition",
       "props": {
@@ -1397,51 +883,219 @@
         "value": 0.05236,
         "unit": "deg"
        },
-       "isSymmetric": false,
-       "parentFeature": {
-        "type": "DraftFeature",
-        "name": "Draft1"
-       }
+       "isSymmetric": false
       }
      },
      "draftType": 0,
+     "errorOrWarningMessage": "",
      "fixedPlaneAngleMode": 0,
-     "inputFaces": "API_ERR: 3 : Didn't roll editing feature back.",
+     "healthState": 0,
+     "inputFaces": {
+      "type": "BRepFaceVector",
+      "count": 3,
+      "items": [
+       {
+        "type": "BRepFace",
+        "body": "Base",
+        "component": "Untitled",
+        "area_mm2": 280.0,
+        "centroid_mm": [
+         0.0,
+         16.0,
+         5.0
+        ],
+        "geometry": {
+         "type": "Plane",
+         "origin_mm": [
+          0.0,
+          30.0,
+          0.0
+         ],
+         "normal": [
+          -1.0,
+          0.0,
+          0.0
+         ],
+         "u": [
+          -0.0,
+          -1.0,
+          0.0
+         ]
+        }
+       },
+       {
+        "type": "BRepFace",
+        "body": "Base",
+        "component": "Untitled",
+        "area_mm2": 363.121284,
+        "centroid_mm": [
+         20.160982,
+         0.0,
+         4.954102
+        ],
+        "geometry": {
+         "type": "Plane",
+         "origin_mm": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "normal": [
+          0.0,
+          -1.0,
+          0.0
+         ],
+         "u": [
+          1.0,
+          0.0,
+          0.0
+         ]
+        }
+       },
+       {
+        "type": "BRepFace",
+        "body": "Base",
+        "component": "Untitled",
+        "area_mm2": 263.121284,
+        "centroid_mm": [
+         40.0,
+         14.837149,
+         4.936658
+        ],
+        "geometry": {
+         "type": "Plane",
+         "origin_mm": [
+          40.0,
+          0.0,
+          0.0
+         ],
+         "normal": [
+          1.0,
+          0.0,
+          0.0
+         ],
+         "u": [
+          -0.0,
+          1.0,
+          0.0
+         ]
+        }
+       }
+      ]
+     },
      "isDirectionFlipped": false,
      "isParametric": true,
      "isSuppressed": false,
      "isTangentChain": true,
      "movingPartingLineDirection": 2,
-     "movingPartingLineFixedEdges": "API_ERR: 3 : Didn't roll editing feature back.",
+     "movingPartingLineFixedEdges": {
+      "type": "BRepEdgeVector",
+      "count": 0,
+      "items": []
+     },
      "name": "Draft1",
-     "partingLineCurves": "API_ERR: 3 : Didn't roll editing feature back.",
+     "partingLineCurves": {
+      "type": "BaseVector",
+      "count": 0,
+      "items": []
+     },
      "partingLineType": 0,
      "plane": {
       "type": "BRepFace",
-      "name": null
+      "body": "Base",
+      "component": "Untitled",
+      "area_mm2": 1195.9272,
+      "centroid_mm": [
+       19.962827,
+       14.97714,
+       0.0
+      ],
+      "geometry": {
+       "type": "Plane",
+       "origin_mm": [
+        20.0,
+        15.0,
+        0.0
+       ],
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "u": [
+        1.0,
+        0.0,
+        -0.0
+       ]
+      }
      }
-    }
+    },
+    "at_end": {
+     "plane": {
+      "type": "BRepFace",
+      "body": "Base",
+      "component": "Untitled",
+      "area_mm2": 1195.931848,
+      "centroid_mm": [
+       19.962802,
+       14.977084,
+       0.0
+      ],
+      "geometry": {
+       "type": "Plane",
+       "origin_mm": [
+        20.0,
+        15.0,
+        0.0
+       ],
+       "normal": [
+        0.0,
+        0.0,
+        1.0
+       ],
+       "u": [
+        1.0,
+        0.0,
+        -0.0
+       ]
+      }
+     }
+    },
+    "name": "Draft1",
+    "component": "Untitled"
    },
    {
-    "step": "FR",
-    "recipe": "fillet_rule",
+    "index": 5,
     "object": "FilletFeature",
-    "name": "Fillet2",
-    "health": 0,
-    "message": "",
+    "rolled": true,
     "props": {
+     "baseFeature": null,
      "edgeSets": {
       "type": "FilletEdgeSets",
       "count": 1,
       "items": [
        {
         "type": "ConstantRadiusFilletEdgeSet",
-        "name": null
+        "props": {
+         "continuity": 1,
+         "edges": "API_ERR: 3 : not implemented for fillet type",
+         "isTangentChain": false,
+         "radius": {
+          "type": "ModelParameter",
+          "name": "d14",
+          "expression": "0.5 mm",
+          "value": 0.05,
+          "unit": "mm"
+         },
+         "tangencyWeight": "API_ERR: 2 : InternalValidationError : weightParam"
+        }
        }
       ]
      },
+     "errorOrWarningMessage": "",
      "filletFeatureType": 1,
      "fullRoundFilletFaceSets": null,
+     "healthState": 0,
      "isG2": false,
      "isParametric": true,
      "isRollingBallCorner": false,
@@ -1450,109 +1104,4009 @@
      "name": "Fillet2",
      "ruleFilletSettings": {
       "type": "RuleFilletSettings",
-      "name": null
+      "props": {
+       "asymmetricOffsetOne": null,
+       "asymmetricOffsetTwo": null,
+       "facesOrFeatures": {
+        "type": "BaseVector",
+        "count": 1,
+        "items": [
+         {
+          "type": "BRepFace",
+          "body": "Base",
+          "component": "Untitled",
+          "area_mm2": 1246.157164,
+          "centroid_mm": [
+           19.920695,
+           14.721218,
+           10.0
+          ],
+          "geometry": {
+           "type": "Plane",
+           "origin_mm": [
+            20.0,
+            15.0,
+            10.0
+           ],
+           "normal": [
+            0.0,
+            0.0,
+            1.0
+           ],
+           "u": [
+            1.0,
+            0.0,
+            -0.0
+           ]
+          }
+         }
+        ]
+       },
+       "facesOrFeaturesOne": {
+        "type": "BaseVector",
+        "count": 0,
+        "items": []
+       },
+       "facesOrFeaturesTwo": {
+        "type": "BaseVector",
+        "count": 0,
+        "items": []
+       },
+       "isConstantRadius": true,
+       "radius": {
+        "type": "ModelParameter",
+        "name": "d14",
+        "expression": "0.5 mm",
+        "value": 0.05,
+        "unit": "mm"
+       },
+       "ruleType": 0,
+       "topologyType": 1
+      }
      }
-    }
+    },
+    "at_end": {
+     "ruleFilletSettings": {
+      "type": "RuleFilletSettings",
+      "props": {
+       "asymmetricOffsetOne": null,
+       "asymmetricOffsetTwo": null,
+       "facesOrFeatures": {
+        "type": "BaseVector",
+        "count": 1,
+        "items": [
+         {
+          "type": "BRepFace",
+          "body": "Base",
+          "component": "Untitled",
+          "area_mm2": 1174.865448,
+          "centroid_mm": [
+           19.936992,
+           14.730777,
+           10.0
+          ],
+          "geometry": {
+           "type": "Plane",
+           "origin_mm": [
+            20.0,
+            15.0,
+            10.0
+           ],
+           "normal": [
+            0.0,
+            0.0,
+            1.0
+           ],
+           "u": [
+            1.0,
+            0.0,
+            -0.0
+           ]
+          }
+         }
+        ]
+       },
+       "facesOrFeaturesOne": {
+        "type": "BaseVector",
+        "count": 0,
+        "items": []
+       },
+       "facesOrFeaturesTwo": {
+        "type": "BaseVector",
+        "count": 0,
+        "items": []
+       },
+       "isConstantRadius": true,
+       "radius": {
+        "type": "ModelParameter",
+        "name": "d14",
+        "expression": "0.5 mm",
+        "value": 0.05,
+        "unit": "mm"
+       },
+       "ruleType": 0,
+       "topologyType": 1
+      }
+     }
+    },
+    "name": "Fillet2",
+    "component": "Untitled"
    }
   ],
-  "cyl_faces": [
+  "bodies": [
    {
-    "body": "Base",
-    "axis_origin_mm": [
-     30.0,
-     29.5,
-     9.5
+    "name": "Base",
+    "component": "Untitled",
+    "occurrence": null,
+    "kind": "solid",
+    "volume_mm3": 12205.1367,
+    "area_mm2": 3795.7357,
+    "faces": 16,
+    "edges": 37,
+    "vertices": 23,
+    "shells": 1,
+    "bbox_min_mm": [
+     -0.497188,
+     -0.497188,
+     0.0
     ],
-    "axis": [
-     -1.0,
+    "bbox_max_mm": [
+     40.497188,
+     30.0,
+     10.0
+    ],
+    "visible": true,
+    "light_bulb": true,
+    "is_sheet_metal": false
+   }
+  ],
+  "volume_mm3": 12205.1367,
+  "area_mm2": 3795.7357,
+  "body_count": 1,
+  "mesh_body_count": 0,
+  "mesh_triangles": [],
+  "bbox_mm": {
+   "min": [
+    -0.497188,
+    -0.497188,
+    0.0
+   ],
+   "max": [
+    40.497188,
+    30.0,
+    10.0
+   ]
+  },
+  "mesh": [],
+  "params": [
+   {
+    "type": "ModelParameter",
+    "name": "d1",
+    "expression": "10 mm",
+    "value": 1.0,
+    "unit": "mm",
+    "role": "AlongDistance",
+    "comment": "",
+    "feature": "Extrude1"
+   },
+   {
+    "type": "ModelParameter",
+    "name": "d2",
+    "expression": "0.0 deg",
+    "value": 0.0,
+    "unit": "deg",
+    "role": "TaperAngle",
+    "comment": "",
+    "feature": "Extrude1"
+   },
+   {
+    "type": "ModelParameter",
+    "name": "d3",
+    "expression": "1",
+    "value": 1.0,
+    "unit": "",
+    "role": "TangencyWeight",
+    "comment": "",
+    "feature": "Fillet1"
+   },
+   {
+    "type": "ModelParameter",
+    "name": "d4",
+    "expression": "2 mm",
+    "value": 0.2,
+    "unit": "mm",
+    "role": "Radius",
+    "comment": "",
+    "feature": "Fillet1"
+   },
+   {
+    "type": "ModelParameter",
+    "name": "d5",
+    "expression": "1",
+    "value": 1.0,
+    "unit": "",
+    "role": "TangencyWeight",
+    "comment": "",
+    "feature": "Fillet1"
+   },
+   {
+    "type": "ModelParameter",
+    "name": "d6",
+    "expression": "1 mm",
+    "value": 0.1,
+    "unit": "mm",
+    "role": "StartRadius",
+    "comment": "",
+    "feature": "Fillet1"
+   },
+   {
+    "type": "ModelParameter",
+    "name": "d7",
+    "expression": "3 mm",
+    "value": 0.3,
+    "unit": "mm",
+    "role": "EndRadius",
+    "comment": "",
+    "feature": "Fillet1"
+   },
+   {
+    "type": "ModelParameter",
+    "name": "d8",
+    "expression": "1.5 mm",
+    "value": 0.15,
+    "unit": "mm",
+    "role": "MidRadius",
+    "comment": "",
+    "feature": "Fillet1"
+   },
+   {
+    "type": "ModelParameter",
+    "name": "d9",
+    "expression": "0.5",
+    "value": 0.5,
+    "unit": "",
+    "role": "MidParams",
+    "comment": "",
+    "feature": "Fillet1"
+   },
+   {
+    "type": "ModelParameter",
+    "name": "d10",
+    "expression": "2 mm",
+    "value": 0.2,
+    "unit": "mm",
+    "role": "Distance 1",
+    "comment": "",
+    "feature": "Chamfer1"
+   },
+   {
+    "type": "ModelParameter",
+    "name": "d11",
+    "expression": "3 mm",
+    "value": 0.3,
+    "unit": "mm",
+    "role": "Distance 2",
+    "comment": "",
+    "feature": "Chamfer1"
+   },
+   {
+    "type": "ModelParameter",
+    "name": "d12",
+    "expression": "3 deg",
+    "value": 0.05236,
+    "unit": "deg",
+    "role": "Angle1",
+    "comment": "",
+    "feature": "Draft1"
+   },
+   {
+    "type": "ModelParameter",
+    "name": "d13",
+    "expression": "0.0 deg",
+    "value": 0.0,
+    "unit": "deg",
+    "role": "Angle2",
+    "comment": "",
+    "feature": "Draft1"
+   },
+   {
+    "type": "ModelParameter",
+    "name": "d14",
+    "expression": "0.5 mm",
+    "value": 0.05,
+    "unit": "mm",
+    "role": "Radius",
+    "comment": "",
+    "feature": "Fillet2"
+   }
+  ],
+  "sketches": [
+   {
+    "name": "BS1",
+    "component": "Untitled",
+    "timeline_index": 0,
+    "transform_mm": [
+     [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    "origin_mm": [
+     0.0,
      0.0,
      0.0
     ],
-    "radius_mm": 0.5
+    "xDirection": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "yDirection": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "reference_plane": {
+     "type": "ConstructionPlane",
+     "name": "XY",
+     "component": "Untitled"
+    },
+    "visible": false,
+    "fully_constrained": false,
+    "points": [
+     {
+      "id": "point:0",
+      "at_mm": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "reference": false,
+      "fixed": true,
+      "linked": false
+     },
+     {
+      "id": "point:1",
+      "at_mm": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "reference": false,
+      "fixed": false,
+      "linked": false
+     },
+     {
+      "id": "point:2",
+      "at_mm": [
+       40.0,
+       0.0,
+       0.0
+      ],
+      "reference": false,
+      "fixed": false,
+      "linked": false
+     },
+     {
+      "id": "point:3",
+      "at_mm": [
+       40.0,
+       30.0,
+       0.0
+      ],
+      "reference": false,
+      "fixed": false,
+      "linked": false
+     },
+     {
+      "id": "point:4",
+      "at_mm": [
+       0.0,
+       30.0,
+       0.0
+      ],
+      "reference": false,
+      "fixed": false,
+      "linked": false
+     }
+    ],
+    "curves": [
+     {
+      "id": "curve:0",
+      "type": "SketchLine",
+      "construction": false,
+      "reference": false,
+      "fixed": false,
+      "linked": false,
+      "fully_constrained": false,
+      "centerline": false,
+      "start": "point:1",
+      "end": "point:2",
+      "length_mm": 40.0,
+      "geometry": {
+       "type": "Line3D",
+       "start_mm": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "end_mm": [
+        40.0,
+        0.0,
+        0.0
+       ]
+      }
+     },
+     {
+      "id": "curve:1",
+      "type": "SketchLine",
+      "construction": false,
+      "reference": false,
+      "fixed": false,
+      "linked": false,
+      "fully_constrained": false,
+      "centerline": false,
+      "start": "point:2",
+      "end": "point:3",
+      "length_mm": 30.0,
+      "geometry": {
+       "type": "Line3D",
+       "start_mm": [
+        40.0,
+        0.0,
+        0.0
+       ],
+       "end_mm": [
+        40.0,
+        30.0,
+        0.0
+       ]
+      }
+     },
+     {
+      "id": "curve:2",
+      "type": "SketchLine",
+      "construction": false,
+      "reference": false,
+      "fixed": false,
+      "linked": false,
+      "fully_constrained": false,
+      "centerline": false,
+      "start": "point:3",
+      "end": "point:4",
+      "length_mm": 40.0,
+      "geometry": {
+       "type": "Line3D",
+       "start_mm": [
+        40.0,
+        30.0,
+        0.0
+       ],
+       "end_mm": [
+        0.0,
+        30.0,
+        0.0
+       ]
+      }
+     },
+     {
+      "id": "curve:3",
+      "type": "SketchLine",
+      "construction": false,
+      "reference": false,
+      "fixed": false,
+      "linked": false,
+      "fully_constrained": false,
+      "centerline": false,
+      "start": "point:4",
+      "end": "point:1",
+      "length_mm": 30.0,
+      "geometry": {
+       "type": "Line3D",
+       "start_mm": [
+        0.0,
+        30.0,
+        0.0
+       ],
+       "end_mm": [
+        0.0,
+        0.0,
+        0.0
+       ]
+      }
+     }
+    ],
+    "texts": [],
+    "constraints": [],
+    "dimensions": [],
+    "profiles": [
+     {
+      "type": "Profile",
+      "sketch": "BS1",
+      "area_mm2": 1200.0,
+      "centroid_mm": [
+       20.0,
+       15.0,
+       0.0
+      ],
+      "loops": [
+       {
+        "outer": true,
+        "curves": [
+         "curve:3",
+         "curve:0",
+         "curve:1",
+         "curve:2"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "occurrences": [],
+  "pending_snapshot": false,
+  "joints": [],
+  "tspline": [],
+  "document_units": 0,
+  "faces": [
+   {
+    "type": "BRepFace",
+    "body": "Base",
+    "component": "Untitled",
+    "area_mm2": 29.264317,
+    "centroid_mm": [
+     18.314457,
+     29.819138,
+     9.81755
+    ],
+    "geometry": {
+     "type": "Cylinder",
+     "origin_mm": [
+      30.0,
+      29.5,
+      9.5
+     ],
+     "axis": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "radius_mm": 0.5
+    },
+    "normal": [
+     0.0,
+     0.708868,
+     0.705341
+    ],
+    "occurrence": null
    },
    {
+    "type": "BRepFace",
     "body": "Base",
-    "axis_origin_mm": [
-     35.049573,
-     30.699359,
-     9.5
+    "component": "Untitled",
+    "area_mm2": 3.181528,
+    "centroid_mm": [
+     38.633434,
+     28.698567,
+     9.813812
     ],
-    "axis": [
+    "geometry": {
+     "type": "Cylinder",
+     "origin_mm": [
+      35.049573,
+      30.699359,
+      9.5
+     ],
+     "axis": [
+      0.83205,
+      -0.5547,
+      0.0
+     ],
+     "radius_mm": 0.5
+    },
+    "normal": [
+     0.397974,
+     0.596962,
+     0.696601
+    ],
+    "occurrence": null
+   },
+   {
+    "type": "BRepFace",
+    "body": "Base",
+    "component": "Untitled",
+    "area_mm2": 20.539821,
+    "centroid_mm": [
+     40.321858,
+     14.920333,
+     9.807135
+    ],
+    "geometry": {
+     "type": "Cylinder",
+     "origin_mm": [
+      39.997188,
+      7.5,
+      9.5
+     ],
+     "axis": [
+      -0.0,
+      1.0,
+      0.0
+     ],
+     "radius_mm": 0.5
+    },
+    "normal": [
+     0.726452,
+     0.0,
+     0.687217
+    ],
+    "occurrence": null
+   },
+   {
+    "type": "BRepFace",
+    "body": "Base",
+    "component": "Untitled",
+    "area_mm2": 3.143581,
+    "centroid_mm": [
+     39.38301,
+     0.61699,
+     9.814651
+    ],
+    "geometry": {
+     "control_points_mm": [
+      [
+       39.997188,
+       2.26595,
+       10.0
+      ],
+      [
+       39.997188,
+       2.112419,
+       10.0
+      ],
+      [
+       39.982716,
+       1.958891,
+       10.0
+      ],
+      [
+       39.90636,
+       1.567019,
+       10.0
+      ],
+      [
+       39.82093,
+       1.333254,
+       10.0
+      ],
+      [
+       39.541444,
+       0.842176,
+       10.0
+      ],
+      [
+       39.32203,
+       0.599768,
+       10.0
+      ],
+      [
+       38.676666,
+       0.144005,
+       10.0
+      ],
+      [
+       38.20469,
+       0.002812,
+       10.0
+      ],
+      [
+       37.73405,
+       0.002812,
+       10.0
+      ],
+      [
+       40.087363,
+       2.26595,
+       10.0
+      ],
+      [
+       40.086363,
+       2.106769,
+       10.0
+      ],
+      [
+       40.07044,
+       1.947645,
+       10.0
+      ],
+      [
+       39.989161,
+       1.54153,
+       10.0
+      ],
+      [
+       39.899563,
+       1.299306,
+       10.0
+      ],
+      [
+       39.608129,
+       0.790177,
+       10.0
+      ],
+      [
+       39.380218,
+       0.538619,
+       10.0
+      ],
+      [
+       38.710844,
+       0.064297,
+       10.0
+      ],
+      [
+       38.22201,
+       -0.084298,
+       10.0
+      ],
+      [
+       37.73405,
+       -0.087363,
+       10.0
+      ],
+      [
+       40.26756,
+       2.26595,
+       9.950015
+      ],
+      [
+       40.264569,
+       2.095479,
+       9.95115
+      ],
+      [
+       40.245752,
+       1.925171,
+       9.952173
+      ],
+      [
+       40.154645,
+       1.490589,
+       9.954488
+      ],
+      [
+       40.056724,
+       1.231457,
+       9.955569
+      ],
+      [
+       39.741416,
+       0.686246,
+       9.957108
+      ],
+      [
+       39.496521,
+       0.416398,
+       9.957274
+      ],
+      [
+       38.779154,
+       -0.095014,
+       9.955897
+      ],
+      [
+       38.256621,
+       -0.258392,
+       9.953494
+      ],
+      [
+       37.73405,
+       -0.26756,
+       9.950015
+      ],
+      [
+       40.460736,
+       2.26595,
+       9.74645
+      ],
+      [
+       40.457278,
+       2.083375,
+       9.751746
+      ],
+      [
+       40.436808,
+       1.900763,
+       9.75655
+      ],
+      [
+       40.338177,
+       1.434318,
+       9.767461
+      ],
+      [
+       40.232413,
+       1.155719,
+       9.7726
+      ],
+      [
+       39.892159,
+       0.568927,
+       9.779932
+      ],
+      [
+       39.62804,
+       0.278024,
+       9.78073
+      ],
+      [
+       38.855484,
+       -0.273629,
+       9.774158
+      ],
+      [
+       38.293725,
+       -0.450136,
+       9.762684
+      ],
+      [
+       37.73405,
+       -0.460736,
+       9.74645
+      ],
+      [
+       40.501222,
+       2.26595,
+       9.563884
+      ],
+      [
+       40.50002,
+       2.080838,
+       9.571956
+      ],
+      [
+       40.481271,
+       1.8952,
+       9.579347
+      ],
+      [
+       40.385384,
+       1.420158,
+       9.596226
+      ],
+      [
+       40.279559,
+       1.135551,
+       9.604281
+      ],
+      [
+       39.935045,
+       0.535856,
+       9.615799
+      ],
+      [
+       39.665442,
+       0.238447,
+       9.617066
+      ],
+      [
+       38.875918,
+       -0.322289,
+       9.606719
+      ],
+      [
+       38.301501,
+       -0.497537,
+       9.588628
+      ],
+      [
+       37.73405,
+       -0.501222,
+       9.563884
+      ],
+      [
+       40.496502,
+       2.26595,
+       9.473832
+      ],
+      [
+       40.496973,
+       2.081134,
+       9.482818
+      ],
+      [
+       40.479737,
+       1.89548,
+       9.491095
+      ],
+      [
+       40.387123,
+       1.41985,
+       9.510073
+      ],
+      [
+       40.282639,
+       1.134336,
+       9.519206
+      ],
+      [
+       39.939451,
+       0.532649,
+       9.532289
+      ],
+      [
+       39.669276,
+       0.23425,
+       9.533738
+      ],
+      [
+       38.877219,
+       -0.325946,
+       9.521968
+      ],
+      [
+       38.300594,
+       -0.497946,
+       9.501377
+      ],
+      [
+       37.73405,
+       -0.496502,
+       9.473832
+      ]
+     ],
+     "degree": [
+      3,
+      3
+     ],
+     "knots_u": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.333333,
+      0.666667,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "knots_v": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.046059,
+      0.046059,
+      0.119754,
+      0.119754,
+      0.215557,
+      0.215557,
+      0.356749,
+      0.356749,
+      0.356749,
+      0.356749
+     ],
+     "count": [
+      6,
+      10
+     ],
+     "weights": null,
+     "type": "NurbsSurface"
+    },
+    "normal": [
+     0.118478,
+     -0.118478,
+     0.985863
+    ],
+    "occurrence": null
+   },
+   {
+    "type": "BRepFace",
+    "body": "Base",
+    "component": "Untitled",
+    "area_mm2": 29.406148,
+    "centroid_mm": [
+     19.617403,
+     -0.321351,
+     9.80762
+    ],
+    "geometry": {
+     "type": "Cylinder",
+     "origin_mm": [
+      10.0,
+      0.002812,
+      9.5
+     ],
+     "axis": [
+      1.0,
+      0.0,
+      -0.0
+     ],
+     "radius_mm": 0.5
+    },
+    "normal": [
+     0.0,
+     -0.725374,
+     0.688355
+    ],
+    "occurrence": null
+   },
+   {
+    "type": "BRepFace",
+    "body": "Base",
+    "component": "Untitled",
+    "area_mm2": 2.34547,
+    "centroid_mm": [
+     0.330748,
+     0.330748,
+     9.791938
+    ],
+    "geometry": {
+     "control_points_mm": [
+      [
+       1.500757,
+       0.002812,
+       10.0
+      ],
+      [
+       1.350552,
+       0.002812,
+       10.0
+      ],
+      [
+       1.200429,
+       0.02551,
+       10.0
+      ],
+      [
+       0.827656,
+       0.140921,
+       10.0
+      ],
+      [
+       0.615976,
+       0.268016,
+       10.0
+      ],
+      [
+       0.22408,
+       0.656757,
+       10.0
+      ],
+      [
+       0.07401,
+       0.947394,
+       10.0
+      ],
+      [
+       0.009561,
+       1.336516,
+       10.0
+      ],
+      [
+       0.003046,
+       1.41864,
+       10.0
+      ],
+      [
+       0.003246,
+       1.50078,
+       10.0
+      ],
+      [
+       1.500757,
+       -0.087363,
+       10.0
+      ],
+      [
+       1.341534,
+       -0.087653,
+       10.0
+      ],
+      [
+       1.182299,
+       -0.063836,
+       10.0
+      ],
+      [
+       0.786765,
+       0.058099,
+       10.0
+      ],
+      [
+       0.562035,
+       0.19282,
+       10.0
+      ],
+      [
+       0.146195,
+       0.605302,
+       10.0
+      ],
+      [
+       -0.012791,
+       0.913897,
+       10.0
+      ],
+      [
+       -0.080513,
+       1.326626,
+       10.0
+      ],
+      [
+       -0.087273,
+       1.413705,
+       10.0
+      ],
+      [
+       -0.0869,
+       1.500772,
+       10.0
+      ],
+      [
+       1.500757,
+       -0.26756,
+       9.950015
+      ],
+      [
+       1.323515,
+       -0.268429,
+       9.949685
+      ],
+      [
+       1.146068,
+       -0.242374,
+       9.949404
+      ],
+      [
+       0.705056,
+       -0.107396,
+       9.948833
+      ],
+      [
+       0.45425,
+       0.042563,
+       9.948644
+      ],
+      [
+       -0.009433,
+       0.502486,
+       9.948637
+      ],
+      [
+       -0.186238,
+       0.846962,
+       9.948952
+      ],
+      [
+       -0.260506,
+       1.306864,
+       9.949669
+      ],
+      [
+       -0.267754,
+       1.403844,
+       9.949835
+      ],
+      [
+       -0.267039,
+       1.500756,
+       9.950016
+      ],
+      [
+       1.500757,
+       -0.460736,
+       9.74645
+      ],
+      [
+       1.304197,
+       -0.46174,
+       9.744912
+      ],
+      [
+       1.107378,
+       -0.432873,
+       9.743601
+      ],
+      [
+       0.618168,
+       -0.283197,
+       9.740947
+      ],
+      [
+       0.339903,
+       -0.11684,
+       9.74007
+      ],
+      [
+       -0.174527,
+       0.393418,
+       9.740037
+      ],
+      [
+       -0.370653,
+       0.775612,
+       9.741497
+      ],
+      [
+       -0.452955,
+       1.285722,
+       9.744835
+      ],
+      [
+       -0.460973,
+       1.39328,
+       9.745611
+      ],
+      [
+       -0.460157,
+       1.500753,
+       9.746454
+      ],
+      [
+       1.500757,
+       -0.501222,
+       9.563884
+      ],
+      [
+       1.300148,
+       -0.501571,
+       9.561539
+      ],
+      [
+       1.09948,
+       -0.471532,
+       9.559547
+      ],
+      [
+       0.600953,
+       -0.317767,
+       9.555519
+      ],
+      [
+       0.317629,
+       -0.147888,
+       9.554192
+      ],
+      [
+       -0.206673,
+       0.372183,
+       9.554142
+      ],
+      [
+       -0.407153,
+       0.761232,
+       9.556349
+      ],
+      [
+       -0.492569,
+       1.281353,
+       9.561425
+      ],
+      [
+       -0.501098,
+       1.391077,
+       9.562606
+      ],
+      [
+       -0.500638,
+       1.500773,
+       9.563891
+      ],
+      [
+       1.500757,
+       -0.496502,
+       9.473832
+      ],
+      [
+       1.30062,
+       -0.496366,
+       9.471222
+      ],
+      [
+       1.100573,
+       -0.465985,
+       9.469009
+      ],
+      [
+       0.603776,
+       -0.311871,
+       9.464537
+      ],
+      [
+       0.321613,
+       -0.142333,
+       9.463068
+      ],
+      [
+       -0.200912,
+       0.375991,
+       9.463013
+      ],
+      [
+       -0.401133,
+       0.763379,
+       9.465455
+      ],
+      [
+       -0.487361,
+       1.281913,
+       9.471096
+      ],
+      [
+       -0.496117,
+       1.391343,
+       9.472409
+      ],
+      [
+       -0.495925,
+       1.500787,
+       9.47384
+      ]
+     ],
+     "degree": [
+      3,
+      3
+     ],
+     "knots_u": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.333333,
+      0.666667,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "knots_v": [
+      -0.784029,
+      -0.784029,
+      -0.784029,
+      -0.784029,
+      -0.48404,
+      -0.48404,
+      -0.004059,
+      -0.004059,
+      0.619917,
+      0.619917,
+      0.784029,
+      0.784029,
+      0.784029,
+      0.784029
+     ],
+     "count": [
+      6,
+      10
+     ],
+     "weights": null,
+     "type": "NurbsSurface"
+    },
+    "normal": [
+     -0.33383,
+     -0.33383,
+     0.881541
+    ],
+    "occurrence": null
+   },
+   {
+    "type": "BRepFace",
+    "body": "Base",
+    "component": "Untitled",
+    "area_mm2": 22.986663,
+    "centroid_mm": [
+     -0.322197,
+     15.662886,
+     9.80681
+    ],
+    "geometry": {
+     "type": "Cylinder",
+     "origin_mm": [
+      0.002812,
+      22.5,
+      9.5
+     ],
+     "axis": [
+      -0.0,
+      -1.0,
+      0.0
+     ],
+     "radius_mm": 0.5
+    },
+    "normal": [
+     -0.727172,
+     0.0,
+     0.686455
+    ],
+    "occurrence": null
+   },
+   {
+    "type": "BRepFace",
+    "body": "Base",
+    "component": "Untitled",
+    "area_mm2": 353.864895,
+    "centroid_mm": [
+     18.375255,
+     30.0,
+     4.760581
+    ],
+    "geometry": {
+     "type": "Plane",
+     "origin_mm": [
+      40.0,
+      30.0,
+      0.0
+     ],
+     "normal": [
+      0.0,
+      1.0,
+      -0.0
+     ],
+     "u": [
+      -1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "normal": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "occurrence": null
+   },
+   {
+    "type": "BRepFace",
+    "body": "Base",
+    "component": "Untitled",
+    "area_mm2": 37.094987,
+    "centroid_mm": [
+     38.627647,
+     28.914902,
+     4.871316
+    ],
+    "geometry": {
+     "type": "Plane",
+     "origin_mm": [
+      38.5,
+      29.0,
+      0.0
+     ],
+     "normal": [
+      0.5547,
+      0.83205,
+      0.0
+     ],
+     "u": [
+      -0.83205,
+      0.5547,
+      0.0
+     ]
+    },
+    "normal": [
+     0.5547,
      0.83205,
-     -0.5547,
      0.0
     ],
-    "radius_mm": 0.5
+    "occurrence": null
    },
    {
+    "type": "BRepFace",
     "body": "Base",
-    "axis_origin_mm": [
-     39.997188,
-     7.5,
-     9.5
+    "component": "Untitled",
+    "area_mm2": 251.244591,
+    "centroid_mm": [
+     40.245782,
+     14.590108,
+     4.689797
     ],
-    "axis": [
-     -0.0,
-     1.0,
+    "geometry": {
+     "type": "Plane",
+     "origin_mm": [
+      40.0,
+      0.0,
+      0.0
+     ],
+     "normal": [
+      0.99863,
+      0.0,
+      -0.052336
+     ],
+     "u": [
+      -0.0,
+      1.0,
+      0.0
+     ]
+    },
+    "normal": [
+     0.99863,
+     0.0,
+     -0.052336
+    ],
+    "occurrence": null
+   },
+   {
+    "type": "BRepFace",
+    "body": "Base",
+    "component": "Untitled",
+    "area_mm2": 1174.865448,
+    "centroid_mm": [
+     19.936992,
+     14.730777,
+     10.0
+    ],
+    "geometry": {
+     "type": "Plane",
+     "origin_mm": [
+      20.0,
+      15.0,
+      10.0
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "u": [
+      1.0,
+      0.0,
+      -0.0
+     ]
+    },
+    "normal": [
+     0.0,
+     0.0,
+     1.0
+    ],
+    "occurrence": null
+   },
+   {
+    "type": "BRepFace",
+    "body": "Base",
+    "component": "Untitled",
+    "area_mm2": 24.01965,
+    "centroid_mm": [
+     39.652309,
+     0.347691,
+     5.628764
+    ],
+    "geometry": {
+     "control_points_mm": [
+      [
+       39.003979,
+       0.0,
+       -0.0
+      ],
+      [
+       39.004019,
+       -0.000909,
+       0.01735
+      ],
+      [
+       39.004059,
+       -0.001819,
+       0.0347
+      ],
+      [
+       39.004864,
+       -0.020243,
+       0.386256
+      ],
+      [
+       39.005654,
+       -0.037758,
+       0.720461
+      ],
+      [
+       39.002683,
+       -0.080308,
+       1.532377
+      ],
+      [
+       38.99678,
+       -0.10535,
+       2.0102
+      ],
+      [
+       38.96401,
+       -0.157991,
+       3.014652
+      ],
+      [
+       38.935263,
+       -0.185596,
+       3.541379
+      ],
+      [
+       38.856082,
+       -0.230856,
+       4.404989
+      ],
+      [
+       38.817111,
+       -0.24848,
+       4.741272
+      ],
+      [
+       38.768186,
+       -0.266131,
+       5.078075
+      ],
+      [
+       38.719262,
+       -0.283782,
+       5.414878
+      ],
+      [
+       38.660385,
+       -0.30146,
+       5.752202
+      ],
+      [
+       38.486042,
+       -0.347482,
+       6.630354
+      ],
+      [
+       38.358396,
+       -0.375859,
+       7.17182
+      ],
+      [
+       38.096811,
+       -0.429127,
+       8.18823
+      ],
+      [
+       37.965526,
+       -0.454011,
+       8.663037
+      ],
+      [
+       37.748443,
+       -0.49396,
+       9.425315
+      ],
+      [
+       37.665193,
+       -0.509019,
+       9.712654
+      ],
+      [
+       37.581736,
+       -0.524078,
+       10.000003
+      ],
+      [
+       39.587394,
+       6.9e-05,
+       -0.001322
+      ],
+      [
+       39.587942,
+       -0.00084,
+       0.01602
+      ],
+      [
+       39.588491,
+       -0.001749,
+       0.033366
+      ],
+      [
+       39.599616,
+       -0.020171,
+       0.384886
+      ],
+      [
+       39.610242,
+       -0.037746,
+       0.720244
+      ],
+      [
+       39.634116,
+       -0.080619,
+       1.538297
+      ],
+      [
+       39.646522,
+       -0.106001,
+       2.022611
+      ],
+      [
+       39.664151,
+       -0.159728,
+       3.047788
+      ],
+      [
+       39.668608,
+       -0.188157,
+       3.59025
+      ],
+      [
+       39.662181,
+       -0.235387,
+       4.491461
+      ],
+      [
+       39.65614,
+       -0.254016,
+       4.846906
+      ],
+      [
+       39.64576,
+       -0.272793,
+       5.205203
+      ],
+      [
+       39.635335,
+       -0.291652,
+       5.565048
+      ],
+      [
+       39.620547,
+       -0.310638,
+       5.927335
+      ],
+      [
+       39.572927,
+       -0.360192,
+       6.87287
+      ],
+      [
+       39.534867,
+       -0.390791,
+       7.456731
+      ],
+      [
+       39.454217,
+       -0.448293,
+       8.553932
+      ],
+      [
+       39.412746,
+       -0.475138,
+       9.066177
+      ],
+      [
+       39.343999,
+       -0.517984,
+       9.883716
+      ],
+      [
+       39.317622,
+       -0.534059,
+       10.190456
+      ],
+      [
+       39.291339,
+       -0.550028,
+       10.495158
+      ],
+      [
+       39.999931,
+       0.412606,
+       -0.001322
+      ],
+      [
+       40.00084,
+       0.412058,
+       0.01602
+      ],
+      [
+       40.001749,
+       0.411509,
+       0.033366
+      ],
+      [
+       40.020171,
+       0.400384,
+       0.384886
+      ],
+      [
+       40.037746,
+       0.389758,
+       0.720244
+      ],
+      [
+       40.080619,
+       0.365884,
+       1.538297
+      ],
+      [
+       40.106001,
+       0.353478,
+       2.022611
+      ],
+      [
+       40.159728,
+       0.335849,
+       3.047788
+      ],
+      [
+       40.188157,
+       0.331392,
+       3.59025
+      ],
+      [
+       40.235387,
+       0.337819,
+       4.491461
+      ],
+      [
+       40.254016,
+       0.34386,
+       4.846906
+      ],
+      [
+       40.272793,
+       0.35424,
+       5.205203
+      ],
+      [
+       40.291652,
+       0.364665,
+       5.565048
+      ],
+      [
+       40.310638,
+       0.379453,
+       5.927335
+      ],
+      [
+       40.360192,
+       0.427073,
+       6.87287
+      ],
+      [
+       40.390791,
+       0.465133,
+       7.456731
+      ],
+      [
+       40.448293,
+       0.545783,
+       8.553932
+      ],
+      [
+       40.475138,
+       0.587254,
+       9.066177
+      ],
+      [
+       40.517984,
+       0.656001,
+       9.883716
+      ],
+      [
+       40.534059,
+       0.682378,
+       10.190456
+      ],
+      [
+       40.550028,
+       0.708661,
+       10.495158
+      ],
+      [
+       40.0,
+       0.996021,
+       -0.0
+      ],
+      [
+       40.000909,
+       0.995981,
+       0.01735
+      ],
+      [
+       40.001819,
+       0.995941,
+       0.0347
+      ],
+      [
+       40.020243,
+       0.995136,
+       0.386256
+      ],
+      [
+       40.037758,
+       0.994346,
+       0.720461
+      ],
+      [
+       40.080308,
+       0.997317,
+       1.532377
+      ],
+      [
+       40.10535,
+       1.00322,
+       2.0102
+      ],
+      [
+       40.157991,
+       1.03599,
+       3.014652
+      ],
+      [
+       40.185596,
+       1.064737,
+       3.541379
+      ],
+      [
+       40.230856,
+       1.143918,
+       4.404989
+      ],
+      [
+       40.24848,
+       1.182889,
+       4.741272
+      ],
+      [
+       40.266131,
+       1.231814,
+       5.078075
+      ],
+      [
+       40.283782,
+       1.280738,
+       5.414878
+      ],
+      [
+       40.30146,
+       1.339615,
+       5.752202
+      ],
+      [
+       40.347482,
+       1.513958,
+       6.630354
+      ],
+      [
+       40.375859,
+       1.641604,
+       7.17182
+      ],
+      [
+       40.429127,
+       1.903189,
+       8.18823
+      ],
+      [
+       40.454011,
+       2.034474,
+       8.663037
+      ],
+      [
+       40.49396,
+       2.251557,
+       9.425315
+      ],
+      [
+       40.509019,
+       2.334807,
+       9.712654
+      ],
+      [
+       40.524078,
+       2.418264,
+       10.000003
+      ]
+     ],
+     "degree": [
+      3,
+      3
+     ],
+     "knots_u": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "knots_v": [
+      0.099323,
+      0.099323,
+      0.099323,
+      0.099323,
+      0.104529,
+      0.104529,
+      0.204803,
+      0.204803,
+      0.348058,
+      0.348058,
+      0.505626,
+      0.505626,
+      0.6059,
+      0.6059,
+      0.6059,
+      0.706174,
+      0.706174,
+      0.866613,
+      0.866613,
+      1.006997,
+      1.006997,
+      1.091894,
+      1.091894,
+      1.091894,
+      1.091894
+     ],
+     "count": [
+      4,
+      21
+     ],
+     "weights": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      0.804793,
+      0.804793,
+      0.804793,
+      0.804794,
+      0.80475,
+      0.804493,
+      0.804222,
+      0.803093,
+      0.802192,
+      0.799464,
+      0.79803,
+      0.796313,
+      0.794596,
+      0.792685,
+      0.788146,
+      0.785687,
+      0.782072,
+      0.78078,
+      0.779544,
+      0.779277,
+      0.779208,
+      0.804793,
+      0.804793,
+      0.804793,
+      0.804794,
+      0.80475,
+      0.804493,
+      0.804222,
+      0.803093,
+      0.802192,
+      0.799464,
+      0.79803,
+      0.796313,
+      0.794596,
+      0.792685,
+      0.788146,
+      0.785687,
+      0.782072,
+      0.78078,
+      0.779544,
+      0.779277,
+      0.779208,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "type": "NurbsSurface"
+    },
+    "normal": [
+     0.706999,
+     -0.706999,
+     0.017441
+    ],
+    "occurrence": null
+   },
+   {
+    "type": "BRepFace",
+    "body": "Base",
+    "component": "Untitled",
+    "area_mm2": 1195.931848,
+    "centroid_mm": [
+     19.962802,
+     14.977084,
      0.0
     ],
-    "radius_mm": 0.5
+    "geometry": {
+     "type": "Plane",
+     "origin_mm": [
+      20.0,
+      15.0,
+      0.0
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "u": [
+      1.0,
+      0.0,
+      -0.0
+     ]
+    },
+    "normal": [
+     0.0,
+     0.0,
+     -1.0
+    ],
+    "occurrence": null
    },
    {
+    "type": "BRepFace",
     "body": "Base",
-    "axis_origin_mm": [
-     10.0,
+    "component": "Untitled",
+    "area_mm2": 29.770133,
+    "centroid_mm": [
+     0.477513,
+     0.477513,
+     4.733358
+    ],
+    "geometry": {
+     "type": "Cylinder",
+     "origin_mm": [
+      2.032777,
+      2.032777,
+      -0.57305
+     ],
+     "axis": [
+      -0.052264,
+      -0.052264,
+      0.997265
+     ],
+     "radius_mm": 2.0
+    },
+    "normal": [
+     -0.705173,
+     -0.705173,
+     -0.073913
+    ],
+    "occurrence": null
+   },
+   {
+    "type": "BRepFace",
+    "body": "Base",
+    "component": "Untitled",
+    "area_mm2": 268.012456,
+    "centroid_mm": [
+     -0.248978,
+     15.87414,
+     4.750791
+    ],
+    "geometry": {
+     "type": "Plane",
+     "origin_mm": [
+      0.0,
+      30.0,
+      0.0
+     ],
+     "normal": [
+      -0.99863,
+      0.0,
+      -0.052336
+     ],
+     "u": [
+      -0.0,
+      -1.0,
+      0.0
+     ]
+    },
+    "normal": [
+     -0.99863,
+     0.0,
+     -0.052336
+    ],
+    "occurrence": null
+   },
+   {
+    "type": "BRepFace",
+    "body": "Base",
+    "component": "Untitled",
+    "area_mm2": 350.064125,
+    "centroid_mm": [
+     20.200746,
+     -0.247407,
+     4.720803
+    ],
+    "geometry": {
+     "type": "Plane",
+     "origin_mm": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "normal": [
+      0.0,
+      -0.99863,
+      -0.052336
+     ],
+     "u": [
+      1.0,
+      0.0,
+      0.0
+     ]
+    },
+    "normal": [
+     0.0,
+     -0.99863,
+     -0.052336
+    ],
+    "occurrence": null
+   }
+  ],
+  "edges": [
+   {
+    "type": "BRepEdge",
+    "body": "Base",
+    "component": "Untitled",
+    "length_mm": 36.8458,
+    "start_mm": [
      0.002812,
+     29.5,
+     10.0
+    ],
+    "end_mm": [
+     36.848612,
+     29.5,
+     10.0
+    ],
+    "geometry": {
+     "type": "Line3D",
+     "start_mm": [
+      0.002812,
+      29.5,
+      10.0
+     ],
+     "end_mm": [
+      36.848612,
+      29.5,
+      10.0
+     ]
+    },
+    "occurrence": null
+   },
+   {
+    "type": "BRepEdge",
+    "body": "Base",
+    "component": "Untitled",
+    "length_mm": 0.8031,
+    "start_mm": [
+     36.848612,
+     29.5,
+     10.0
+    ],
+    "end_mm": [
+     37.0,
+     30.0,
      9.5
     ],
-    "axis": [
-     1.0,
+    "geometry": {
+     "type": "EllipticalArc3D",
+     "center_mm": [
+      36.848612,
+      29.5,
+      9.5
+     ],
+     "normal": [
+      -0.957092,
+      0.289784,
+      0.0
+     ],
+     "major_axis": [
+      0.289784,
+      0.957092,
+      -0.0
+     ],
+     "major_radius_mm": 0.522416,
+     "minor_radius_mm": 0.5,
+     "start_rad": -1.570796,
+     "end_rad": 0.0
+    },
+    "occurrence": null
+   },
+   {
+    "type": "BRepEdge",
+    "body": "Base",
+    "component": "Untitled",
+    "length_mm": 37.497188,
+    "start_mm": [
+     37.0,
+     30.0,
+     9.5
+    ],
+    "end_mm": [
+     -0.497188,
+     30.0,
+     9.5
+    ],
+    "geometry": {
+     "type": "Line3D",
+     "start_mm": [
+      37.0,
+      30.0,
+      9.5
+     ],
+     "end_mm": [
+      -0.497188,
+      30.0,
+      9.5
+     ]
+    },
+    "occurrence": null
+   },
+   {
+    "type": "BRepEdge",
+    "body": "Base",
+    "component": "Untitled",
+    "length_mm": 0.955049,
+    "start_mm": [
+     0.002812,
+     29.5,
+     10.0
+    ],
+    "end_mm": [
+     -0.497188,
+     30.0,
+     9.5
+    ],
+    "geometry": {
+     "type": "EllipticalArc3D",
+     "center_mm": [
+      0.002812,
+      29.5,
+      9.5
+     ],
+     "normal": [
+      -0.707107,
+      -0.707107,
+      -0.0
+     ],
+     "major_axis": [
+      -0.707107,
+      0.707107,
+      -0.0
+     ],
+     "major_radius_mm": 0.707107,
+     "minor_radius_mm": 0.5,
+     "start_rad": -1.570796,
+     "end_rad": -0.0
+    },
+    "occurrence": null
+   },
+   {
+    "type": "BRepEdge",
+    "body": "Base",
+    "component": "Untitled",
+    "length_mm": 3.784117,
+    "start_mm": [
+     36.848612,
+     29.5,
+     10.0
+    ],
+    "end_mm": [
+     39.997188,
+     27.40095,
+     10.0
+    ],
+    "geometry": {
+     "type": "Line3D",
+     "start_mm": [
+      36.848612,
+      29.5,
+      10.0
+     ],
+     "end_mm": [
+      39.997188,
+      27.40095,
+      10.0
+     ]
+    },
+    "occurrence": null
+   },
+   {
+    "type": "BRepEdge",
+    "body": "Base",
+    "component": "Untitled",
+    "length_mm": 0.838929,
+    "start_mm": [
+     39.997188,
+     27.40095,
+     10.0
+    ],
+    "end_mm": [
+     40.497188,
+     27.668542,
+     9.5
+    ],
+    "geometry": {
+     "type": "EllipticalArc3D",
+     "center_mm": [
+      39.997188,
+      27.40095,
+      9.5
+     ],
+     "normal": [
+      -0.471858,
+      0.881675,
+      0.0
+     ],
+     "major_axis": [
+      -0.881675,
+      -0.471858,
+      -0.0
+     ],
+     "major_radius_mm": 0.567103,
+     "minor_radius_mm": 0.5,
+     "start_rad": 1.570796,
+     "end_rad": 3.141593
+    },
+    "occurrence": null
+   },
+   {
+    "type": "BRepEdge",
+    "body": "Base",
+    "component": "Untitled",
+    "length_mm": 4.203097,
+    "start_mm": [
+     40.497188,
+     27.668542,
+     9.5
+    ],
+    "end_mm": [
+     37.0,
+     30.0,
+     9.5
+    ],
+    "geometry": {
+     "type": "Line3D",
+     "start_mm": [
+      40.497188,
+      27.668542,
+      9.5
+     ],
+     "end_mm": [
+      37.0,
+      30.0,
+      9.5
+     ]
+    },
+    "occurrence": null
+   },
+   {
+    "type": "BRepEdge",
+    "body": "Base",
+    "component": "Untitled",
+    "length_mm": 25.135,
+    "start_mm": [
+     39.997188,
+     27.40095,
+     10.0
+    ],
+    "end_mm": [
+     39.997188,
+     2.26595,
+     10.0
+    ],
+    "geometry": {
+     "type": "Line3D",
+     "start_mm": [
+      39.997188,
+      27.40095,
+      10.0
+     ],
+     "end_mm": [
+      39.997188,
+      2.26595,
+      10.0
+     ]
+    },
+    "occurrence": null
+   },
+   {
+    "type": "BRepEdge",
+    "body": "Base",
+    "component": "Untitled",
+    "length_mm": 0.811578,
+    "start_mm": [
+     39.997188,
+     2.26595,
+     10.0
+    ],
+    "end_mm": [
+     40.496502,
+     2.26595,
+     9.473832
+    ],
+    "geometry": {
+     "type": "Arc3D",
+     "center_mm": [
+      39.997188,
+      2.26595,
+      9.5
+     ],
+     "normal": [
+      -0.0,
+      1.0,
+      0.0
+     ],
+     "reference": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "radius_mm": 0.5,
+     "start_rad": 0.0,
+     "end_rad": 1.623156
+    },
+    "occurrence": null
+   },
+   {
+    "type": "BRepEdge",
+    "body": "Base",
+    "component": "Untitled",
+    "length_mm": 25.403048,
+    "start_mm": [
+     40.496502,
+     2.26595,
+     9.473832
+    ],
+    "end_mm": [
+     40.496502,
+     27.668998,
+     9.473832
+    ],
+    "geometry": {
+     "type": "Line3D",
+     "start_mm": [
+      40.496502,
+      2.26595,
+      9.473832
+     ],
+     "end_mm": [
+      40.496502,
+      27.668998,
+      9.473832
+     ]
+    },
+    "occurrence": null
+   },
+   {
+    "type": "BRepEdge",
+    "body": "Base",
+    "component": "Untitled",
+    "length_mm": 0.026185,
+    "start_mm": [
+     40.496502,
+     27.668998,
+     9.473832
+    ],
+    "end_mm": [
+     40.497188,
+     27.668542,
+     9.5
+    ],
+    "geometry": {
+     "type": "EllipticalArc3D",
+     "center_mm": [
+      39.997188,
+      28.001875,
+      9.5
+     ],
+     "normal": [
+      -0.5547,
+      -0.83205,
+      -0.0
+     ],
+     "major_axis": [
+      0.83205,
+      -0.5547,
+      0.0
+     ],
+     "major_radius_mm": 0.600925,
+     "minor_radius_mm": 0.5,
+     "start_rad": -0.05236,
+     "end_rad": -0.0
+    },
+    "occurrence": null
+   },
+   {
+    "type": "BRepEdge",
+    "body": "Base",
+    "component": "Untitled",
+    "length_mm": 0.811578,
+    "start_mm": [
+     37.73405,
+     0.002812,
+     10.0
+    ],
+    "end_mm": [
+     37.73405,
+     -0.496502,
+     9.473832
+    ],
+    "geometry": {
+     "type": "Arc3D",
+     "center_mm": [
+      37.73405,
+      0.002812,
+      9.5
+     ],
+     "normal": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "reference": [
+      0.0,
+      -0.0,
+      1.0
+     ],
+     "radius_mm": 0.5,
+     "start_rad": 0.0,
+     "end_rad": 1.623156
+    },
+    "occurrence": null
+   },
+   {
+    "type": "BRepEdge",
+    "body": "Base",
+    "component": "Untitled",
+    "length_mm": 4.353799,
+    "start_mm": [
+     37.73405,
+     -0.496502,
+     9.473832
+    ],
+    "end_mm": [
+     40.496502,
+     2.26595,
+     9.473832
+    ],
+    "geometry": {
+     "control_points_mm": [
+      [
+       37.73405,
+       -0.496502,
+       9.473832
+      ],
+      [
+       38.300594,
+       -0.497946,
+       9.501377
+      ],
+      [
+       38.877219,
+       -0.325946,
+       9.521968
+      ],
+      [
+       39.669276,
+       0.23425,
+       9.533738
+      ],
+      [
+       39.939451,
+       0.532649,
+       9.532289
+      ],
+      [
+       40.282639,
+       1.134336,
+       9.519206
+      ],
+      [
+       40.387123,
+       1.41985,
+       9.510073
+      ],
+      [
+       40.479737,
+       1.89548,
+       9.491095
+      ],
+      [
+       40.496973,
+       2.081134,
+       9.482817
+      ],
+      [
+       40.496502,
+       2.26595,
+       9.473832
+      ]
+     ],
+     "degree": 3,
+     "knots": [
+      -0.356749,
+      -0.356749,
+      -0.356749,
+      -0.356749,
+      -0.215557,
+      -0.215557,
+      -0.119754,
+      -0.119754,
+      -0.046059,
+      -0.046059,
+      -0.0,
+      -0.0,
+      -0.0,
+      -0.0
+     ],
+     "periodic": false,
+     "closed": false,
+     "weights": null,
+     "type": "NurbsCurve3D"
+    },
+    "occurrence": null
+   },
+   {
+    "type": "BRepEdge",
+    "body": "Base",
+    "component": "Untitled",
+    "length_mm": 3.56727,
+    "start_mm": [
+     39.997188,
+     2.26595,
+     10.0
+    ],
+    "end_mm": [
+     37.73405,
+     0.002812,
+     10.0
+    ],
+    "geometry": {
+     "control_points_mm": [
+      [
+       39.997188,
+       2.26595,
+       10.0
+      ],
+      [
+       39.997188,
+       2.112419,
+       10.0
+      ],
+      [
+       39.982716,
+       1.958891,
+       10.0
+      ],
+      [
+       39.90636,
+       1.567019,
+       10.0
+      ],
+      [
+       39.82093,
+       1.333254,
+       10.0
+      ],
+      [
+       39.541444,
+       0.842176,
+       10.0
+      ],
+      [
+       39.32203,
+       0.599768,
+       10.0
+      ],
+      [
+       38.676666,
+       0.144005,
+       10.0
+      ],
+      [
+       38.20469,
+       0.002812,
+       10.0
+      ],
+      [
+       37.73405,
+       0.002812,
+       10.0
+      ]
+     ],
+     "degree": 3,
+     "knots": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.046059,
+      0.046059,
+      0.119754,
+      0.119754,
+      0.215557,
+      0.215557,
+      0.356749,
+      0.356749,
+      0.356749,
+      0.356749
+     ],
+     "periodic": false,
+     "closed": false,
+     "weights": null,
+     "type": "NurbsCurve3D"
+    },
+    "occurrence": null
+   },
+   {
+    "type": "BRepEdge",
+    "body": "Base",
+    "component": "Untitled",
+    "length_mm": 0.811578,
+    "start_mm": [
+     1.500757,
+     0.002812,
+     10.0
+    ],
+    "end_mm": [
+     1.500757,
+     -0.496502,
+     9.473832
+    ],
+    "geometry": {
+     "type": "Arc3D",
+     "center_mm": [
+      1.500757,
+      0.002812,
+      9.5
+     ],
+     "normal": [
+      1.0,
+      -0.0,
+      0.0
+     ],
+     "reference": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "radius_mm": 0.5,
+     "start_rad": 0.0,
+     "end_rad": 1.623156
+    },
+    "occurrence": null
+   },
+   {
+    "type": "BRepEdge",
+    "body": "Base",
+    "component": "Untitled",
+    "length_mm": 36.233294,
+    "start_mm": [
+     1.500757,
+     -0.496502,
+     9.473832
+    ],
+    "end_mm": [
+     37.73405,
+     -0.496502,
+     9.473832
+    ],
+    "geometry": {
+     "type": "Line3D",
+     "start_mm": [
+      1.500757,
+      -0.496502,
+      9.473832
+     ],
+     "end_mm": [
+      37.73405,
+      -0.496502,
+      9.473832
+     ]
+    },
+    "occurrence": null
+   },
+   {
+    "type": "BRepEdge",
+    "body": "Base",
+    "component": "Untitled",
+    "length_mm": 36.233294,
+    "start_mm": [
+     37.73405,
+     0.002812,
+     10.0
+    ],
+    "end_mm": [
+     1.500757,
+     0.002812,
+     10.0
+    ],
+    "geometry": {
+     "type": "Line3D",
+     "start_mm": [
+      37.73405,
+      0.002812,
+      10.0
+     ],
+     "end_mm": [
+      1.500757,
+      0.002812,
+      10.0
+     ]
+    },
+    "occurrence": null
+   },
+   {
+    "type": "BRepEdge",
+    "body": "Base",
+    "component": "Untitled",
+    "length_mm": 0.811578,
+    "start_mm": [
+     0.002812,
+     1.500757,
+     10.0
+    ],
+    "end_mm": [
+     -0.496502,
+     1.500757,
+     9.473832
+    ],
+    "geometry": {
+     "type": "Arc3D",
+     "center_mm": [
+      0.002812,
+      1.500757,
+      9.5
+     ],
+     "normal": [
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "reference": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "radius_mm": 0.5,
+     "start_rad": 0.0,
+     "end_rad": 1.623156
+    },
+    "occurrence": null
+   },
+   {
+    "type": "BRepEdge",
+    "body": "Base",
+    "component": "Untitled",
+    "length_mm": 3.136992,
+    "start_mm": [
+     -0.496502,
+     1.500757,
+     9.473832
+    ],
+    "end_mm": [
+     1.500757,
+     -0.496502,
+     9.473832
+    ],
+    "geometry": {
+     "type": "EllipticalArc3D",
+     "center_mm": [
+      1.504871,
+      1.504871,
+      9.5
+     ],
+     "normal": [
+      -0.013046,
+      -0.013046,
+      0.99983
+     ],
+     "major_axis": [
+      -0.706986,
+      -0.706986,
+      -0.01845
+     ],
+     "major_radius_mm": 2.003088,
+     "minor_radius_mm": 2.0,
+     "start_rad": -0.784029,
+     "end_rad": 0.784029
+    },
+    "occurrence": null
+   },
+   {
+    "type": "BRepEdge",
+    "body": "Base",
+    "component": "Untitled",
+    "length_mm": 2.353256,
+    "start_mm": [
+     1.500757,
+     0.002812,
+     10.0
+    ],
+    "end_mm": [
+     0.002812,
+     1.500757,
+     10.0
+    ],
+    "geometry": {
+     "type": "EllipticalArc3D",
+     "center_mm": [
+      1.504871,
+      1.504871,
+      10.0
+     ],
+     "normal": [
+      -0.0,
+      0.0,
+      -1.0
+     ],
+     "major_axis": [
+      -0.707107,
+      -0.707107,
+      0.0
+     ],
+     "major_radius_mm": 1.504114,
+     "minor_radius_mm": 1.5,
+     "start_rad": -0.784029,
+     "end_rad": 0.784029
+    },
+    "occurrence": null
+   },
+   {
+    "type": "BRepEdge",
+    "body": "Base",
+    "component": "Untitled",
+    "length_mm": 28.499243,
+    "start_mm": [
+     -0.496502,
+     30.0,
+     9.473832
+    ],
+    "end_mm": [
+     -0.496502,
+     1.500757,
+     9.473832
+    ],
+    "geometry": {
+     "type": "Line3D",
+     "start_mm": [
+      -0.496502,
+      30.0,
+      9.473832
+     ],
+     "end_mm": [
+      -0.496502,
+      1.500757,
+      9.473832
+     ]
+    },
+    "occurrence": null
+   },
+   {
+    "type": "BRepEdge",
+    "body": "Base",
+    "component": "Untitled",
+    "length_mm": 27.999243,
+    "start_mm": [
+     0.002812,
+     1.500757,
+     10.0
+    ],
+    "end_mm": [
+     0.002812,
+     29.5,
+     10.0
+    ],
+    "geometry": {
+     "type": "Line3D",
+     "start_mm": [
+      0.002812,
+      1.500757,
+      10.0
+     ],
+     "end_mm": [
+      0.002812,
+      29.5,
+      10.0
+     ]
+    },
+    "occurrence": null
+   },
+   {
+    "type": "BRepEdge",
+    "body": "Base",
+    "component": "Untitled",
+    "length_mm": 0.02618,
+    "start_mm": [
+     -0.497188,
+     30.0,
+     9.5
+    ],
+    "end_mm": [
+     -0.496502,
+     30.0,
+     9.473832
+    ],
+    "geometry": {
+     "type": "Arc3D",
+     "center_mm": [
+      0.002812,
+      30.0,
+      9.5
+     ],
+     "normal": [
+      -0.0,
+      -1.0,
+      0.0
+     ],
+     "reference": [
+      -1.0,
+      0.0,
+      0.0
+     ],
+     "radius_mm": 0.5,
+     "start_rad": 0.0,
+     "end_rad": 0.05236
+    },
+    "occurrence": null
+   },
+   {
+    "type": "BRepEdge",
+    "body": "Base",
+    "component": "Untitled",
+    "length_mm": 9.5,
+    "start_mm": [
+     37.0,
+     30.0,
+     0.0
+    ],
+    "end_mm": [
+     37.0,
+     30.0,
+     9.5
+    ],
+    "geometry": {
+     "type": "Line3D",
+     "start_mm": [
+      37.0,
+      30.0,
+      0.0
+     ],
+     "end_mm": [
+      37.0,
+      30.0,
+      9.5
+     ]
+    },
+    "occurrence": null
+   },
+   {
+    "type": "BRepEdge",
+    "body": "Base",
+    "component": "Untitled",
+    "length_mm": 37.0,
+    "start_mm": [
+     37.0,
+     30.0,
+     0.0
+    ],
+    "end_mm": [
+     0.0,
+     30.0,
+     0.0
+    ],
+    "geometry": {
+     "type": "Line3D",
+     "start_mm": [
+      37.0,
+      30.0,
+      0.0
+     ],
+     "end_mm": [
+      0.0,
+      30.0,
+      0.0
+     ]
+    },
+    "occurrence": null
+   },
+   {
+    "type": "BRepEdge",
+    "body": "Base",
+    "component": "Untitled",
+    "length_mm": 9.486833,
+    "start_mm": [
+     0.0,
+     30.0,
+     0.0
+    ],
+    "end_mm": [
+     -0.496502,
+     30.0,
+     9.473832
+    ],
+    "geometry": {
+     "type": "Line3D",
+     "start_mm": [
+      -0.496502,
+      30.0,
+      9.473832
+     ],
+     "end_mm": [
+      0.0,
+      30.0,
+      0.0
+     ]
+    },
+    "occurrence": null
+   },
+   {
+    "type": "BRepEdge",
+    "body": "Base",
+    "component": "Untitled",
+    "length_mm": 9.492606,
+    "start_mm": [
+     40.496502,
+     27.668998,
+     9.473832
+    ],
+    "end_mm": [
+     40.0,
+     28.0,
+     0.0
+    ],
+    "geometry": {
+     "type": "Line3D",
+     "start_mm": [
+      40.0,
+      28.0,
+      0.0
+     ],
+     "end_mm": [
+      40.496502,
+      27.668998,
+      9.473832
+     ]
+    },
+    "occurrence": null
+   },
+   {
+    "type": "BRepEdge",
+    "body": "Base",
+    "component": "Untitled",
+    "length_mm": 3.605551,
+    "start_mm": [
+     40.0,
+     28.0,
+     0.0
+    ],
+    "end_mm": [
+     37.0,
+     30.0,
+     0.0
+    ],
+    "geometry": {
+     "type": "Line3D",
+     "start_mm": [
+      40.0,
+      28.0,
+      0.0
+     ],
+     "end_mm": [
+      37.0,
+      30.0,
+      0.0
+     ]
+    },
+    "occurrence": null
+   },
+   {
+    "type": "BRepEdge",
+    "body": "Base",
+    "component": "Untitled",
+    "length_mm": 9.620575,
+    "start_mm": [
+     40.0,
+     0.996021,
+     -0.0
+    ],
+    "end_mm": [
+     40.496502,
+     2.26595,
+     9.473832
+    ],
+    "geometry": {
+     "control_points_mm": [
+      [
+       40.0,
+       0.996021,
+       -0.0
+      ],
+      [
+       40.000909,
+       0.995981,
+       0.01735
+      ],
+      [
+       40.001819,
+       0.995941,
+       0.0347
+      ],
+      [
+       40.020243,
+       0.995136,
+       0.386256
+      ],
+      [
+       40.037758,
+       0.994346,
+       0.720461
+      ],
+      [
+       40.080308,
+       0.997317,
+       1.532377
+      ],
+      [
+       40.10535,
+       1.00322,
+       2.0102
+      ],
+      [
+       40.157991,
+       1.03599,
+       3.014652
+      ],
+      [
+       40.185596,
+       1.064737,
+       3.541379
+      ],
+      [
+       40.230856,
+       1.143918,
+       4.404989
+      ],
+      [
+       40.24848,
+       1.182889,
+       4.741272
+      ],
+      [
+       40.266131,
+       1.231814,
+       5.078075
+      ],
+      [
+       40.283782,
+       1.280738,
+       5.414878
+      ],
+      [
+       40.30146,
+       1.339615,
+       5.752202
+      ],
+      [
+       40.347482,
+       1.513958,
+       6.630354
+      ],
+      [
+       40.375859,
+       1.641604,
+       7.17182
+      ],
+      [
+       40.429127,
+       1.903189,
+       8.18823
+      ],
+      [
+       40.454011,
+       2.034474,
+       8.663037
+      ],
+      [
+       40.48477,
+       2.201621,
+       9.249968
+      ],
+      [
+       40.490636,
+       2.233713,
+       9.361896
+      ],
+      [
+       40.496502,
+       2.26595,
+       9.473832
+      ]
+     ],
+     "degree": 3,
+     "knots": [
+      0.099323,
+      0.099323,
+      0.099323,
+      0.099323,
+      0.104529,
+      0.104529,
+      0.204803,
+      0.204803,
+      0.348058,
+      0.348058,
+      0.505626,
+      0.505626,
+      0.6059,
+      0.6059,
+      0.6059,
+      0.706175,
+      0.706175,
+      0.866613,
+      0.866613,
+      1.006997,
+      1.006997,
+      1.040073,
+      1.040073,
+      1.040073,
+      1.040073
+     ],
+     "periodic": false,
+     "closed": false,
+     "weights": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "type": "NurbsCurve3D"
+    },
+    "occurrence": null
+   },
+   {
+    "type": "BRepEdge",
+    "body": "Base",
+    "component": "Untitled",
+    "length_mm": 27.003979,
+    "start_mm": [
+     40.0,
+     0.996021,
+     -0.0
+    ],
+    "end_mm": [
+     40.0,
+     28.0,
+     0.0
+    ],
+    "geometry": {
+     "type": "Line3D",
+     "start_mm": [
+      40.0,
+      0.996021,
+      -0.0
+     ],
+     "end_mm": [
+      40.0,
+      28.0,
+      0.0
+     ]
+    },
+    "occurrence": null
+   },
+   {
+    "type": "BRepEdge",
+    "body": "Base",
+    "component": "Untitled",
+    "length_mm": 9.620575,
+    "start_mm": [
+     37.73405,
+     -0.496502,
+     9.473832
+    ],
+    "end_mm": [
+     39.003979,
      0.0,
      -0.0
     ],
-    "radius_mm": 0.5
+    "geometry": {
+     "control_points_mm": [
+      [
+       37.73405,
+       -0.496502,
+       9.473832
+      ],
+      [
+       37.766287,
+       -0.490636,
+       9.361896
+      ],
+      [
+       37.798379,
+       -0.48477,
+       9.249968
+      ],
+      [
+       37.965526,
+       -0.454011,
+       8.663037
+      ],
+      [
+       38.096811,
+       -0.429127,
+       8.18823
+      ],
+      [
+       38.358396,
+       -0.375859,
+       7.17182
+      ],
+      [
+       38.486042,
+       -0.347482,
+       6.630354
+      ],
+      [
+       38.660385,
+       -0.30146,
+       5.752202
+      ],
+      [
+       38.719262,
+       -0.283782,
+       5.414878
+      ],
+      [
+       38.768186,
+       -0.266131,
+       5.078075
+      ],
+      [
+       38.817111,
+       -0.24848,
+       4.741272
+      ],
+      [
+       38.856082,
+       -0.230856,
+       4.404989
+      ],
+      [
+       38.935263,
+       -0.185596,
+       3.541379
+      ],
+      [
+       38.96401,
+       -0.157991,
+       3.014652
+      ],
+      [
+       38.99678,
+       -0.10535,
+       2.0102
+      ],
+      [
+       39.002683,
+       -0.080308,
+       1.532377
+      ],
+      [
+       39.005654,
+       -0.037758,
+       0.720461
+      ],
+      [
+       39.004864,
+       -0.020243,
+       0.386256
+      ],
+      [
+       39.004059,
+       -0.001819,
+       0.0347
+      ],
+      [
+       39.004019,
+       -0.000909,
+       0.01735
+      ],
+      [
+       39.003979,
+       0.0,
+       -0.0
+      ]
+     ],
+     "degree": 3,
+     "knots": [
+      -1.040073,
+      -1.040073,
+      -1.040073,
+      -1.040073,
+      -1.006997,
+      -1.006997,
+      -0.866613,
+      -0.866613,
+      -0.706175,
+      -0.706175,
+      -0.6059,
+      -0.6059,
+      -0.6059,
+      -0.505626,
+      -0.505626,
+      -0.348058,
+      -0.348058,
+      -0.204803,
+      -0.204803,
+      -0.104529,
+      -0.104529,
+      -0.099323,
+      -0.099323,
+      -0.099323,
+      -0.099323
+     ],
+     "periodic": false,
+     "closed": false,
+     "weights": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "type": "NurbsCurve3D"
+    },
+    "occurrence": null
    },
    {
+    "type": "BRepEdge",
     "body": "Base",
-    "axis_origin_mm": [
-     0.002812,
-     22.5,
-     9.5
+    "component": "Untitled",
+    "length_mm": 1.564546,
+    "start_mm": [
+     39.003979,
+     0.0,
+     -0.0
     ],
-    "axis": [
-     -0.0,
-     -1.0,
+    "end_mm": [
+     40.0,
+     0.996021,
+     -0.0
+    ],
+    "geometry": {
+     "control_points_mm": [
+      [
+       39.003979,
+       0.0,
+       -0.0
+      ],
+      [
+       39.135494,
+       0.0,
+       -0.0
+      ],
+      [
+       39.265715,
+       0.026048,
+       -0.0
+      ],
+      [
+       39.509982,
+       0.12784,
+       -0.0
+      ],
+      [
+       39.621352,
+       0.20316,
+       0.0
+      ],
+      [
+       39.804289,
+       0.38944,
+       0.0
+      ],
+      [
+       39.875524,
+       0.497178,
+       0.0
+      ],
+      [
+       39.974319,
+       0.736117,
+       0.0
+      ],
+      [
+       40.0,
+       0.865436,
+       -0.0
+      ],
+      [
+       40.0,
+       0.996021,
+       -0.0
+      ]
+     ],
+     "degree": 3,
+     "knots": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.039454,
+      0.039454,
+      0.079388,
+      0.079388,
+      0.11778,
+      0.11778,
+      0.156956,
+      0.156956,
+      0.156956,
+      0.156956
+     ],
+     "periodic": false,
+     "closed": false,
+     "weights": null,
+     "type": "NurbsCurve3D"
+    },
+    "occurrence": null
+   },
+   {
+    "type": "BRepEdge",
+    "body": "Base",
+    "component": "Untitled",
+    "length_mm": 37.00672,
+    "start_mm": [
+     1.997259,
+     0.0,
      0.0
     ],
-    "radius_mm": 0.5
+    "end_mm": [
+     39.003979,
+     0.0,
+     -0.0
+    ],
+    "geometry": {
+     "type": "Line3D",
+     "start_mm": [
+      1.997259,
+      0.0,
+      0.0
+     ],
+     "end_mm": [
+      39.003979,
+      0.0,
+      -0.0
+     ]
+    },
+    "occurrence": null
    },
    {
+    "type": "BRepEdge",
     "body": "Base",
-    "axis_origin_mm": [
-     2.032777,
-     2.032777,
-     -0.57305
+    "component": "Untitled",
+    "length_mm": 3.137674,
+    "start_mm": [
+     0.0,
+     1.997259,
+     0.0
     ],
-    "axis": [
-     -0.052264,
-     -0.052264,
-     0.997265
+    "end_mm": [
+     1.997259,
+     0.0,
+     0.0
     ],
-    "radius_mm": 2.0
+    "geometry": {
+     "type": "EllipticalArc3D",
+     "center_mm": [
+      2.002745,
+      2.002745,
+      0.0
+     ],
+     "normal": [
+      0.0,
+      0.0,
+      1.0
+     ],
+     "major_axis": [
+      -0.707107,
+      -0.707107,
+      0.0
+     ],
+     "major_radius_mm": 2.005486,
+     "minor_radius_mm": 2.0,
+     "start_rad": -0.784029,
+     "end_rad": 0.784029
+    },
+    "occurrence": null
+   },
+   {
+    "type": "BRepEdge",
+    "body": "Base",
+    "component": "Untitled",
+    "length_mm": 28.002741,
+    "start_mm": [
+     0.0,
+     30.0,
+     0.0
+    ],
+    "end_mm": [
+     0.0,
+     1.997259,
+     0.0
+    ],
+    "geometry": {
+     "type": "Line3D",
+     "start_mm": [
+      0.0,
+      30.0,
+      0.0
+     ],
+     "end_mm": [
+      0.0,
+      1.997259,
+      0.0
+     ]
+    },
+    "occurrence": null
+   },
+   {
+    "type": "BRepEdge",
+    "body": "Base",
+    "component": "Untitled",
+    "length_mm": 9.499817,
+    "start_mm": [
+     -0.496502,
+     1.500757,
+     9.473832
+    ],
+    "end_mm": [
+     0.0,
+     1.997259,
+     0.0
+    ],
+    "geometry": {
+     "type": "Line3D",
+     "start_mm": [
+      -0.496502,
+      1.500757,
+      9.473832
+     ],
+     "end_mm": [
+      0.0,
+      1.997259,
+      0.0
+     ]
+    },
+    "occurrence": null
+   },
+   {
+    "type": "BRepEdge",
+    "body": "Base",
+    "component": "Untitled",
+    "length_mm": 9.499817,
+    "start_mm": [
+     1.997259,
+     0.0,
+     0.0
+    ],
+    "end_mm": [
+     1.500757,
+     -0.496502,
+     9.473832
+    ],
+    "geometry": {
+     "type": "Line3D",
+     "start_mm": [
+      1.997259,
+      0.0,
+      0.0
+     ],
+     "end_mm": [
+      1.500757,
+      -0.496502,
+      9.473832
+     ]
+    },
+    "occurrence": null
    }
   ],
   "canvases": [],
   "decals": [],
   "analyses": []
  },
- "notes": [],
- "api_required_defaults": [],
+ "api_errors": [
+  "/feature_props/4/props/edgeSets/items/0/props/edges: API_ERR: 3 : not implemented for fillet type",
+  "/feature_props/4/props/edgeSets/items/0/props/tangencyWeight: API_ERR: 2 : InternalValidationError : weightParam"
+ ],
  "expect": {
   "body_count": 1
  },
  "expect_mismatch": [],
- "export_ok": true,
- "file": "pilot_edge_treatments.f3d",
+ "export_mismatch": [],
  "status": "built",
- "secs": 0.5
+ "secs": 0.8
 }

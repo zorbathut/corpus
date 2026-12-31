@@ -25,7 +25,7 @@ A design, its readback, its section in `specs/pilot.md` and its line in `specs/c
 
 ## How the designs were made
 
-- Fusion 2706.1.17, on 2026-12-21.
+- Fusion 2706.1.17, on 2026-12-31 (UTC).
 - A script built every design through Fusion's public Python API. Each one starts from a new empty design; no existing model was opened or imported.
 - The script exported the design with `FusionArchiveExportOptions` and closed it. It set the unused bytes in the material packages to zero (see below). It then opened the file as a new document, read it back and closed it. No document was saved to the cloud.
 - The script replaces local folders and account names in the readbacks by `<local>` and `<redacted>`. Nothing else in them is changed.
